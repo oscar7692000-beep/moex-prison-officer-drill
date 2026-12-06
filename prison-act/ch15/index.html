@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十五章 死亡（第143–144條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 15, title: '第十五章 死亡（第143–144條）全解析', minutes: 3, language: 'zh', next: '../ch16/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第十五章｜死亡（第143–144條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十五章（第 143–144 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '在監死亡通報、相驗與火化期限', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '僅 2 條法條考出 6 題｜116 年極高機率回補！', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '死亡通報程序 × 屍體領回 7 日期限', (m) => {
+    const p = panel(0);
+    text(p, '第 143–144 條｜在監死亡標準作業程序', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, '通知、相驗與陳報（第 143 條）', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['• 應即通知家屬或最近親屬（數人得僅通知一人）', '• 知悉有委任律師且事務未了，亦應通知律師', '• 逕報檢察署指派「檢察官」相驗（非法官）', '• 檢附資料陳報「監督機關（矯正署）」'].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('proc'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, '屍體領回與火化（第 144 條）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ['• 通知家屬領回屍體：期限「7 日內」', '• 7 日內無人請領或無法通知者：得火化之', '• 火化後骨灰存放於骨灰存放設施', '• 第 16 章執行死刑後屍體處理亦準用本條'].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('body'), 0.45);
+  }],
+  ['q1', '113–114 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch15-1',
+        prompt: ['【114年 第49題】有關受刑人於執行中死亡，依監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([['監獄應即通知家屬或最近親屬，並逕報檢察署指派檢察官相驗'], ['家屬或最近親屬有數人者，得僅通知其中一人'], ['監獄應檢附相關資料，陳報監督機關'], ['死亡者之屍體，經依規定相驗並通知後三日內無人請領或無法通知者，得火化之']], 3, '答對了！通知後無人請領得火化之期限是「7 日內」，不是 3 日內！', ['正確（第 143 條）。', '正確（第 143 條）。', '正確（陳報監督機關矯正署）。', null])
+      },
+      {
+        id: 'c-ch15-2',
+        prompt: ['【113年 第43題】收容人某甲，於 A 監獄接受有期徒刑之執行期間，因病猝死。依據監獄行刑法以及相關規定，下列敘述何者錯誤？'],
+        build: choice([['監獄應即通知甲之家屬或最近親屬，家屬或最近親屬有數人者，得僅通知其中一人'], ['監獄應逕報檢察署指派檢察官相驗'], ['縱使監獄知悉甲生前有委任律師，且其委任事務尚未處理完畢，亦無須通知甲之律師'], ['監獄應檢附相關資料，陳報監督機關']], 2, '答對了！第 143 條明定知悉受刑人生前有委任律師且事務尚未處理完畢者，亦應通知其律師！', ['正確。', '正確。', null, '正確。'])
+      }
+    ], done, '第十五章｜真題實戰練習')
+  }],
+  ['wrap', '第十五章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第十五章 死亡｜考前必背三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '家屬數人得僅通知一人；生前有委任律師且事務未畢者亦應通知'], ['w2', '逕報「檢察官」相驗，陳報「監督機關（矯正署）」'], ['w3', '屍體通知後「7 日內」無人領回或無法通知，得火化並存放骨灰']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第十五章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

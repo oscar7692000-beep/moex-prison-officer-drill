@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四章 監獄副文化與機構化適應｜監獄學概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: '第四章 監獄副文化與機構化適應', minutes: 3, language: 'zh', next: '../ch05/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第四章｜監獄副文化與機構化', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄學概要》・第四章', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '監獄副文化與機構化適應', { x: 800, y: 405, size: 74, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '克萊默 × 塞克斯 × 高夫曼 × 菲勒 U 字型曲線', 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '四大必背學者理論', (m) => {
+    const p = panel(0);
+    text(p, '監獄次級文化與適應型態｜四大學者一次背齊', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'deprive', title: '塞克斯＆克萊默', badge: '剝奪五痛苦＋監獄化', color: COL.bad,
+        lines: ['克萊默(1940)：同化於監獄文化', '塞克斯(1958)剝奪五種痛苦：', '自由/物質服務/異性/自主/安全', '歐文(1970)輸入理論：帶入外部文化'] },
+      { mark: 'goffman', title: '高夫曼全控機構', badge: '五種適應型態', color: BLUE,
+        lines: ['退縮 (Situational withdrawal)', '不妥協 (Intransigent line)', '殖民化 (Colonization，以獄為家)', '歸順／裝傻敷衍 (Playing it cool)'] },
+      { mark: 'wheeler', title: '菲勒 U 字型曲線', badge: '115 年申論第 2 題', color: COL.task,
+        lines: ['Wheeler (1961) U 型適應曲線', '入監初期：認同外部，順從度高', '刑期中期：監獄化深，順從度最低', '出監前期：準備復歸，順從度回升'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 21, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '副文化理論實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'ps-ch04-1',
+        prompt: ['學者菲勒（Wheeler, 1961）提出受刑人「U 字型監禁適應模式」，下列何者正確？'],
+        build: choice([['受刑人服從管教規範之程度在刑期中期最高'], ['入監初期與即將出監前對外部社會規範認同度較高，順從度呈 U 字型'], ['出監前受刑人最反抗管教人員'], ['監獄化程度與刑期階段完全無關']], 1, '答對了！菲勒研究發現刑期「中期」受副文化影響最深、順從度降至谷底，入監初與出監前順從度較高，形成 U 字型曲線！', ['中期最低。', null, '出監前順從度回升。', '明顯呈階段性 U 字型變化。'])
+      },
+      {
+        id: 'ps-ch04-2',
+        prompt: ['學者塞克斯（Sykes, 1958）提出監禁的「五種痛苦」（剝奪理論），不包括下列何者？'],
+        build: choice([['剝奪自由'], ['剝奪異性關係'], ['剝奪受教育權'], ['剝奪自主權與安全感']], 2, '答對了！塞克斯五種痛苦為：剝奪自由、物質與服務、異性關係、自主權、安全感，不包括受教育權！', ['包含於五種痛苦。', '包含於五種痛苦。', null, '包含於五種痛苦。'])
+      }
+    ], done, '第四章｜實戰練習')
+  }],
+  ['wrap', '第四章｜三大口訣', (m) => {
+    const p = panel(0);
+    text(p, '第四章 監獄副文化｜三大口訣', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '塞克斯剝奪五痛苦：自由、物質服務、異性關係、自主權、安全感'], ['w2', '高夫曼全控機構五適應：退縮、不妥協、殖民化、歸順、裝傻敷衍'], ['w3', '菲勒 U 字型曲線：入監初＆出監前順從度高，刑期中期最低（115 申論）']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第四章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

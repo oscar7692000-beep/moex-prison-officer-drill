@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七章 社會復歸、假釋與社區處遇｜監獄學概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: '第七章 社會復歸、假釋與社區處遇', minutes: 3, language: 'zh' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第七章｜社會復歸與社區處遇', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄學概要》・第七章', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '社會復歸、假釋與社區處遇', { x: 800, y: 405, size: 72, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '社區處遇優缺點 × 更生保護三方式 × 假釋緩衝', 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '社區處遇優缺點 × 更生保護三方式', (m) => {
+    const p = panel(0);
+    text(p, '社區處遇與更生保護銜接機制', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, COL.good, 'rgba(52,211,153,0.08)', 2.5);
+    T(left, '社區處遇理論與優缺點（112 申論）', { x: 325, y: 58, size: 28, fill: COL.good, anchor: 'middle', weight: 700 });
+    ['• 理論基礎：標籤理論（減輕烙印）、復歸理論', '• 優點：避免交叉感染、維持家庭就業、省公帑', '• 限制：社會安全疑慮、再犯風險控管不易', '• 副作用：網狀擴張效應 (Net-widening)'].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('comm'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(right, '更生保護三方式 × 電子監控', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['• 更生保護法 第11條：直接／間接／暫時保護', '• 假釋作用：激勵改悔、紓解擁擠、過渡緩衝', '• 性侵害犯假釋／期滿：得施以電子科技監控', '• 出監轉銜：調查分類科銜接各地更生保護分會'].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('after'), 0.45);
+  }],
+  ['q1', '社會復歸實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'ps-ch07-1',
+        prompt: ['社區處遇在犯罪矯正實務上常被提及的負面限制之一「網狀擴張效應（Net-widening）」，係指下列何意？'],
+        build: choice([['社區處遇完全無法減少監獄人數'], ['原本不需進入刑事體系的輕微案件反而被納入社區監控網'], ['電子腳鐐收訊範圍擴大'], ['更生保護會經費無限擴張']], 1, '答對了！網狀擴張效應是指社區處遇非但未替代監禁，反而將原本只需釋放或微罪者納入司法控制網中！', ['並非完全無法減少。', null, '非指訊號範圍。', '非指經費。'])
+      },
+      {
+        id: 'ps-ch07-2',
+        prompt: ['依《更生保護法》第 11 條規定，實施更生保護得分別採用哪三種方式？'],
+        build: choice([['直接保護、間接保護、暫時保護'], ['直接保護、間接保護、強制保護'], ['社區保護、機構保護、永久保護'], ['經濟保護、心理保護、法律保護']], 0, '答對了！《更生保護法》第 11 條明定：直接保護、間接保護、暫時保護（114 年考題重點）！', [null, '無強制保護。', '錯誤。', '錯誤。'])
+      }
+    ], done, '第七章｜實戰練習')
+  }],
+  ['wrap', '第七章｜三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第七章 社會復歸與社區處遇｜三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '社區處遇優點：避免交叉感染、減輕擁擠；限制：網狀擴張效應'], ['w2', '更生保護第 11 條三方式：直接保護、間接保護、暫時保護'], ['w3', '《監獄學概要》全 7 章完結！建議立即前往 BI 戰略儀表板檢視弱點章節']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成監獄學全七章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

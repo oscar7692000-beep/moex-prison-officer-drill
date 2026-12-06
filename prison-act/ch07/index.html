@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七章 給養（第46–48條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: '第七章 給養（第46–48條）全解析', minutes: 3, language: 'zh', next: '../ch08/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第七章｜給養（第46–48條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第七章（第 46–48 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '飲食衣被供給與菸害防制規定', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '僅 3 條法條卻在 115 年暴衝出 4 題！', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '飲食衣被供給 × 購菸與吸菸管制', (m) => {
+    const p = panel(0);
+    text(p, '第 46–48 條｜給養義務與吸菸管制紅線', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, '飲食衣被供給（第 46–47 條）', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['• 供給飲食、必要衣類、寢具（不供給菸品！）', '• 隨母入監子女：食物衣類必需品由監獄供給', '• 得因宗教信仰等請求素食或適當飲食', '• 受刑人全面禁用酒類、檳榔'].forEach((s, i) => T(left, s, { x: 36, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('food'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, '購菸與吸菸管制（第 48 條）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ['• 購菸限「2 週 5 包」，每日領用至多 10 支', '• 限合作社或代購，不得外界送入或自行攜入', '• 病舍、病監、孕婦兒童在場室內全面禁菸', '• 保護室/隔離保護/違規舍得禁菸（調查區隔除外）'].forEach((s, i) => T(right, s, { x: 36, y: 150 + i * 74, size: 21, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('smoke'), 0.45);
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch07-1',
+        prompt: ['【115年 第5題】受刑人於一定狀態下，監獄得或應禁止收容人吸菸，但下列何者受刑人不為得或應禁止吸菸之對象？'],
+        build: choice([['收容於保護室之受刑人'], ['隔離保護之受刑人'], ['移入違規舍之受刑人'], ['區隔調查之受刑人']], 3, '答對了！保護室、隔離保護、移入違規舍均得或應禁止吸菸；「區隔調查」之受刑人不在禁止吸菸之列！', ['保護室禁止吸菸。', '隔離保護得禁止吸菸。', '移入違規舍禁止吸菸。', null])
+      },
+      {
+        id: 'c-ch07-2',
+        prompt: ['【115年 第37題】為維護受刑人身心健康，關於監獄執行給養等措施要求，依據監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([['為維護受刑人之身體健康，監獄應供給飲食，並提供必要之衣類、寢具、菸品及其他器具'], ['受刑人得因宗教信仰理由，請求監獄提供素食'], ['受刑人禁用酒類、檳榔'], ['監獄得許受刑人於指定之時間、處所吸菸']], 0, '答對了！監獄不免費提供「菸品」，菸品須由受刑人自行於合作社購買！', [null, '正確（第 46 條）。', '正確（第 48 條）。', '正確（第 48 條）。'])
+      }
+    ], done, '第七章｜真題實戰練習')
+  }],
+  ['wrap', '第七章｜三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第七章 給養｜考前三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '監獄應供給飲食衣類寢具，但「不供給菸品」；禁用酒類、檳榔'], ['w2', '購菸限 2 週 5 包、每日領用至多 10 支，不得由外界送入'], ['w3', '保護室、隔離保護、違規舍得／應禁止吸菸，「區隔調查」除外']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第七章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

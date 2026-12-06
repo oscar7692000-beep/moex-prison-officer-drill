@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第九章 各類犯罪類型與當代趨勢｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 9, title: "第九章 各類犯罪類型與當代趨勢", minutes: 3, language: 'zh' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第九章｜各類犯罪類型", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 9 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "暴力、白領、組織與網路詐欺", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜14 選＋3 申論｜大規模 vs 連續殺人 × Walters", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "暴力與連續殺人 × 白領與新興犯罪", (m) => {
+    const p = panel(0);
+    text(p, "暴力與連續殺人 × 白領與新興犯罪", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "殺人分類與暴力犯罪", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 大規模殺人（115 申論）：同時間同地點殺多人", "  無冷卻期（如無差別攻擊事件）", "• 連續殺人：不同時地殺多人，具「情緒冷卻期」", "• 警政暴力犯罪 7 類：不含一般「妨害自由」"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "白領、毒品與犯罪思考型態", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 蘇哲蘭提出「白領犯罪」：高社經地位於職業犯案", "• 組織犯罪特性：階層結構、暴力後盾、洗錢滲透", "• Walters 八大犯罪思考型態（115 監申論）：", "  推卸責任/切斷恐懼/特權感/超級樂觀等"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr9-1",
+        prompt: ["犯罪學上區分「大規模殺人（Mass Murder）」與「連續殺人（Serial Murder）」，兩者最關鍵的區別特徵為何？"],
+        build: choice([["被害人是否為女性"], ["是否在不同時間、地點犯案且兩案間存在「情緒冷卻期（Cooling-off period）」"], ["是否使用槍械"], ["是否具有前科"]], 1, "答對了！連續殺人在不同時間地點犯案且存在情緒冷卻期；大規模殺人則於同一時間地點一次行兇，無冷卻期！", ["關鍵區分在於時間地點分散性與「情緒冷卻期」。", null, "關鍵區分在於時間地點分散性與「情緒冷卻期」。", "關鍵區分在於時間地點分散性與「情緒冷卻期」。"])
+      },      {
+        id: "cr9-2",
+        prompt: ["「白領犯罪（White-collar Crime）」一詞最早由下列哪位犯罪學家於 1939 年美國社會學會年會提出？"],
+        build: choice([["蘇哲蘭（E. Sutherland）"], ["莫頓（R. Merton）"], ["赫胥（T. Hirschi）"], ["龍布羅梭（C. Lombroso）"]], 0, "答對了！蘇哲蘭提出白領犯罪，指高社經地位與受尊重者在職業活動中所為之違法行為！", [null, "由蘇哲蘭（E. Sutherland）首創。", "由蘇哲蘭（E. Sutherland）首創。", "由蘇哲蘭（E. Sutherland）首創。"])
+      }
+    ], done, "第 9 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 9 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "大規模殺人（無冷卻期）vs 連續殺人（具情緒冷卻期，115 申論）"], ["w2", "警政統計暴力犯罪 7 類不含「妨害自由」（115 警察選擇）"], ["w3", "蘇哲蘭「白領犯罪」＋ Walters「八大犯罪思考型態」（115 監所申論）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

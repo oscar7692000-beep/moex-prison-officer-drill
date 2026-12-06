@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七章 競合論、刑罰與沒收｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: "第七章 競合論、刑罰與沒收", minutes: 3, language: 'zh', next: '../ch08/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第七章｜競合論、刑罰與沒收", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 7 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "想像競合、累犯、緩刑與沒收", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "總則｜38 題選擇｜數字期限與法律效果高頻考區", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "競合論 × 累犯／緩刑／假釋 × 沒收新制", (m) => {
+    const p = panel(0);
+    text(p, "競合論 × 累犯／緩刑／假釋 × 沒收新制", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "競合論與刑罰（第 47–77 條）", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 想像競合（第 55 條）：一行為觸數罪→從一重處斷", "• 數罪併罰（第 50 條）：裁判確定前犯數罪", "• 累犯（第 47 條）：執行完畢「5 年」內故意再犯有期", "• 緩刑（第 74 條）：受「2 年以下」宣告，緩刑 2–5 年"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "假釋與沒收新制（第 38、77 條）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 假釋（第 77 條）：無期逾 25 年、有期逾 1/2、累犯 2/3", "• 追訴權時效：最重本刑死無或10年以上→「30年」", "• 沒收（非從刑！）：違禁物「必」沒收（不問屬於誰）", "• 犯罪所得：第三人無償或顯不相當對價取得亦沒收"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl7-1",
+        prompt: ["依現行刑法規定，關於「沒收」之性質與規定，下列何者正確？"],
+        build: choice([["沒收仍屬於刑罰中之「從刑」"], ["違禁物不問屬於犯罪行為人與否，沒收之"], ["沒收不得對第三人為之"], ["犯罪所得無法沒收時，不得追徵其價額"]], 1, "答對了！第 38 條第 1 項：違禁物，不問屬於犯罪行為人與否，沒收之；且 105 年修法後沒收已非從刑！", ["沒收已獨立為刑罰與保安處分外之獨立法律效果，可對特定第三人沒收並得追徵價額。", null, "沒收已獨立為刑罰與保安處分外之獨立法律效果，可對特定第三人沒收並得追徵價額。", "沒收已獨立為刑罰與保安處分外之獨立法律效果，可對特定第三人沒收並得追徵價額。"])
+      },      {
+        id: "cl7-2",
+        prompt: ["依刑法第 74 條規定，受幾年以下有期徒刑、拘役或罰金之宣告，合於要件者得宣告「2 年以上 5 年以下」之緩刑？"],
+        build: choice([["1 年以下"], ["2 年以下"], ["3 年以下"], ["5 年以下"]], 1, "答對了！緩刑要件為受「2 年以下」有期徒刑、拘役或罰金之宣告！", ["為「2 年以下」有期徒刑、拘役或罰金。", null, "為「2 年以下」有期徒刑、拘役或罰金。", "為「2 年以下」有期徒刑、拘役或罰金。"])
+      }
+    ], done, "第 7 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 7 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "累犯＝執行完畢「5 年」內故意再犯；緩刑＝「2 年」以下宣告、緩刑 2–5 年"], ["w2", "假釋門檻：無期 25 年｜有期 1/2｜累犯 2/3"], ["w3", "沒收為獨立法律效果（非從刑）；違禁物不問屬誰「必」沒收"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

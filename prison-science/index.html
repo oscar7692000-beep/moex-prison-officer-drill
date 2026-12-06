@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>監獄學概要｜111–115 年全七章有聲課程</title>
+<meta name="description" content="依考選部 111–115 年 100 題選擇＋16 題申論編寫之《監獄學概要》全 7 章互動有聲教材。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='32' font-weight='700' fill='%2334d399'%3E獄%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #0c1424; --board: #141e2e; --panel: #1a263b; --edge: #2c3e5e;
+  --chalk: #f4f6f9; --dim: #9db0ce; --faint: #4b6184;
+  --task: #f59e0b; --quiz: #38bdf8; --good: #34d399;
+  --top-bg: rgba(20, 30, 46, .92); --top-line: #253552; --lift: rgba(0, 0, 0, .42);
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:6%;top:13%;--d:1.6">戒護危機｜32%＋4申論</span>
+    <span style="right:7%;top:16%;--d:1.9">特殊受刑人｜高齡・女・毒</span>
+    <span style="left:6%;bottom:20%;--d:2.2">剝奪理論 × 輸入理論</span>
+    <span style="right:6%;bottom:15%;--d:2.5">111–115年｜100選＋16申論</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>監獄學概要</h1>
+  <p class="kicker">全七章互動有聲課程 × 申論核心學說</p>
+  <p class="lede">整合約翰霍華德、剝奪與輸入理論、特殊受刑人與戒護危機對策，搭配 115 年真題測驗與申論重點。</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">開啟課程<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+  <p style="margin-top:26px;font-size:.84rem;color:var(--dim);opacity:.55;letter-spacing:.06em;text-align:center;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="返回封面" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>監獄學概要</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">參考資料</b><span id="refsCount"></span><i data-t="viewAll">查看全部 →</i></a></p>
+  <footer style="margin:28px auto 18px;text-align:center;font-size:.84rem;color:var(--dim);opacity:.55;letter-spacing:.06em;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</footer>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← 目錄</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">參考資料</h1>
+    <p class="lead" data-t="refsLead">本課程統計資料均取自考選部 111–115 年官方試題與標準答案。</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['第一篇｜獄政思潮、組織分類與戒護安全', [
+      ['第一章 監獄學導論與行刑思潮模式', 3],
+      ['第二章 監獄組織、分類調查與累進處遇', 3],
+      ['第三章 戒護安全管理與危機應變（第一熱區）', 4]
+    ]],
+    ['第二篇｜監獄副文化、教化作業與特殊受刑人', [
+      ['第四章 監獄副文化與機構化適應', 3],
+      ['第五章 教化輔導、作業制度與醫療', 3],
+      ['第六章 特殊受刑人處遇（申論超高頻）', 3],
+      ['第七章 社會復歸、假釋與社區處遇', 3]
+    ]],
+  ],
+  hues: ['#34d399', '#38bdf8', '#f59e0b', '#fb7185'],
+});
+</script>
+</body>
+</html>

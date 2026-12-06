@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 總則（第1–9條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: '第一章 總則（第1–9條）全解析', minutes: 4, language: 'zh', next: '../ch02/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第一章｜總則（第1–9條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第一章（第 1–9 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '總則：立法目的與三層機關權限', { x: 800, y: 405, size: 72, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 20 題（8.0%）｜全法第三大熱區', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['organs', '三層機關權限與外部視察小組', (m) => {
+    const p = panel(0);
+    text(p, '第 2 條＆第 7 條｜機關權限分工 × 外部視察小組', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'top', title: '主管機關：法務部', badge: '最高決策核定', color: COL.task,
+        lines: ['訂定本法施行細則', '核定戒具種類與製發標準', '核准假釋與受理假釋復審', '核定外部視察小組委員聘任'] },
+      { mark: 'mid', title: '監督機關：矯正署', badge: '每季至少視察 1 次', color: BLUE,
+        lines: ['派員視察監獄：每季至少 1 次', '核准機動移監與保外醫治', '核准日間外出與返家探親備查', '陳報法務部核定外部視察委員'] },
+      { mark: 'ext', title: '獨立外部視察小組', badge: '3–7 人｜任期 2 年', color: COL.good,
+        lines: ['第 7 條透明化核心亮點', '委員 3 至 7 人，任期 2 年無給職', '法律/醫學/心理/人權專家學者', '提出視察報告並以適當方式公開'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+
+  ['rules', '總則四大必背條文', (m) => {
+    const p = panel(0);
+    text(p, '第 1–5 條｜立法目的、執行對象與基本原則', 800, 105, 0.2, { size: 38, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const items = [
+      ['p1', COL.task, '第 1 條｜立法目的', '促使受刑人改悔向上，培養其適應社會生活之能力（非單純應報）。'],
+      ['p2', BLUE, '第 3 條｜執行對象', '判處徒刑、拘役、罰金易服「勞役」、死刑待執行（不含易服社會勞動！）。'],
+      ['p3', COL.good, '第 5 條｜嚴為分界', '監獄對收容之受刑人，應按其「性別」嚴為分界（圍牆／樓層隔離）。'],
+      ['p4', COL.bad, '第 2 條｜司法訪視', '少年法院法官、檢察官得就執行刑罰事項「隨時訪視」矯正學校、監獄。']
+    ];
+    items.forEach(([mark, col, head, body], i) => {
+      const colIdx = i % 2, rowIdx = Math.floor(i / 2);
+      const g = boxCard(p, 105 + colIdx * 720, 175 + rowIdx * 290, 670, 245, col, 'rgba(255,255,255,0.04)', 2.5);
+      T(g, head, { x: 32, y: 60, size: 28, fill: col, weight: 700 });
+      T(g, body.slice(0, 26), { x: 32, y: 130, size: 23, fill: COL.chalk });
+      T(g, body.slice(26), { x: 32, y: 176, size: 23, fill: COL.dim });
+      tw(g, { o: 1 }, m(mark), 0.45);
+    });
+  }],
+
+  ['q1', '114 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch01-1',
+        prompt: ['【114年 第2題】有關監獄執行之對象，下列敘述何者錯誤？'],
+        build: choice([
+          ['徒刑之受刑人'],
+          ['拘役之受刑人'],
+          ['罰金易服勞役之受刑人'],
+          ['罰金易服社會勞動之受刑人']
+        ], 3, '答對了！罰金易服「勞役」才入監獄執行；易服「社會勞動」係在社區提供無償勞動，不入監執行。', [
+          '徒刑屬於監獄執行對象（第 3 條）。',
+          '拘役屬於監獄執行對象（第 3 條）。',
+          '罰金易服勞役屬於監獄執行對象（第 3 條）。',
+          null
+        ])
+      },
+      {
+        id: 'c-ch01-2',
+        prompt: ['【114年 第1題】有關監獄的主管與監督機關，以及監獄和視察、訪視人員之關係，下列敘述何者錯誤？'],
+        build: choice([
+          ['主管機關為法務部'],
+          ['監督機關為法務部矯正署'],
+          ['視察人員為主管機關人員，每季至少一次'],
+          ['訪視人員係指少年法院法官與地檢署檢察官，得就執行刑罰事項，隨時訪視少年矯正學校、監獄']
+        ], 2, '答對了！每季至少派員視察監獄一次的是「監督機關」（法務部矯正署），不是主管機關（法務部）。', [
+          '正確：主管機關為法務部（第 2 條第 1 項）。',
+          '正確：監督機關為法務部矯正署（第 2 條第 2 項）。',
+          null,
+          '正確：法官與檢察官得隨時訪視（第 2 條第 4 項）。'
+        ])
+      }
+    ], done, '第一章｜真題實戰練習')
+  }],
+
+  ['wrap', '第一章｜考前三大口訣', (m) => {
+    const p = panel(0);
+    text(p, '第一章 總則｜考前必背三大口訣', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '主管法務部、監督矯正署：矯正署「每季」視察一次（非每月），法官／檢察官「隨時」訪視'],
+      ['w2', '外部視察小組：置委員 3–7 人、任期 2 年、均為無給職，由矯正署報請法務部核定聘任'],
+      ['w3', '執行對象區分：徒刑、拘役、易服「勞役」入監執行；易服「社會勞動」不入監']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第一章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

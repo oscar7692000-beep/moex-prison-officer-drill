@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修復式司法互動課程｜Papermorph 試跑示範</title>
+<meta name="description" content="以開源 Papermorph 將法務部修復式司法公開資料轉製為有動畫、有旁白、可互動測驗的純靜態網頁課程。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='48' fill='%23f0b45a'%3E∞%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:7%;top:13%;--d:1.6">對話・理解・承擔</span>
+    <span style="right:8%;top:17%;--d:1.9">RESTORATIVE JUSTICE</span>
+    <span style="left:5%;bottom:20%;--d:2.2">完全自願原則</span>
+    <span style="right:6%;bottom:15%;--d:2.5">關係式正義</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>修復式司法<br>互動實務課程</h1>
+  <p class="kicker">Papermorph 開源互動教材試跑示範</p>
+  <p class="lede">取材自法務部公開宣導資料，結合同步中文語音旁白、向量動畫板書與隨堂互動測驗，純靜態檔案免後端即可執行。</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">開啟課程目錄<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="返回封面" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>修復式司法互動課程</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">參考資料</b><span id="refsCount"></span><i data-t="viewAll">檢視全部 →</i></a></p>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← 返回目錄</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1">參考資料</h1>
+    <p class="lead">法務部推動「修復式司法方案」實施計畫與公開宣導資料。</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['第一單元：柔性司法核心與流程', [['修復式司法：核心理念與進行流程', 4]]],
+  ],
+  hues: ['#f4a48c', '#86c9e8', '#f3c95c', '#e8a0c8', '#8fd6b0', '#bba8ee', '#f0b45a'],
+});
+</script>
+</body>
+</html>

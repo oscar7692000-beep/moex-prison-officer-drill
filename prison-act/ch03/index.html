@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三章 監禁（第16–20條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: '第三章 監禁（第16–20條）全解析', minutes: 3, language: 'zh', next: '../ch04/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第三章｜監禁（第16–20條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第三章（第 16–20 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '分別監禁、單獨監禁與和緩處遇', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 9 題（3.6%）', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '分別與單獨監禁 × 和緩處遇', (m) => {
+    const p = panel(0);
+    text(p, '第 16–20 條｜監禁原則與和緩處遇要件', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, '嚴為分界 × 單獨監禁（第 16–18 條）', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['• 應按「性別」嚴為分界（圍牆／樓層）', '• 依刑期、犯次、性質分別監禁', '• 單獨監禁最長不得逾「15 日」', '• 保障身心障礙受刑人無障礙權益'].forEach((s, i) => T(left, s, { x: 36, y: 150 + i * 74, size: 23, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('sep'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, '和緩處遇（第 19–20 條）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ['• 罹病需長期療養、衰老、身心障礙不能自理', '• 懷胎期間（含未滿 2 月）或生產未滿 2 月', '• 累進處遇責任分數按標準「8 成」計算', '• 因患病等得於適當處所辦理接見通信'].forEach((s, i) => T(right, s, { x: 36, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('mild'), 0.45);
+  }],
+  ['q1', '114–115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch03-1',
+        prompt: ['【115年 第4題】適用累進處遇之受刑人具有特定情形之一者，監獄得給予和緩處遇。下列受刑人中，監獄可給予何者和緩處遇？'],
+        build: choice([['懷胎未滿二個月'], ['因蜂窩性組織炎，須住院 5 天進行治療'], ['罹患 A 流，須隔離 5 天進行治療'], ['因運動受傷，須療養一週']], 0, '答對了！懷胎期間（不限月數，含未滿二個月）即屬第 19 條得給予和緩處遇之情形；短暫住院或療養數日不符「長期療養」。', [null, '短暫住院 5 天非長期療養。', '短期隔離 5 天非長期療養。', '療養一週非長期療養。'])
+      },
+      {
+        id: 'c-ch03-2',
+        prompt: ['【112年 第9題】依監獄行刑法第 20 條有關受刑人和緩處遇之規定，適用累進處遇者予以編級後之責任分數計算，下列何者正確？'],
+        build: choice([['依標準 6 成計算'], ['依標準 7 成計算'], ['依標準 8 成計算'], ['依標準 9 成計算']], 2, '答對了！和緩處遇受刑人之責任分數，依行刑累進處遇條例第 19 條標準「8 成」計算！', ['錯誤：非 6 成。', '錯誤：非 7 成。', null, '錯誤：非 9 成。'])
+      }
+    ], done, '第三章｜真題實戰練習')
+  }],
+  ['wrap', '第三章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第三章 監禁｜考前必背三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '單獨監禁不得逾「15 日」；受刑人應按「性別」嚴為分界'], ['w2', '和緩處遇責任分數按標準「8 成」計算'], ['w3', '懷胎期間（含未滿 2 月）或生產未滿 2 月亦得給予和緩處遇']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第三章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

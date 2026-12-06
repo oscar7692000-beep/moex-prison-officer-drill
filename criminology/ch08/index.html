@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第八章 犯罪預防與被害者學｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 8, title: "第八章 犯罪預防與被害者學", minutes: 3, language: 'zh', next: '../ch09/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第八章｜犯罪預防與被害者學", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 8 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "三級預防、CPTED 與被害者學", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜17 選＋3 申論｜CPTED 環境設計與重複被害", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "三級犯罪預防 × CPTED × 被害者理論", (m) => {
+    const p = panel(0);
+    text(p, "三級犯罪預防 × CPTED × 被害者理論", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "三級預防與 CPTED（113 申論）", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 三級預防：初級（全民/環境）、次級（高風險少年）、", "  三級（已犯罪者矯正/防再犯）", "• CPTED 四大原則：自然監控、自然領域感、", "  門禁管制、環境維護（呼應破窗理論）"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "被害者學與重複被害（114 申論）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 馮亨梯＆孟德爾松：被害者學奠基人", "• 生活型態暴露理論（Hindelang）：作息決定風險", "• 重複被害（114 監申論）：投資詐欺二次剝皮", "• 修復式正義強調傾聽與賦權被害人"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr8-1",
+        prompt: ["依據犯罪預防三級分類模式（Brantingham & Faust），監獄與觀護機構對已判決確定受刑人實施矯正以防止再犯，屬於哪一級預防？"],
+        build: choice([["初級犯罪預防"], ["次級犯罪預防"], ["三級犯罪預防"], ["零級犯罪預防"]], 2, "答對了！針對「已發生犯罪之行為人」進行逮捕、審判、監禁矯正與更生保護以防再犯，屬於「三級犯罪預防」！", ["初級針對一般環境大眾，次級針對高風險潛在偏差者。", "初級針對一般環境大眾，次級針對高風險潛在偏差者。", null, "初級針對一般環境大眾，次級針對高風險潛在偏差者。"])
+      },      {
+        id: "cr8-2",
+        prompt: ["下列何者不屬於「經由環境設計促進犯罪預防（CPTED）」之核心設計原則？"],
+        build: choice([["自然監控（照明與視線通透）"], ["自然領域感（圍籬與界線區隔）"], ["門禁管制與環境維護"], ["提高法院法定刑度"]], 3, "答對了！提高法定刑度屬於刑罰威嚇政策，並非物理環境設計（CPTED）！", ["屬於 CPTED 核心空間設計原則。", "屬於 CPTED 核心空間設計原則。", "屬於 CPTED 核心空間設計原則。", null])
+      }
+    ], done, "第 8 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 8 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "三級預防：初級（環境/全民）、次級（高風險少年）、三級（矯正防再犯）"], ["w2", "CPTED 四原則：自然監控、自然領域感、門禁管制、環境維護"], ["w3", "生活型態理論＋重複被害（投資詐欺鎖定曾受騙急欲翻本名單）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

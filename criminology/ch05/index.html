@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五章 社會過程理論｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 5, title: "第五章 社會過程理論", minutes: 3, language: 'zh', next: '../ch06/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第五章｜社會過程理論", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 5 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "學習、控制、標籤與中和技術", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜21 選＋2 申論｜蘇哲蘭、赫胥、低自我控制", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "學習理論 × 控制理論 × 標籤與中和", (m) => {
+    const p = panel(0);
+    text(p, "學習理論 × 控制理論 × 標籤與中和", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "差別接觸與社會控制", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 蘇哲蘭差別接觸（9大命題）：犯罪是互動學習", "• 赫胥社會鍵（111 監申論）：依附/奉獻/參與/信念", "• 戈＆赫一般化理論（111 警／115 監申論）：", "  低自我控制＋犯罪機會＋問題行為症候群"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "標籤理論與中和技術", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 李瑪特：初級偏差 → 社會反應 → 次級偏差", "• 貝克：道德企業家創造規則與局外人標籤", "• 塞克斯＆馬札五種中和技術：否定責任/", "  否定傷害/否定被害人/譴責譴責者/訴諸高忠誠"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr5-1",
+        prompt: ["【115年 監所第4題】蘇哲蘭（Sutherland）差別接觸理論包含九項敘述，下列何者錯誤？"],
+        build: choice([["犯罪行為是學習而來"], ["犯罪行為是在與他人溝通互動過程中學習而來"], ["犯罪行為的學習主要發生在個人的親近團體之中"], ["犯罪行為的學習機制與一般正常行為截然不同"]], 3, "答對了！第九項命題明言：犯罪行為的學習機制與其他一般行為的學習機制「完全相同」（一樣經由古典或操作制約學習）！", ["這是差別接觸理論九大命題的正確內容。", "這是差別接觸理論九大命題的正確內容。", "這是差別接觸理論九大命題的正確內容。", null])
+      },      {
+        id: "cr5-2",
+        prompt: ["塞克斯與馬札（Sykes & Matza）提出「中和技術」來解釋少年如何合理化偏差行為，下列何者不屬於五種中和技術？"],
+        build: choice([["否定責任"], ["否定被害人"], ["訴諸更高忠誠度"], ["強化自我控制"]], 3, "答對了！五種中和技術為：否定責任、否定傷害、否定被害人、譴責譴責者、訴諸更高忠誠度！", ["為五種中和技術之一。", "為五種中和技術之一。", "為五種中和技術之一。", null])
+      }
+    ], done, "第 5 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 5 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "差別接觸（9大命題）：親近團體學習，學習機制與一般行為相同"], ["w2", "社會鍵（依附/奉獻/參與/信念）vs 低自我控制（8–10 歲前教養決定）"], ["w3", "標籤理論（初級→次級偏差）＋ 中和技術（5 種合理化藉口）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

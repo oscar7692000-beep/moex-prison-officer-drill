@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三章 戒護安全管理與危機應變｜監獄學概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: '第三章 戒護安全管理與危機應變', minutes: 4, language: 'zh', next: '../ch04/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第三章｜戒護安全與危機應變', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄學概要》・第三章（第一超級熱區）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '戒護安全管理與危機應變', { x: 800, y: 405, size: 74, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '32 題選擇 ＋ 4 題申論｜占全卷 32% 核心熱區', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '暴動理論 × 自殺三級預防 × 武力使用原則', (m) => {
+    const p = panel(0);
+    text(p, '戒護危機三大申論骨架：暴動、自殺與武力使用', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'riot', title: '行政控制理論（暴動）', badge: '112 年申論第 3 題', color: COL.bad,
+        lines: ['DiIulio / Useem 主張：', '暴動主因是「行政管理失能」', '權威動搖、人力不足、高層不和', '後果：幫派填補真空引發騷亂'] },
+      { mark: 'suicide', title: '自殺防範三級預防', badge: '115 年申論第 3 題', color: COL.task,
+        lines: ['初級：入監篩檢與高風險辨識', '次級：防吊掛設施＋無死角監控', '三級：保護室觀察＋心理支持', '強化親情接見與管教敏銳度'] },
+      { mark: 'weapon', title: '器械武力使用原則', badge: '113 年申論第 1 題', color: BLUE,
+        lines: ['合法性：限第 25 條四款急迫事由', '必要性／最後手段性', '比例原則：不得逾必要程度', '使用後書面告知本人＋通知家屬'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 27, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '戒護管理實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'ps-ch03-1',
+        prompt: ['下列何者最符合監獄暴行理論中「行政控制理論（Administrative Control Theory）」的核心主張？'],
+        build: choice([['暴動完全源於受刑人天生的暴力基因'], ['暴動主因在於監獄管理失能、權威動搖與紀律鬆散'], ['只要增加娛樂設施即可消除所有監獄暴行'], ['暴動與戒護人力配置完全無關']], 1, '答對了！行政控制理論強調「管理決定秩序」，管理鬆散與權威真空才是引發集體暴動的主因！', ['這是早期生物決定論觀點。', null, '娛樂無法取代穩定且公正的行政管理。', '戒護人力不足正是行政控制失能的重要因素。'])
+      },
+      {
+        id: 'ps-ch03-2',
+        prompt: ['矯正機關戒護人員依監獄行刑法第 25 條使用法務部核定之器械後，應踐行下列何項法定程序？'],
+        build: choice([['無須告知任何人，僅內部登記'], ['僅口頭告知受刑人即可'], ['除應以書面告知受刑人外，應通知其家屬或最近親屬'], ['僅通知更生保護會']], 2, '答對了！使用器械後應書面告知本人，並通知其家屬或最近親屬！', ['錯誤。', '錯誤：應以「書面」告知本人。', null, '錯誤。'])
+      }
+    ], done, '第三章｜實戰練習')
+  }],
+  ['wrap', '第三章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第三章 戒護安全｜三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '行政控制理論：管理失能→權力真空→幫派坐大→引發暴動（112 申論）'], ['w2', '自殺防治三級預防：入監篩檢、防吊掛無死角監控、心理支持與親情連結（115 申論）'], ['w3', '申論題務必引用《監獄行刑法》第 21–26 條法條，分數立即跳升']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第三章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

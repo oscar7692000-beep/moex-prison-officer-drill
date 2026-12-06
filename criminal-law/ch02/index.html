@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章 構成要件、因果、不作為與錯誤｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: "第二章 構成要件、因果、不作為與錯誤", minutes: 3, language: 'zh', next: '../ch03/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第二章｜構成要件、不作為與錯誤", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 2 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "構成要件、不作為與錯誤論", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "總則第一超級熱區｜占刑法選擇題近半壁江山！", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "三階層審查 × 不純正不作為 × 構成要件錯誤", (m) => {
+    const p = panel(0);
+    text(p, "三階層審查 × 不純正不作為 × 構成要件錯誤", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "因果關係與不純正不作為", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 條件因果＋客觀歸責（製造＋實現風險）", "• 不純正不作為犯（第 15 條）四要件：", "  1. 保證人地位 2. 作為義務履行可能性", "  3. 準因果關係 4. 等價性（非責任能力）"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "故意型態與構成要件錯誤", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 等價客體錯誤：不阻卻故意（仍論既遂）", "• 打擊錯誤（失誤）：對目標未遂＋對實害過失", "• 擇一故意（開槍射乙或丙皆可）：既遂論處", "• 具體危險犯（致生危險）vs 抽象危險犯"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl2-1",
+        prompt: ["【115年 監所第9題】下列何者非不純正不作為犯之「構成要件要素」？"],
+        build: choice([["準因果關係"], ["保證人地位"], ["作為義務之履行可能性"], ["責任能力"]], 3, "答對了！「責任能力」屬於第三階層「罪責」要件，而非第一階層構成要件要素！", ["屬於不純正不作為犯之構成要件要素。", "屬於不純正不作為犯之構成要件要素。", "屬於不純正不作為犯之構成要件要素。", null])
+      },      {
+        id: "cl2-2",
+        prompt: ["【115年 監所第6題】甲見仇人乙與丙同行，開槍認為「不論乙死或丙死皆可」，結果擊中丙致死。甲之刑責為何？"],
+        build: choice([["就丙之死亡，成立殺人既遂罪"], ["就丙之死亡，成立過失致死罪"], ["對乙僅具事前故意"], ["屬累積故意"]], 0, "答對了！甲對乙、丙均具未必／擇一故意，實際擊中丙致死即成立「殺人既遂罪」！", [null, "此為擇一故意，非過失或事前故意。", "此為擇一故意，非過失或事前故意。", "此為擇一故意，非過失或事前故意。"])
+      }
+    ], done, "第 2 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 2 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "客體錯誤＝故意既遂；打擊錯誤＝對目標未遂＋對誤擊過失（想像競合）"], ["w2", "不純正不作為構成要件：保證人地位、履行可能性、準因果關係（責任能力在罪責）"], ["w3", "第三人重大過失介入（如車禍）阻斷結果歸責，行為人僅負未遂責"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

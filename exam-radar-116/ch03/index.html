@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三章《監獄學概要》100 選＋16 申論熱區與 116 預測</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: '第三章《監獄學概要》熱區與 116 預測', minutes: 4, language: 'zh' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第三章｜監獄學概要考點雷達', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '111–115 年四等監所管理員｜聯動《監獄行刑法》', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '第三章《監獄學概要》熱區與預測', { x: 800, y: 405, size: 74, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '100 題選擇題 ＋ 16 題申論題大數據拆解', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['heatmap', '監獄學五年命題熱度分佈', (m) => {
+    const p = panel(0);
+    text(p, '111–115 年《監獄學概要》五大命題熱區（100 選＋16 申論）', 800, 105, 0.2, { size: 34, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const bars = [
+      ['戒護安全管理與危機應變', 32, '32.0%｜4申論', true, 'top1'],
+      ['教化輔導、作業與給養醫療', 13, '13.0%｜1申論', false, 'rest'],
+      ['監獄學導論與行刑思潮模式', 10, '10.0%｜0申論', false, 'rest'],
+      ['監獄組織、分類調查與累進處遇', 10, '10.0%｜0申論', false, 'rest'],
+      ['特殊受刑人處遇（高齡／女／毒）', 8, '8.0%｜3申論', false, 'rest']
+    ];
+
+    const maxW = 620;
+    bars.forEach(([label, cnt, pct, isHot, mark], i) => {
+      const y = 195 + i * 106;
+      const g = G(p, { x: 90, y, o: 0 });
+      T(g, label, { x: 0, y: 34, size: 24, fill: isHot ? COL.task : COL.chalk, weight: isHot ? 700 : 500 });
+      mk('rect', { x: 455, y: 8, width: maxW, height: 38, rx: 8, fill: 'rgba(255,255,255,0.08)' }, g);
+      const targetW = Math.round((cnt / 35) * maxW);
+      const bar = mk('rect', { x: 455, y: 8, width: targetW, height: 38, rx: 8, fill: isHot ? COL.task : BLUE, o: 0 }, g);
+      T(g, `${cnt} 題（${pct}）`, { x: 455 + maxW + 20, y: 35, size: 23, fill: isHot ? COL.task : COL.dim, weight: 700 });
+      const tStart = mark === 'top1' ? m('top1') : m('rest') + (i - 1) * 0.22;
+      tw(g, { o: 1 }, tStart, 0.35);
+      show(bar, tStart + 0.08, 0.55);
+    });
+
+    const note = boxCard(p, 150, 740, 1300, 76, COL.task, 'rgba(245,158,11,0.12)', 2);
+    T(note, '戒護安全（32%＋4申論）與《監獄行刑法》第 4 章戒護（11.2%）雙科第一，務必合併精讀！', { x: 650, y: 47, size: 24, fill: COL.task, anchor: 'middle', weight: 700 });
+    tw(note, { o: 1 }, m('focus'), 0.45);
+  }],
+
+  ['predict', '116 年監獄學四大高機率預測', (m) => {
+    const p = panel(0);
+    text(p, '116 年《監獄學概要》四大必考預測', 800, 105, 0.2, { size: 38, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const preds = [
+      ['p1', COL.task, '1. 特殊受刑人處遇（3 申論超高頻）', '高齡受刑人照護、女性受刑人（隨母入監／醫療）與毒品／性侵強制治療，116 年申論必防！'],
+      ['p2', BLUE, '2. 監獄副文化與擁擠問題（2 申論）', '塞克斯剝奪理論五種痛苦、克萊默監獄化、歐文輸入理論，以及超額收容機動移監對策。'],
+      ['p3', COL.bad, '3. 戒護危機應變與科技設備（4 申論）', '暴動、脫逃、自殺防治三級預防，加上科技戒護設備與《監獄行刑法》第 21–26 條法條引用。'],
+      ['p4', COL.good, '4. 社區處遇與出監銜接', '電子監控、更生保護直接／間接／暫時保護，以及假釋轉銜社會復歸機制。']
+    ];
+
+    preds.forEach(([mark, col, head, body], i) => {
+      const colIdx = i % 2;
+      const rowIdx = Math.floor(i / 2);
+      const g = boxCard(p, 105 + colIdx * 720, 175 + rowIdx * 290, 670, 250, col, 'rgba(255,255,255,0.04)', 2.5);
+      T(g, head, { x: 32, y: 60, size: 27, fill: col, weight: 700 });
+      T(g, body.slice(0, 26), { x: 32, y: 128, size: 22, fill: COL.chalk });
+      T(g, body.slice(26), { x: 32, y: 174, size: 22, fill: COL.dim });
+      tw(g, { o: 1 }, m(mark), 0.45);
+    });
+  }],
+
+  ['q1', '115 年真題實戰演練', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-pris-1',
+        prompt: ['【115年 監獄學第2題】有關 18 世紀英國約翰・霍華德（John Howard）在獄政發展上的貢獻，下列描述何者錯誤？'],
+        build: choice([
+          ['他被譽為現代獄政之父（Father of the Penitentiary）'],
+          ['他曾巡視英國與歐陸多國監獄，並撰寫《監獄之狀況》一書'],
+          ['他強調政府應該改善監獄衛生環境，重視受刑人飲食、健康'],
+          ['他主張監獄應全面採行企業民營化經營以節省公帑']
+        ], 3, '答對了！約翰・霍華德主張人道改革、改善衛生與獨居反省，並未主張全面民營化（監獄民營化為 20 世紀後期美國新興思潮）。', [
+          '正確：霍華德確實被譽為現代獄政之父。',
+          '正確：《監獄之狀況》（State of the Prisons）為其代表作。',
+          '正確：霍華德大力倡議改善衛生與飲食。',
+          null
+        ])
+      },
+      {
+        id: 'p-pris-2',
+        prompt: ['【115年 監獄學第3題】有關法務部矯正署所屬的矯正機關型態，下列何者錯誤？'],
+        build: choice([
+          ['監獄'],
+          ['看守所'],
+          ['戒治所'],
+          ['技能訓練所']
+        ], 3, '答對了！現行法務部矯正署所屬矯正機關已無獨立「技能訓練所」（舊制泰源、岩灣等已改制為監獄或外役監）。', [
+          '監獄為矯正署所屬執行徒刑之機關。',
+          '看守所為矯正署所屬羈押被告之機關。',
+          '戒治所為矯正署所屬強制戒治之機關。',
+          null
+        ])
+      }
+    ], done, '第三章｜115 年真題演練')
+  }],
+
+  ['wrap', '第三章｜考前重點總結', (m) => {
+    const p = panel(0);
+    text(p, '監獄學概要｜116 年奪分三策略', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '戒護安全（32%＋4 申論）與《監獄行刑法》第 4 章合併準備，申論引條號最加分'],
+      ['w2', '特殊受刑人（3 申論）與監獄副文化（2 申論）合計 5 題申論，必背學說與對策'],
+      ['w3', '四科整合：刑法（入罪）→ 犯罪學（成因）→ 監獄學（處遇理論）→ 監獄行刑法（法條實務）']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第三章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

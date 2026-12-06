@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章《犯罪學概要》225 選＋25 申論熱區與 116 預測</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: '第二章《犯罪學概要》熱區與 116 預測', minutes: 4, language: 'zh', next: '../ch03/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第二章｜犯罪學概要考點雷達', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '111–115 年監所管理員 × 行政警察四等', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '第二章《犯罪學概要》熱區與預測', { x: 800, y: 405, size: 74, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '225 題選擇題 ＋ 25 題申論題大數據拆解', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['heatmap', '犯罪學五年命題熱度分佈', (m) => {
+    const p = panel(0);
+    text(p, '111–115 年《犯罪學概要》五大命題學派（共 225 選＋25 申論）', 800, 105, 0.2, { size: 34, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const bars = [
+      ['古典與新古典（理性／情境預防）', 30, '13.3%｜2申論', true, 'top1'],
+      ['社會結構理論（緊張／次文化）', 24, '10.7%｜4申論', false, 'rest'],
+      ['犯罪學導論與犯罪測量（黑數）', 23, '10.2%｜1申論', false, 'rest'],
+      ['社會過程（差別接觸／社會鍵）', 21, '9.3%｜2申論', false, 'rest'],
+      ['犯罪預防與被害者學（CPTED）', 17, '7.6%｜3申論', false, 'rest']
+    ];
+
+    const maxW = 620;
+    bars.forEach(([label, cnt, pct, isHot, mark], i) => {
+      const y = 195 + i * 106;
+      const g = G(p, { x: 90, y, o: 0 });
+      T(g, label, { x: 0, y: 34, size: 24, fill: isHot ? COL.task : COL.chalk, weight: isHot ? 700 : 500 });
+      mk('rect', { x: 455, y: 8, width: maxW, height: 38, rx: 8, fill: 'rgba(255,255,255,0.08)' }, g);
+      const targetW = Math.round((cnt / 34) * maxW);
+      const bar = mk('rect', { x: 455, y: 8, width: targetW, height: 38, rx: 8, fill: isHot ? COL.task : BLUE, o: 0 }, g);
+      T(g, `${cnt} 題（${pct}）`, { x: 455 + maxW + 20, y: 35, size: 23, fill: isHot ? COL.task : COL.dim, weight: 700 });
+      const tStart = mark === 'top1' ? m('top1') : m('rest') + (i - 1) * 0.22;
+      tw(g, { o: 1 }, tStart, 0.35);
+      show(bar, tStart + 0.08, 0.55);
+    });
+
+    const note = boxCard(p, 160, 740, 1280, 76, COL.task, 'rgba(245,158,11,0.12)', 2);
+    T(note, '社會結構理論五年考出 4 題申論居冠；古典／情境預防選擇題題數最多！', { x: 640, y: 47, size: 25, fill: COL.task, anchor: 'middle', weight: 700 });
+    tw(note, { o: 1 }, m('focus'), 0.45);
+  }],
+
+  ['predict', '116 年犯罪學四大高機率預測', (m) => {
+    const p = panel(0);
+    text(p, '116 年《犯罪學概要》四大必考預測', 800, 105, 0.2, { size: 38, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const preds = [
+      ['p1', BLUE, '1. 情境犯罪預防 5 大策略 × 25 項技術', '115 年監所選擇題已直接考技術分類，116 年極可能考申論或實例判斷（增加風險／困難／降低酬賞）。'],
+      ['p2', COL.task, '2. 跨理論比較申論題', '一般緊張理論（安格紐）vs 差別接觸（蘇哲蘭）vs 社會鍵／自我控制理論（赫胥），申論題最愛兩兩比較。'],
+      ['p3', COL.good, '3. 修復式正義與明恥整合理論', '布瑞斯威特（Braithwaite）明恥整合，直接連動《監獄行刑法》第 43 條修復調解，雙科加分！'],
+      ['p4', COL.bad, '4. 新興犯罪與毒品再犯預防', '數位詐欺集團、網路犯罪與藥癮復歸，呼應警察實務與監所矯正重點。']
+    ];
+
+    preds.forEach(([mark, col, head, body], i) => {
+      const colIdx = i % 2;
+      const rowIdx = Math.floor(i / 2);
+      const g = boxCard(p, 105 + colIdx * 720, 175 + rowIdx * 290, 670, 250, col, 'rgba(255,255,255,0.04)', 2.5);
+      T(g, head, { x: 32, y: 60, size: 27, fill: col, weight: 700 });
+      T(g, body.slice(0, 26), { x: 32, y: 128, size: 22, fill: COL.chalk });
+      T(g, body.slice(26), { x: 32, y: 174, size: 22, fill: COL.dim });
+      tw(g, { o: 1 }, m(mark), 0.45);
+    });
+  }],
+
+  ['q1', '115 年真題實戰演練', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-crim-1',
+        prompt: ['【115年 監所第2題】圖書館增設監視器、調整座位讓管理員清楚看見通道，並張貼「設有監視錄影」告示，屬於何種情境預防技術？'],
+        build: choice([
+          ['增加犯罪風險'],
+          ['增加犯罪困難'],
+          ['降低犯罪酬賞'],
+          ['移除犯罪藉口']
+        ], 0, '答對了！監視器、提高自然監看能見度與告示提醒，核心目的都是讓潛在犯罪者覺得「容易被抓」，即「增加犯罪風險」。', [
+          null,
+          '錯誤：增加困難是指加裝防盜鎖、門禁卡等物理阻隔。',
+          '錯誤：降低酬賞是指財物標記、使贓物難以變賣等。',
+          '錯誤：移除藉口是指明確公告規則或協助守法。'
+        ])
+      },
+      {
+        id: 'p-crim-2',
+        prompt: ['【115年 警察第4題】根據內政部警政署警政統計，對「暴力犯罪」所指之案件類型定義，下列何者非其所指之暴力犯罪？'],
+        build: choice([
+          ['故意殺人'],
+          ['擄人勒贖'],
+          ['妨害自由'],
+          ['強制性交']
+        ], 2, '答對了！警政統計之七大暴力犯罪包括故意殺人、擄人勒贖、強盜、搶奪、重傷害、重大恐嚇取財及強制性交，不含一般「妨害自由」。', [
+          '故意殺人屬於警政統計之暴力犯罪。',
+          '擄人勒贖屬於警政統計之暴力犯罪。',
+          null,
+          '強制性交屬於警政統計之暴力犯罪。'
+        ])
+      }
+    ], done, '第二章｜115 年真題演練')
+  }],
+
+  ['wrap', '第二章｜考前重點總結', (m) => {
+    const p = panel(0);
+    text(p, '犯罪學概要｜116 年搶分三策略', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '情境犯罪預防（25 技術）＋日常活動理論（監控者／合適標的物／有動機犯罪者）必背'],
+      ['w2', '社會結構（4 申論）與犯罪預防（3 申論）是申論大宗，熟記英文人名與核心命題'],
+      ['w3', '善用跨科連結：明恥整合 × 修復式司法、毒品犯罪 × 監獄戒治處遇']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第二章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

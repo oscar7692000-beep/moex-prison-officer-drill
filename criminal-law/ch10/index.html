@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十章 分則：侵害生命、身體與自由｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 10, title: "第十章 分則：侵害生命、身體與自由", minutes: 3, language: 'zh', next: '../ch11/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第十章｜分則：侵害生命身體自由", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 10 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "殺人、傷害、遺棄與妨害自由", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "分則｜19 題選擇＋申論｜第 271–319 條", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "生命終期判斷 × 遺棄罪義務 × 妨害自由", (m) => {
+    const p = panel(0);
+    text(p, "生命終期判斷 × 遺棄罪義務 × 妨害自由", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "殺人、傷害與遺棄罪", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 人之終期（115 警第2題）：三徵候綜合判斷說", "  （自發呼吸停止、心跳停止、瞳孔反應消失）", "• 傷害致死（第 277 條 2 項）：故意傷害＋過失致死", "• 違背義務遺棄（第 294 條，112 警申論）：", "  尚有他義務人在場照護時，無危險不成立"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "妨害自由與性自主、秘密", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 私行拘禁（第 302 條）：剝奪行動自由（繼續犯）", "• 強制罪（第 304 條）：以強暴脅迫使人行無義務之事", "• 侵入住宅（第 306 條）：無故侵入他人住宅建築物", "• 妨害秘密（第 315-1 條）：無故竊錄非公開活動"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl10-1",
+        prompt: ["【115年 警察第2題】關於刑法上「人之終期」之三徵候綜合判斷說，下列何者非其所採之判斷標準？"],
+        build: choice([["自發性呼吸停止"], ["心臟鼓動停止"], ["皮膚出現屍斑"], ["瞳孔反應消失"]], 2, "答對了！三徵候綜合判斷說為：自發性呼吸停止、心臟鼓動停止、瞳孔反應消失，不包含「皮膚出現屍斑」！", ["此為三徵候綜合判斷說三大標準之一。", "此為三徵候綜合判斷說三大標準之一。", null, "此為三徵候綜合判斷說三大標準之一。"])
+      },      {
+        id: "cl10-2",
+        prompt: ["乙男與甲女爭吵後離家出走，留下甲女獨自照護出生未久之嬰兒。依實務與通說，乙男是否成立第 294 條違背義務遺棄罪？"],
+        build: choice([["成立，因乙離家出走"], ["不成立，因尚有其他負扶養義務之甲母在場照護，嬰兒未陷於無自救力且無保護之危險"], ["成立殺人未遂"], ["成立無義務者遺棄罪"]], 1, "答對了！因尚有甲女在場充分照護嬰兒，嬰兒生命身體並無具體危險，不成立違背義務遺棄罪（112 警申論第 2 題）！", ["第 294 條須使無自救力人陷於「無他人保護」之危險始成立。", null, "第 294 條須使無自救力人陷於「無他人保護」之危險始成立。", "第 294 條須使無自救力人陷於「無他人保護」之危險始成立。"])
+      }
+    ], done, "第 10 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 10 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "人之終期三徵候：呼吸停止、心跳停止、瞳孔反應消失（不含屍斑）"], ["w2", "尚有他義務人在場照護無自救力人→無生命危險，不成立遺棄罪"], ["w3", "私行拘禁（第 302 條）為繼續犯；妨害秘密（第 315-1 條）須無故＋非公開"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

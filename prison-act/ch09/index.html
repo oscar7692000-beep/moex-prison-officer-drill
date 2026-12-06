@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第九章 接見及通信（第67–75條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 9, title: '第九章 接見及通信（第67–75條）全解析', minutes: 3, language: 'zh', next: '../ch10/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g;
+};
+
+const BEATS = [
+  ['intro', '第九章｜接見及通信（第67–75條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第九章（第 67–75 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '接見規範、秘密交通權與書信檢查', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 16 題（6.4%）', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '一般接見 × 律師接見 × 書信檢查', (m) => {
+    const p = panel(0);
+    text(p, '第 69–74 條｜接見人數、律師交通與書信閱讀限制', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'visit', title: '一般接見（第 69 條）', badge: '原則不逾 3 人', color: BLUE,
+        lines: ['每次接見原則不得逾 3 人', '未滿 12 歲兒童不計入人數限制', '原則應監看並以錄影、錄音記錄', '有妨害監獄秩序安全得拒絕/中止'] },
+      { mark: 'lawyer', title: '律師接見（第 72 條）', badge: '監看而不與聞', color: COL.task,
+        lines: ['不限制接見次數與時間', '除事實上困難外，應予准許', '僅得「監看而不與聞」（不錄音）', '保障憲法秘密自由溝通權'] },
+      { mark: 'mail', title: '書信檢查（第 74 條）', badge: '不得閱讀公務書信', color: COL.good,
+        lines: ['得開拆檢查有無夾藏違禁物品', '與公務機關互通：不得閱讀內容', '矯正機關收容人互通：不得閱讀', '刪除之書信應影印保管出監發還'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch09-1',
+        prompt: ['【115年 第18題】有關受刑人辦理接見之相關規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['受刑人可拒絕特定接見對象'],
+          ['接見每次原則不得逾 3 人'],
+          ['被許可接見者，如為 11 歲之兒童，不計人數限制'],
+          ['監獄如認為請求接見者有妨害監獄利益時，得拒絕之']
+        ], 3, '答對了！第 69 條得拒絕的事由是妨害「監獄秩序、安全或『受刑人』利益」，不是妨害「監獄利益」！', [
+          '正確（第 67 條依受刑人意願拒絕）。', '正確（第 69 條）。', '正確（未滿 12 歲兒童不計入）。', null
+        ])
+      },
+      {
+        id: 'c-ch09-2',
+        prompt: ['【115年 第40題】關於監獄執行接見與監看措施，依據監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['監獄對受刑人之接見，原則上應監看並以錄影、錄音方式記錄之'],
+          ['與受刑人接見者不得使用通訊、錄影或錄音器材'],
+          ['受刑人與其律師、辯護人接見時，原則上監獄人員得監看，必要時錄影、錄音'],
+          ['接見過程中發現有妨害監獄秩序或安全時，戒護人員得中止其接見，並以書面載明事由']
+        ], 2, '答對了！受刑人與律師、辯護人接見時「不得」錄影、錄音或聽聞（監看而不與聞）！', [
+          '正確（第 70 條）。', '正確（第 70 條）。', null, '正確（第 70 條）。'
+        ])
+      }
+    ], done, '第九章｜真題實戰練習')
+  }],
+  ['wrap', '第九章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第九章 接見及通信｜考前必背三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '一般接見限 3 人，未滿 12 歲兒童不計入；拒絕事由是妨害秩序安全或「受刑人利益」'],
+      ['w2', '律師接見：不限次數時間，採「監看而不與聞」，原則不得錄音錄影'],
+      ['w3', '書信檢查得開拆查違禁品，但不得閱讀「公務機關」及「矯正機關收容人間」互通內容']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第九章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

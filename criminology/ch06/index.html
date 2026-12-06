@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第六章 社會衝突與批判犯罪學｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: "第六章 社會衝突與批判犯罪學", minutes: 3, language: 'zh', next: '../ch07/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第六章｜社會衝突與批判犯罪學", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 6 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "衝突論、明恥整合與女性主義", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜7 選＋3 申論｜修復式正義 × 權力控制理論", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "權力衝突 × 明恥整合作 × 女性主義犯罪學", (m) => {
+    const p = panel(0);
+    text(p, "權力衝突 × 明恥整合作 × 女性主義犯罪學", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "衝突論與文化衝突", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 馬克思主義：法律反映統治階級利益", "• 文化衝突（113 監申論）：雪林提出", "  分「初級文化衝突」與「次級文化衝突」", "• 左翼寫實主義：關注底層對底層之真實傷害"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "明恥整合 × 權力控制（高頻申論）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 布瑞斯威特「明恥整合理論」：懲罰兼顧接納", "  分「烙印式羞恥」與「整合式羞恥」(修復司法)", "• 哈根權力控制理論（113 警申論）：", "  父權家庭嚴管女兒，平權家庭男女管教趨同"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr6-1",
+        prompt: ["布瑞斯威特（Braithwaite）提出「明恥整合理論（Reintegrative Shaming）」，下列何者最有助於降低再犯？"],
+        build: choice([["公開長期貼標籤使犯罪人孤立（烙印式羞恥）"], ["譴責犯罪行為本身，但接納犯罪人重返社區（整合式羞恥）"], ["完全不譴責任何行為"], ["僅處以高額罰金"]], 1, "答對了！整合式羞恥強調「對事不對人」——譴責違法行為，同時以關懷與儀式接納行為人回歸社區！", ["烙印式羞恥反而促成次級偏差與再犯。", null, "烙印式羞恥反而促成次級偏差與再犯。", "烙印式羞恥反而促成次級偏差與再犯。"])
+      },      {
+        id: "cr6-2",
+        prompt: ["哈根（John Hagan）於 1985 年提出「權力控制理論」，解釋何種犯罪現象？"],
+        build: choice([["白領貪污犯罪"], ["性別差異與女性犯罪率變化"], ["環境設計與社區竊盜"], ["跨國毒品走私"]], 1, "答對了！權力控制理論透過父母職場權力與「父權／平權家庭」教養差異，解釋男女犯罪率差異！", ["本理論專注於性別與家庭權力結構。", null, "本理論專注於性別與家庭權力結構。", "本理論專注於性別與家庭權力結構。"])
+      }
+    ], done, "第 6 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 6 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "雪林文化衝突：初級文化衝突（殖民/移民）vs 次級文化衝突（同社會分化）"], ["w2", "布瑞斯威特明恥整合：整合式羞恥（接納復歸）勝於烙印式羞恥"], ["w3", "哈根權力控制：父權家庭嚴控女兒；平權家庭管教趨同致女性偏差上升"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

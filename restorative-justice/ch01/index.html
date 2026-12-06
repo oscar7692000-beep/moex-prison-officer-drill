@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修復式司法：核心理念與進行流程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh-TW/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: '修復式司法：核心理念與進行流程', minutes: 4, language: 'zh-TW' };
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+
+const BEATS = [
+  ['intro', '第一章｜修復式司法', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '單元一・第一章｜法務部公開教材示範', { x: 800, y: 310, size: 28, fill: COL.dim, anchor: 'middle' });
+    T(g, '修復式司法：核心理念與流程', { x: 800, y: 420, size: 74, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '從「報應懲罰」走向「對話・理解・承擔」的柔性司法', 800, 560, m('sub'), { size: 32, fill: COL.task, anchor: 'middle' });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['concept', '核心理念轉向', (m) => {
+    const p = panel(0);
+    text(p, '思維轉向：從「懲罰」到「修復關係」', 800, 120, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    // 左框：傳統司法 vs 右框：修復式司法
+    const lBox = G(p, { x: 180, y: 190, o: 0 });
+    mk('rect', { x: 0, y: 0, width: 520, height: 150, rx: 14, fill: 'none', stroke: COL.dim, 'stroke-width': 2 }, lBox);
+    T(lBox, '傳統刑事司法', { x: 260, y: 55, size: 28, fill: COL.dim, anchor: 'middle', weight: 700 });
+    T(lBox, '以報應、懲罰、監禁為中心', { x: 260, y: 108, size: 24, fill: COL.dim, anchor: 'middle' });
+    show(lBox, 0.4);
+
+    const rBox = G(p, { x: 900, y: 190, o: 0 });
+    mk('rect', { x: 0, y: 0, width: 520, height: 150, rx: 14, fill: 'none', stroke: COL.task, 'stroke-width': 3 }, rBox);
+    T(rBox, '修復式司法（Restorative Justice）', { x: 260, y: 55, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    T(rBox, '將犯罪視為「人際關係與秩序的破壞」', { x: 260, y: 108, size: 24, fill: COL.chalk, anchor: 'middle' });
+    show(rBox, m('shift'));
+
+    const pillars = [
+      ['p1', '1. 被害人療癒', '安全表達痛苦、詢問真相，減少恐懼'],
+      ['p2', '2. 加害人負責', '聽見實際傷害，真誠反省並復歸社會'],
+      ['p3', '3. 自願且補充', '隨時可退出、絕不強迫；不取代刑事訴訟']
+    ];
+    pillars.forEach(([mark, head, desc], i) => {
+      const c = G(p, { x: 150 + i * 450, y: 420, o: 0 });
+      mk('rect', { x: 0, y: 0, width: 410, height: 220, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: COL.chalk, 'stroke-width': 1.5 }, c);
+      T(c, head, { x: 205, y: 65, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+      T(c, desc, { x: 205, y: 135, size: 22, fill: COL.chalk, anchor: 'middle' });
+      tw(c, { o: 1 }, m(mark), 0.5);
+    });
+  }],
+
+  ['q1', '小測驗：核心原則', () => { panel(0); }, {
+    ask: done => quiz(BAND, [{
+      id: 'c-rj-1',
+      prompt: ['下列關於「修復式司法」核心原則的敘述，何者正確？'],
+      build: choice([
+        ['雙方全程皆為完全自願，任何一方均可隨時退出，絕不強迫道歉'],
+        ['只要參加修復程序，就自動免除所有民事與刑事責任'],
+        ['為了促進和解，促進者可強制要求加害人當場道歉']
+      ], 0, '正確！完全自願且不強迫是核心原則，且參與不直接等於免除民刑事責任。', [
+        null,
+        '誤解：修復式司法是傳統訴訟的補充，結果僅供檢察官或法官量刑參考。',
+        '誤解：絕不強迫道歉或接受道歉，雙方隨時可不附理由退出。'
+      ])
+    }], done)
+  }],
+
+  ['process', '四階段實務流程', (m) => {
+    const p = panel(0);
+    text(p, '法務部「修復式司法」四階段實務流程', 800, 120, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const steps = [
+      ['s1', '01', '案件篩選轉介', '地檢署偵查或法院審判中；加害人須不否認事實'],
+      ['s2', '02', '促進者前置評估', '專業修復促進者分別訪談，評估意願與對話安全'],
+      ['s3', '03', '安全中立對話', '輪流表達感受、傾聽彼此，共同商討修復方式'],
+      ['s4', '04', '結果回饋司法', '報告送交轉介機關，作為緩起訴或量刑之參考']
+    ];
+    steps.forEach(([mark, num, title, desc], i) => {
+      const y = 210 + i * 135;
+      const row = G(p, { x: 220, y, o: 0 });
+      mk('circle', { cx: 40, cy: 40, r: 34, fill: COL.task }, row);
+      T(row, num, { x: 40, y: 50, size: 28, fill: COL.board, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 100, y: 0, width: 1060, height: 92, rx: 12, fill: 'rgba(255,255,255,0.04)', stroke: COL.dim, 'stroke-width': 1.5 }, row);
+      T(row, title, { x: 135, y: 56, size: 28, fill: COL.chalk, weight: 700 });
+      T(row, desc, { x: 430, y: 56, size: 23, fill: COL.dim });
+      tw(row, { o: 1 }, m(mark), 0.55);
+    });
+  }],
+
+  ['wrap', '本章重點總結', (m) => {
+    const p = panel(0);
+    text(p, '帶走兩句話：修復式司法的本質', 800, 150, 0.2, { size: 42, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['安全、中立、完全自願的對話，讓理解與承擔成為可能。', 'w1'],
+      ['它是傳統刑事訴訟的補充方案，結果供處分或量刑參考。', 'w2']
+    ].forEach(([str, mark], i) => {
+      const g = G(p, { x: -16, y: 310 + i * 150, o: 0 });
+      mk('circle', { cx: 220, cy: -12, r: 28, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 220, y: -1, size: 30, fill: COL.board, weight: 700, anchor: 'middle' });
+      T(g, str, { x: 280, size: 34, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), .6);
+    });
+  }],
+
+  ['final1', '章節練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [{
+      id: 'p-rj-final',
+      prompt: ['依據法務部推動修復式司法實務規範，下列關於案件適用條件何者正確？'],
+      build: choice([
+        ['重大暴力犯罪須由被害人一方主動發起，且兒虐及無被害人案件不列入'],
+        ['只要加害人否認全部犯罪事實，仍可強行安排雙方對話'],
+        ['任何案件皆由促進者直接判決，不需回報地檢署或法院']
+      ], 0, '完全正確！重大暴力犯罪須由被害人主動發起，且加害人須不否認事實、兒虐與無被害人案件不列入。', [
+        null,
+        '錯誤：加害人必須不否認事實並有承擔責任意願。',
+        '錯誤：對話結束後須將報告送交原轉介機關（地檢署或法院）衡酌。'
+      ])
+    }], done, '章節總測驗')
+  }],
+
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+</body>
+</html>

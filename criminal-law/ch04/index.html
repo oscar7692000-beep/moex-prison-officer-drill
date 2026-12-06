@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四章 罪責與責任能力｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: "第四章 罪責與責任能力", minutes: 3, language: 'zh', next: '../ch05/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第四章｜罪責與責任能力", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 4 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "責任能力、年齡與原因自由行為", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "總則｜第 18–19 條｜未滿 14・滿 80・原因自由行為", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "責任能力年齡分級 × 精神障礙 × 原因自由行為", (m) => {
+    const p = panel(0);
+    text(p, "責任能力年齡分級 × 精神障礙 × 原因自由行為", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "年齡與生理責任能力", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 未滿 14 歲：無責任能力（不罰，第 18 條）", "• 14 以上未滿 18 歲 / 滿 80 歲：得減輕其刑", "• 瘖啞人（修法已刪除「瘖啞人得減輕」規定！）", "• 第 19 條精神障礙不能辨識：不罰；顯著減低：得減"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "原因自由行為（第 19 條第 3 項）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 定義：故意或過失自行招致無／限制責任能力", "• 要件：1. 自陷行為時具雙重故意（或可預見過失）", "       2. 陷入無責任狀態後實行構成要件行為", "• 效果：不適用第 19 條第 1、2 項不罰或得減規定！"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl4-1",
+        prompt: ["【115年 監所第7題】下列何者屬「原因自由行為」？"],
+        build: choice([["反射動作"], ["情緒衝動下之舉止"], ["間接強制下之舉止"], ["故意自陷無責任能力狀態下之舉止"]], 3, "答對了！原因自由行為即因「故意或過失」自行招致無或限制責任能力狀態下所為之犯罪行為（第 19 條第 3 項）！", ["反射動作連刑法上行為都非；情緒衝動非自陷無責任。", "反射動作連刑法上行為都非；情緒衝動非自陷無責任。", "反射動作連刑法上行為都非；情緒衝動非自陷無責任。", null])
+      },      {
+        id: "cl4-2",
+        prompt: ["依現行刑法規定，下列何者屬於絕對「無責任能力（不罰）」之人？"],
+        build: choice([["15 歲之少年"], ["82 歲之長者"], ["13 歲之兒童"], ["瘖啞人"]], 2, "答對了！未滿 14 歲之人之行為不罰（第 18 條第 1 項）；14–18 與滿 80 歲為得減輕，瘖啞人減輕已刪除！", ["14-18與滿80歲為限制責任能力（得減輕）。", "14-18與滿80歲為限制責任能力（得減輕）。", null, "14-18與滿80歲為限制責任能力（得減輕）。"])
+      }
+    ], done, "第 4 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 4 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "未滿 14 歲「不罰」；14 以上未滿 18 歲＆滿 80 歲「得」減輕其刑"], ["w2", "原因自由行為（故意／過失自陷精神障礙或醉態）不得減免罪責"], ["w3", "現行刑法已刪除瘖啞人得減輕規定（改依第 19 條個別判斷辨識力）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

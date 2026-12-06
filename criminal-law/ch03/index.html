@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三章 違法性與阻卻違法事由｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, title: "第三章 違法性與阻卻違法事由", minutes: 3, language: 'zh', next: '../ch04/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第三章｜違法性與阻卻違法", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 3 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "正當防衛、緊急避難與容許錯誤", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "總則｜12 題選擇＋申論常客｜第 21–24 條", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "正當防衛（第 23 條）vs 緊急避難（第 24 條）", (m) => {
+    const p = panel(0);
+    text(p, "正當防衛（第 23 條）vs 緊急避難（第 24 條）", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "正當防衛（正對不正）", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 須針對「現在」「不法」之「人」的侵害", "• 動物非人唆使攻擊：不能防衛，應主張避難", "• 偶然防衛（不知對方欲攻擊而打人）：不阻卻違法", "• 誤想防衛（以為要被打）：容許構成要件錯誤"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "緊急避難（正對正）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 須針對「緊急危難」，且須符合「補充性」", "  （不得已之方法）與「利益衡平」（法益相當）", "• 防衛過當／避難過當：得減輕或免除其刑", "• 公務員於執行職務中不得因避免危難而規避義務"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl3-1",
+        prompt: ["【115年 警察第4題】甲散步時，乙所飼狼犬掙脫狗鍊攻擊甲，甲情急下以電擊棒電死狼犬。甲之刑責為何？"],
+        build: choice([["得主張緊急避難，不成立犯罪"], ["得主張依法令之行為"], ["得主張正當防衛，不成立犯罪"], ["得主張義務衝突"]], 0, "答對了！狼犬非出於乙唆使，非「人」之不法侵害，故不可主張正當防衛，應主張「緊急避難」阻卻違法！", [null, "正當防衛僅限於「人」的不法侵害。", "正當防衛僅限於「人」的不法侵害。", "正當防衛僅限於「人」的不法侵害。"])
+      },      {
+        id: "cl3-2",
+        prompt: ["【115年 監所第8題】甲遇仇人乙立刻痛毆，實際上甲不知乙早已準備掏槍擊發子彈，甲主觀不知下傷害乙應評價為何？"],
+        build: choice([["打擊錯誤"], ["因果歷程錯誤"], ["偶然防衛"], ["誤想防衛"]], 2, "答對了！客觀上雖存在防衛情狀，但行為人「主觀上不知情（欠缺防衛意思）」，稱為「偶然防衛」！", ["打擊/因果屬構成要件階層；誤想防衛則是客觀無侵害而主觀誤以為有。", "打擊/因果屬構成要件階層；誤想防衛則是客觀無侵害而主觀誤以為有。", null, "打擊/因果屬構成要件階層；誤想防衛則是客觀無侵害而主觀誤以為有。"])
+      }
+    ], done, "第 3 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 3 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "人攻擊→正當防衛；動物非人唆使攻擊→緊急避難（第 24 條）"], ["w2", "客觀有侵害但主觀不知＝偶然防衛；客觀無侵害但主觀誤認＝誤想防衛"], ["w3", "防衛／避難過當均為「得」減輕或免除其刑（非「應」減免）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

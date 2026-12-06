@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 監獄學導論與行刑思潮模式｜監獄學概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: '第一章 監獄學導論與行刑思潮模式', minutes: 3, language: 'zh', next: '../ch02/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第一章｜導論與行刑思潮', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄學概要》・第一章', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '監獄學導論與行刑思潮模式', { x: 800, y: 405, size: 72, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '約翰霍華德 × 巴托拉斯三大模式 × 刑事司法體系', 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '獄政之父 × 三大矯正模式 × 體系歸屬', (m) => {
+    const p = panel(0);
+    text(p, '監獄學導論｜三大高頻命題焦點', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'howard', title: '約翰・霍華德', badge: '現代獄政之父', color: COL.good,
+        lines: ['18 世紀英國獄政改革家', '著《監獄之狀況》(State of Prisons)', '改善衛生飲食、主張獨居反省', '未主張「企業民營化」經營'] },
+      { mark: 'model', title: '巴托拉斯三大模式', badge: '如鐘錘般擺盪', color: COL.task,
+        lines: ['1. 矯治模式 (Rehabilitation)', '2. 正義模式 (Justice)', '3. 控制模式 (Control)', '三種哲學隨社會治安擺盪'] },
+      { mark: 'system', title: '刑事司法體系', badge: '遞歸＋反饋機制', color: BLUE,
+        lines: ['刑事司法具遞歸與複雜反饋特性', '漏斗效應：案件隨程序逐層遞減', '矯正署隸屬「法務部」(行政院)', '預算與管轄非隸屬司法院'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'ps-ch01-1',
+        prompt: ['【115年 監獄學第2題】有關 18 世紀英國人約翰霍華德（John Howard）在獄政發展上的貢獻，下列描述何者錯誤？'],
+        build: choice([['他被譽為現代獄政之父'], ['他曾撰寫《監獄之狀況》一書'], ['他強調改善監獄衛生環境與飲食健康'], ['他主張監獄應全面採行企業民營化經營']], 3, '答對了！約翰・霍華德主張國家接管並人道改革監獄，並未主張企業民營化！', ['正確。', '正確。', '正確。', null])
+      },
+      {
+        id: 'ps-ch01-2',
+        prompt: ['【115年 監獄學第1題】有關犯罪矯正與刑事司法之敘述，下列何者正確？'],
+        build: choice([['我國刑事司法體系隸屬於司法院統一管轄'], ['所謂「漏斗效應」係指執法人員發揮威嚇結果'], ['我國矯正機關之年度預算由司法院編列'], ['刑事司法程序係一遞歸式體系（Recursive System），具複雜並具反饋機制']], 3, '答對了！刑事司法體系為遞歸與反饋系統；矯正機關隸屬法務部（行政院），預算由法務部編列！', ['錯誤：檢警調矯屬行政院法務部／內政部。', '錯誤：漏斗效應指案件經各階段篩選而遞減。', '錯誤：由法務部（矯正署）編列。', null])
+      }
+    ], done, '第一章｜真題實戰練習')
+  }],
+  ['wrap', '第一章｜三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第一章 監獄學導論｜三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '約翰霍華德《監獄之狀況》為現代獄政之父（未主張民營化）'], ['w2', '巴托拉斯三大模式：矯治模式、正義模式、控制模式'], ['w3', '矯正署隸屬法務部；刑事司法具漏斗效應與遞歸反饋特性']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第一章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

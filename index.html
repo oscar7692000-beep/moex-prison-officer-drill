@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>司法特考監所管理員四合一歷屆考題刷題平台（111–115 年）</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #131d31;
+  --card: #19263f;
+  --edge: #2a3c5e;
+  --text: #f3f6fa;
+  --dim: #9cb0cf;
+  --amber: #f59e0b;
+  --cyan: #38bdf8;
+  --green: #34d399;
+  --red: #fb7185;
+  --red-bg: rgba(251, 113, 133, 0.14);
+  --green-bg: rgba(52, 211, 153, 0.14);
+  --amber-bg: rgba(245, 158, 11, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+
+/* Header */
+.hero {
+  background: linear-gradient(135deg, #131d31 0%, #1a2946 100%);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+.hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.lct-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 800;
+  color: #4ade80; background: rgba(34, 197, 94, 0.14); border: 1.5px solid #22c55e;
+  letter-spacing: 0.03em; text-shadow: 0 0 10px rgba(74, 222, 128, 0.35);
+}
+.subj-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.spill {
+  padding: 7px 13px; border-radius: 999px; border: 1px solid var(--edge);
+  background: var(--panel); color: var(--dim); font-size: 0.86rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: all .14s;
+}
+.spill:hover { border-color: var(--amber); color: var(--text); }
+.spill.active { background: var(--amber); color: #0b1220; border-color: var(--amber); }
+.hero h1 { margin: 0; font-size: 1.45rem; color: var(--amber); }
+.hero p { margin: 6px 0 0; color: var(--dim); font-size: 0.92rem; }
+.course-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.course-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+  border: 1px solid var(--cyan); background: rgba(56, 189, 248, 0.1); color: var(--cyan);
+  transition: transform .12s ease, background .15s ease;
+}
+.course-pill:hover { background: rgba(56, 189, 248, 0.2); transform: translateY(-1px); }
+.course-pill.amber { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
+.course-pill.amber:hover { background: rgba(245, 158, 11, 0.24); }
+
+/* Stats strip */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px; margin-bottom: 16px;
+}
+.stat {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; padding: 12px 14px;
+}
+.stat .lbl { font-size: 0.8rem; color: var(--dim); }
+.stat .val { font-size: 1.4rem; font-weight: 700; margin-top: 2px; }
+.stat.danger { border-color: var(--red); background: var(--red-bg); }
+.stat.danger .val { color: var(--red); }
+
+/* Mode Tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab {
+  padding: 10px 16px; border-radius: 10px; border: 1px solid var(--edge);
+  background: var(--panel); color: var(--dim); font-size: 0.92rem; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+}
+.tab:hover { border-color: var(--cyan); color: var(--text); }
+.tab.active { background: var(--cyan); color: #09111e; border-color: var(--cyan); }
+.tab.iso-tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+.badge {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: 0.78rem; background: rgba(0,0,0,0.28); color: inherit;
+}
+
+/* Filters */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 16px;
+}
+select, input[type="search"] {
+  background: var(--bg); color: var(--text); border: 1px solid var(--edge);
+  border-radius: 8px; padding: 8px 10px; font-size: 0.9rem; font-family: inherit;
+}
+input[type="search"] { flex: 1; min-width: 180px; }
+.btn {
+  padding: 8px 14px; border-radius: 8px; border: 1px solid var(--edge);
+  background: var(--card); color: var(--text); font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; font-family: inherit;
+}
+.btn:hover { border-color: var(--cyan); }
+.btn.primary { background: var(--amber); color: #0b1220; border-color: var(--amber); }
+.btn.danger { border-color: var(--red); color: var(--red); background: transparent; }
+
+/* Question Card */
+.qcard {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 16px;
+  padding: 22px; margin-bottom: 16px;
+}
+.qmeta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.tag {
+  font-size: 0.78rem; padding: 3px 9px; border-radius: 6px;
+  background: var(--card); border: 1px solid var(--edge); color: var(--dim);
+}
+.tag.subj { color: var(--cyan); border-color: rgba(56,189,248,0.4); }
+.tag.err { color: var(--amber); border-color: var(--amber); background: var(--amber-bg); font-weight: 700; }
+.tag.iso { color: #fff; background: var(--red); border-color: var(--red); font-weight: 700; }
+
+.qstem { font-size: 1.12rem; font-weight: 600; margin-bottom: 16px; line-height: 1.65; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  text-align: left; width: 100%; padding: 13px 16px; border-radius: 10px;
+  border: 1px solid var(--edge); background: var(--card); color: var(--text);
+  font-size: 0.98rem; line-height: 1.5; cursor: pointer; font-family: inherit;
+  transition: border-color .12s, background .12s;
+}
+.opt:hover:not(:disabled) { border-color: var(--cyan); background: #203152; }
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--green); background: var(--green-bg); color: #d1fae5; font-weight: 600; }
+.opt.wrong { border-color: var(--red); background: var(--red-bg); color: #ffe4e6; }
+.opt.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.18); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35); }
+.exam-bar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: var(--card); border: 1px solid var(--edge); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 16px;
+}
+/* Power BI Strategic Dashboard */
+.bi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.bi-card {
+  background: linear-gradient(180deg, #162238 0%, #111b2e 100%);
+  border: 1px solid var(--edge); border-radius: 14px; padding: 18px 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+.bi-card h3 { margin: 0 0 12px; font-size: 1.02rem; color: var(--cyan); display: flex; align-items: center; justify-content: space-between; }
+.bi-bar-row { margin-bottom: 12px; }
+.bi-bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 4px; }
+.bi-track { height: 10px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+.bi-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+.bi-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.bi-table th, .bi-table td { padding: 9px 8px; border-bottom: 1px solid rgba(42,60,94,0.6); text-align: left; }
+.bi-table th { color: var(--dim); font-weight: 600; font-size: 0.8rem; }
+.pill-lv { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+.lv-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+.lv-amb { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+.lv-grn { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+
+.feedback {
+  margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-size: 0.94rem;
+  display: none;
+}
+.feedback.ok { display: block; background: var(--green-bg); border: 1px solid var(--green); color: #a7f3d0; }
+.feedback.ng { display: block; background: var(--red-bg); border: 1px solid var(--red); color: #fecdd3; }
+
+.qactions {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--edge);
+}
+
+/* Essay / List view */
+.list-item {
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+.empty {
+  text-align: center; padding: 48px 20px; color: var(--dim);
+  background: var(--panel); border: 1px dashed var(--edge); border-radius: 14px;
+}
+.footer-tools {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 18px;
+}
+.motto-footer {
+  margin-top: 28px; padding-top: 14px; border-top: 1px dashed rgba(42, 60, 94, 0.45);
+  text-align: center; font-size: 0.86rem; color: var(--dim); opacity: 0.55; letter-spacing: 0.06em;
+}
+html, body { overflow-x: hidden; }
+.tag.law-note { color: #fde68a; border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.12); font-weight: 600; }
+
+/* Mobile-first & one-hand phone layout */
+@media (max-width: 640px) {
+  .wrap { padding: 12px 10px 56px; }
+  .hero { padding: 14px 14px; border-radius: 12px; margin-bottom: 12px; }
+  .hero h1 { font-size: 1.18rem; line-height: 1.35; }
+  .hero p { font-size: 0.84rem; }
+  .course-links { gap: 6px; margin-top: 10px; }
+  .course-pill { padding: 6px 10px; font-size: 0.8rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat { padding: 10px 10px; }
+  .stat .val { font-size: 1.2rem; }
+  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tab { padding: 10px 8px; font-size: 0.82rem; text-align: center; }
+  .subj-pills { gap: 6px; }
+  .spill { padding: 6px 10px; font-size: 0.8rem; }
+  .filters { padding: 10px; gap: 8px; }
+  .filters select, .filters input[type="search"] { width: 100%; min-width: 0; font-size: 0.92rem; }
+  .qcard { padding: 14px 12px; border-radius: 12px; }
+  .qstem { font-size: 1.05rem; line-height: 1.65; margin-bottom: 14px; }
+  .opt { padding: 14px 12px; font-size: 0.96rem; min-height: 50px; line-height: 1.5; }
+  .qactions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .qactions > div { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .qactions .btn { padding: 12px 10px; font-size: 0.94rem; text-align: center; }
+  .bi-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>司法特考監所管理員四合一歷屆考題刷題平台（111–115 年）</h1>
+        <p>司法四等監所管理員 × 警察四等行政警察｜共 <strong>950 題選擇題 ＋ 51 題申論題</strong>｜答錯自動記錄，<strong>答錯超過 5 次自動隔離至「常答錯區」</strong></p>
+      </div>
+      <span class="lct-badge">Created by LCT</span>
+    </div>
+    <div class="course-links">
+      <a class="course-pill" href="criminal-law/">🎧 1. 刑法概要（全 11 章）</a>
+      <a class="course-pill amber" href="prison-act/">🎧 2. 監獄行刑法概要（全 17 章）</a>
+      <a class="course-pill" style="border-color:var(--green);color:var(--green);background:var(--green-bg);" href="prison-science/">🎧 3. 監獄學概要（全 7 章）</a>
+      <a class="course-pill" style="border-color:var(--red);color:var(--red);background:var(--red-bg);" href="criminology/">🎧 4. 犯罪學概要（全 9 章）</a>
+      <a class="course-pill" style="border-color:var(--edge);color:var(--dim);background:var(--card);" href="exam-radar-116/">📊 116 考點雷達總覽</a>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="lbl">目前篩選題數</div><div class="val" id="stFiltered">0</div></div>
+    <div class="stat"><div class="lbl">累計作答 / 答對率</div><div class="val" id="stAcc">0 / 0%</div></div>
+    <div class="stat"><div class="lbl">錯題本題數</div><div class="val" id="stWrong" style="color:var(--amber)">0</div></div>
+    <div class="stat danger"><div class="lbl">🚨 常答錯隔離區（錯 &gt; 5 次）</div><div class="val" id="stIso">0</div></div>
+    <div class="stat" style="border-color:rgba(56,189,248,0.5);"><div class="lbl">🧭 戰略最急需補強</div><div class="val" id="stWeak" style="font-size:0.95rem;color:var(--cyan);margin-top:6px;">尚無作答紀錄</div></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-mode="all">📝 全部題庫刷題 <span class="badge" id="bAll">950</span></button>
+    <button class="tab" data-mode="wrong">🔁 錯題本重刷 <span class="badge" id="bWrong">0</span></button>
+    <button class="tab iso-tab" data-mode="isolated">🚨 常答錯隔離區（&gt;5次）<span class="badge" id="bIso">0</span></button>
+    <button class="tab" data-mode="exam">🎯 自訂組卷（至多50題）</button>
+    <button class="tab" data-mode="essays">📖 歷屆申論題庫 <span class="badge" id="bEssay">51</span></button>
+    <button class="tab" data-mode="bi" style="border-color:rgba(56,189,248,0.55);">📊 BI 戰略分析</button>
+    <button class="tab" data-mode="ocr" style="border-color:rgba(52,211,153,0.55);">📥 匯入試題 PDF (OCR)</button>
+  </nav>
+
+  <div class="subj-pills" id="subjPills">
+    <button class="spill active" data-subj="">全部四科 (950)</button>
+    <button class="spill" data-subj="刑法概要">1. 刑法概要 (375)</button>
+    <button class="spill" data-subj="監獄行刑法概要">2. 監獄行刑法概要 (250)</button>
+    <button class="spill" data-subj="監獄學概要">3. 監獄學概要 (100)</button>
+    <button class="spill" data-subj="犯罪學概要">4. 犯罪學概要 (223)</button>
+  </div>
+
+  <section class="filters">
+    <select id="fSubj">
+      <option value="">全部四科</option>
+      <option value="刑法概要">1. 刑法概要 (375)</option>
+      <option value="監獄行刑法概要">2. 監獄行刑法概要 (250)</option>
+      <option value="監獄學概要">3. 監獄學概要 (100)</option>
+      <option value="犯罪學概要">4. 犯罪學概要 (223)</option>
+    </select>
+    <select id="fYear">
+      <option value="">全部年度 (111–115)</option>
+      <option value="115">115 年</option>
+      <option value="114">114 年</option>
+      <option value="113">113 年</option>
+      <option value="112">112 年</option>
+      <option value="111">111 年</option>
+    </select>
+    <select id="fExam">
+      <option value="">全部類科</option>
+      <option value="司法四等監所">司法四等｜監所管理員</option>
+      <option value="警察四等行政">警察四等｜行政警察</option>
+    </select>
+    <select id="fTopic">
+      <option value="">全部章節／考點</option>
+    </select>
+    <input type="search" id="fSearch" placeholder="搜尋題幹或考點關鍵字（例如：戒具、緊急避難、情境預防）">
+    <button class="btn primary" id="btnShuffle">🎲 隨機抽題</button>
+  </section>
+
+  <main id="stage"></main>
+
+  <div class="footer-tools">
+    <button class="btn" id="btnExport">⬇ 匯出學習／錯題紀錄 (JSON)</button>
+    <label class="btn" style="cursor:pointer;">⬆ 匯入紀錄 <input type="file" id="inpImport" accept=".json" hidden></label>
+    <button class="btn danger" id="btnReset">重置作答紀錄</button>
+  </div>
+  <footer class="motto-footer">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</footer>
+</div>
+
+<script src="drill-data.js"></script>
+<script>
+'use strict';
+const STORAGE_KEY = 'corrections_4in1_drill_v1';
+const CUSTOM_Q_KEY = 'corrections_4in1_custom_q_v1';
+const ISO_THRESHOLD = 5; // 答錯超過 5 次（> 5，即第 6 次起）自動隔離至常答錯區
+
+let state = loadState();
+let customQuestions = loadCustomQuestions();
+function loadCustomQuestions() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_Q_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return [];
+}
+function saveCustomQuestions() {
+  localStorage.setItem(CUSTOM_Q_KEY, JSON.stringify(customQuestions));
+}
+function getAllQuestions() {
+  return [...(window.DRILL_QUESTIONS || []), ...customQuestions];
+}
+let mode = 'all'; // 'all' | 'wrong' | 'isolated' | 'exam' | 'essays'
+let shuffled = false;
+let currentList = [];
+let cursor = 0;
+
+// 自訂組卷狀態
+let examPack = []; // array of question objects (max 50, unique)
+let examCursor = 0;
+let examAnswers = {}; // q.id -> { picked, confirmed, ok }
+let examCount = 50;
+let examMix = 'mix'; // 'mix' | 'chapter'
+let examShowSummary = false;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { totalAnswered: 0, totalCorrect: 0, records: {} };
+  // records[id] = { wrongCount: number, rightCount: number, inWrongBook: boolean, isolated: boolean }
+}
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function getRec(id) {
+  if (!state.records[id]) {
+    state.records[id] = { wrongCount: 0, rightCount: 0, inWrongBook: false, isolated: false };
+  }
+  return state.records[id];
+}
+
+const SUBJ_ORDER = { '刑法概要': 1, '監獄行刑法概要': 2, '監獄學概要': 3, '犯罪學概要': 4 };
+
+function refreshTopics() {
+  const subj = document.getElementById('fSubj').value;
+  const sel = document.getElementById('fTopic');
+  const prev = sel.value;
+  const topics = new Set();
+  for (const q of getAllQuestions()) {
+    if (!subj || q.subject === subj) topics.add(q.topic);
+  }
+  const sorted = [...topics].sort();
+  sel.innerHTML = '<option value="">全部章節／考點</option>' +
+    sorted.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  if (sorted.includes(prev)) sel.value = prev;
+}
+
+function getFiltered() {
+  const subj = document.getElementById('fSubj').value;
+  const yr = document.getElementById('fYear').value;
+  const ex = document.getElementById('fExam').value;
+  const tp = document.getElementById('fTopic').value;
+  const kw = document.getElementById('fSearch').value.trim().toLowerCase();
+
+  if (mode === 'essays') {
+    return (window.DRILL_ESSAYS || []).filter(item =>
+      (!subj || item.subject === subj) &&
+      (!yr || item.year === yr) &&
+      (!ex || item.exam === ex) &&
+      (!tp || item.topic === tp) &&
+      (!kw || item.q.toLowerCase().includes(kw) || item.topic.toLowerCase().includes(kw))
+    ).sort((a, b) => (SUBJ_ORDER[a.subject] || 9) - (SUBJ_ORDER[b.subject] || 9) || Number(b.year) - Number(a.year));
+  }
+
+  let list = getAllQuestions().filter(item => {
+    if (subj && item.subject !== subj) return false;
+    if (yr && item.year !== yr) return false;
+    if (ex && item.exam !== ex) return false;
+    if (tp && item.topic !== tp) return false;
+    if (kw && !item.q.toLowerCase().includes(kw) && !item.topic.toLowerCase().includes(kw) && !item.opts.some(o => o.toLowerCase().includes(kw))) return false;
+    const rec = state.records[item.id];
+    if (mode === 'wrong') return rec && rec.inWrongBook && !rec.isolated;
+    if (mode === 'isolated') return rec && (rec.isolated || rec.wrongCount > ISO_THRESHOLD);
+    return true;
+  });
+
+  if (mode === 'isolated') {
+    list.sort((a, b) => (getRec(b.id).wrongCount) - (getRec(a.id).wrongCount));
+  } else if (shuffled) {
+    list = [...list].sort(() => Math.random() - 0.5);
+  } else {
+    list.sort((a, b) => (SUBJ_ORDER[a.subject] || 9) - (SUBJ_ORDER[b.subject] || 9) || Number(b.year) - Number(a.year) || a.no - b.no);
+  }
+  return list;
+}
+
+function computeBI() {
+  const all = getAllQuestions();
+  const subjMap = {};
+  const topicMap = {};
+  for (const s of ['刑法概要', '監獄行刑法概要', '監獄學概要', '犯罪學概要']) {
+    subjMap[s] = { subject: s, total: 0, answeredQ: 0, right: 0, wrong: 0 };
+  }
+  for (const q of all) {
+    const sm = subjMap[q.subject];
+    if (sm) sm.total++;
+    const key = `${q.subject}|||${q.topic}`;
+    if (!topicMap[key]) topicMap[key] = { subject: q.subject, topic: q.topic, total: 0, answeredQ: 0, right: 0, wrong: 0, iso: 0 };
+    const tm = topicMap[key];
+    tm.total++;
+    const r = state.records[q.id];
+    if (r && (r.rightCount > 0 || r.wrongCount > 0)) {
+      if (sm) { sm.answeredQ++; sm.right += r.rightCount; sm.wrong += r.wrongCount; }
+      tm.answeredQ++;
+      tm.right += r.rightCount;
+      tm.wrong += r.wrongCount;
+      if (r.isolated || r.wrongCount > ISO_THRESHOLD) tm.iso++;
+    }
+  }
+  const topics = Object.values(topicMap).map(t => {
+    const attempts = t.right + t.wrong;
+    const acc = attempts ? Math.round((t.right / attempts) * 100) : null;
+    return { ...t, attempts, acc };
+  });
+  const attemptedTopics = topics.filter(t => t.attempts > 0)
+    .sort((a, b) => (a.acc - b.acc) || (b.wrong - a.wrong) || (b.total - a.total));
+  const hotTopics = [...topics].sort((a, b) => b.total - a.total).slice(0, 6);
+  return { subjList: Object.values(subjMap), attemptedTopics, hotTopics };
+}
+
+function jumpToTopic(subj, topic) {
+  document.getElementById('fSubj').value = subj;
+  document.querySelectorAll('#subjPills .spill').forEach(b => b.classList.toggle('active', b.dataset.subj === subj));
+  refreshTopics();
+  document.getElementById('fTopic').value = topic;
+  mode = 'all';
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.mode === 'all'));
+  cursor = 0;
+  render();
+}
+
+function updateStats() {
+  const all = getAllQuestions();
+  let wrongCnt = 0, isoCnt = 0;
+  for (const q of all) {
+    const r = state.records[q.id];
+    if (!r) continue;
+    if (r.isolated || r.wrongCount > ISO_THRESHOLD) isoCnt++;
+    else if (r.inWrongBook) wrongCnt++;
+  }
+  document.getElementById('bAll').textContent = all.length;
+  document.getElementById('bWrong').textContent = wrongCnt;
+  document.getElementById('bIso').textContent = isoCnt;
+  document.getElementById('bEssay').textContent = (window.DRILL_ESSAYS || []).length;
+
+  document.getElementById('stFiltered').textContent = currentList.length;
+  const pct = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  document.getElementById('stAcc').textContent = `${state.totalAnswered} 題 / ${pct}%`;
+  document.getElementById('stWrong').textContent = wrongCnt;
+  document.getElementById('stIso').textContent = isoCnt;
+
+  const bi = computeBI();
+  const weakEl = document.getElementById('stWeak');
+  if (weakEl) {
+    if (bi.attemptedTopics.length && bi.attemptedTopics[0].acc < 85) {
+      const w = bi.attemptedTopics[0];
+      weakEl.textContent = `${w.subject.replace('概要','')}｜${w.topic.slice(0,12)} (${w.acc}%)`;
+      weakEl.style.color = w.acc < 60 ? 'var(--red)' : 'var(--amber)';
+    } else if (bi.attemptedTopics.length) {
+      weakEl.textContent = '各已刷章節皆 ≥85%！';
+      weakEl.style.color = 'var(--green)';
+    } else {
+      weakEl.textContent = '尚未作答（點「BI 戰略分析」看熱區）';
+      weakEl.style.color = 'var(--cyan)';
+    }
+  }
+}
+
+let ocrDraft = { status: '', rawText: '', parsed: [], subj: '刑法概要', year: '116', exam: '司法四等監所', topic: '匯入新考題' };
+
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('無法載入模組：' + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function ensurePdfJs() {
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
+async function ensureTesseract() {
+  await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+}
+
+function cleanMoexText(txt) {
+  return String(txt || '')
+    .replace(/\ue18c/g, '(A)').replace(/\ue18d/g, '(B)').replace(/\ue18e/g, '(C)').replace(/\ue18f/g, '(D)')
+    .replace(/[（(]\s*([A-Da-d])\s*[)）]/g, (_, l) => `(${l.toUpperCase()})`);
+}
+
+function parseAnswerText(txt) {
+  const map = {};
+  const cleaned = cleanMoexText(txt);
+  // Pattern 1: 第1題 A / 1. A / 1 A
+  const lines = cleaned.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  for (let i = 0; i < lines.length; i++) {
+    const mInline = lines[i].match(/^(?:第\s*)?(\d{1,3})\s*(?:題|[.、:：\s])\s*([A-D]|一律給分)$/i);
+    if (mInline) map[Number(mInline[1])] = mInline[2].toUpperCase();
+  }
+  // Pattern 2: MOEX tabular layout (第1題..第100題 with N answer letters in 1..N order)
+  const qNums = [...new Set([...cleaned.matchAll(/第\s*(\d{1,3})\s*題/g)].map(m => Number(m[1])))].sort((a, b) => a - b);
+  const letters = [...cleaned.matchAll(/(?:^|\s)([A-D])(?=\s|$)/gm)].map(m => m[1]);
+  if (qNums.length >= 5 && letters.length >= 5) {
+    const count = Math.min(qNums.length, letters.length);
+    for (let i = 0; i < count; i++) {
+      if (!map[qNums[i]]) map[qNums[i]] = letters[i];
+    }
+  }
+  return map;
+}
+
+function parseQuestionsFromText(rawText, ansMap, meta) {
+  const cleaned = cleanMoexText(rawText);
+  const items = [];
+  // Match numbered questions containing (A) ... (B) ... (C) ... (D) ...
+  const blocks = cleaned.split(/(?:^|\n)\s*(?:【答案[:：]\s*([A-D]|一律給分)】\s*)?(\d{1,3})\s*[.、．\s]\s*(?=[^\d])/g);
+  // Simpler robust line-accumulator
+  const lines = cleaned.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  let cur = null;
+  const flush = () => {
+    if (!cur) return;
+    const joined = cur.buf.join(' ').replace(/\s+/g, ' ').trim();
+    const m = joined.match(/^(.*?)\(A\)\s*(.*?)\s*\(B\)\s*(.*?)\s*\(C\)\s*(.*?)\s*\(D\)\s*(.*)$/);
+    if (m) {
+      let ans = cur.inlineAns || ansMap[cur.no] || 'A';
+      if (ans === '一律給分') ans = 'ALL';
+      items.push({
+        id: `custom-${meta.subj}-${meta.year}-${cur.no}-${Date.now()}-${items.length}`,
+        subject: meta.subj,
+        year: meta.year,
+        exam: meta.exam,
+        no: cur.no,
+        topic: meta.topic || 'OCR 匯入考題',
+        q: m[1].trim(),
+        opts: [m[2].trim(), m[3].trim(), m[4].trim(), m[5].trim()],
+        ans,
+        note: cur.inlineAns || ansMap[cur.no] ? '由 PDF／OCR 匯入' : '未附標準答案 PDF（預設 A，可手動核對）'
+      });
+    }
+    cur = null;
+  };
+
+  for (const ln of lines) {
+    if (/^(代號|頁次|※注意|考試別|等別|類科|科目|考試時間|座號)[:：]/.test(ln)) continue;
+    const mStart = ln.match(/^(?:【答案[:：]\s*([A-D]|一律給分)】\s*)?(\d{1,3})(?:\s*[.、．]\s*|\s+)(.+)$/);
+    if (mStart && Number(mStart[2]) >= 1 && Number(mStart[2]) <= 100) {
+      flush();
+      cur = { inlineAns: mStart[1] || '', no: Number(mStart[2]), buf: [mStart[3]] };
+    } else if (/^\d{1,3}$/.test(ln) && Number(ln) >= 1 && Number(ln) <= 100) {
+      flush();
+      cur = { inlineAns: '', no: Number(ln), buf: [] };
+    } else if (cur) {
+      cur.buf.push(ln);
+    }
+  }
+  flush();
+  return items;
+}
+
+async function extractPdfWithOcrFallback(file, label, onProgress) {
+  await ensurePdfJs();
+  const buf = await file.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+  let fullText = '';
+  let textChars = 0;
+
+  for (let p = 1; p <= pdf.numPages; p++) {
+    onProgress(`${label}：讀取第 ${p} / ${pdf.numPages} 頁文字層...`);
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    const lineMap = new Map();
+    for (const it of tc.items) {
+      if (!it.str) continue;
+      const yKey = Math.round((it.transform?.[5] || 0) / 3) * 3;
+      if (!lineMap.has(yKey)) lineMap.set(yKey, []);
+      lineMap.get(yKey).push({ x: it.transform?.[4] || 0, w: it.width || 0, str: it.str });
+    }
+    const sortedYs = Array.from(lineMap.keys()).sort((a, b) => b - a);
+    const pageLines = sortedYs.map(y => {
+      const row = lineMap.get(y).sort((a, b) => a.x - b.x);
+      let out = '';
+      for (let i = 0; i < row.length; i++) {
+        if (i > 0 && row[i].x - (row[i - 1].x + row[i - 1].w) > 3 && !out.endsWith(' ') && !row[i].str.startsWith(' ')) {
+          out += ' ';
+        }
+        out += row[i].str;
+      }
+      return out.trim();
+    }).filter(l => l && !/^\d{4,5}$/.test(l));
+    const pageStr = pageLines.join('\n').replace(/\s+\d{5}$/gm, '');
+    textChars += pageStr.replace(/\s+/g, '').length;
+    fullText += pageStr + '\n';
+  }
+
+  // 若為掃描圖片型 PDF（每頁平均少於 40 字），自動切換 Tesseract.js 繁中 OCR
+  if (textChars < pdf.numPages * 40) {
+    onProgress(`${label}：偵測為掃描圖 PDF，載入繁中 OCR 引擎（首次約需 15–20 MB）...`);
+    await ensureTesseract();
+    const worker = await window.Tesseract.createWorker('chi_tra');
+    fullText = '';
+    for (let p = 1; p <= pdf.numPages; p++) {
+      onProgress(`${label}：OCR 掃描辨識第 ${p} / ${pdf.numPages} 頁...`);
+      const page = await pdf.getPage(p);
+      const vp = page.getViewport({ scale: 2.0 });
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const { data: { text } } = await worker.recognize(canvas);
+      fullText += text + '\n';
+    }
+    await worker.terminate();
+  }
+  return fullText;
+}
+
+function renderOcrMode(stage) {
+  stage.innerHTML = `
+    <div class="qcard">
+      <h2 style="margin:0 0 8px;color:var(--green);">📥 匯入新試題 PDF（支援純文字抽取 ＋ 掃描版繁中 OCR）</h2>
+      <p style="margin:0 0 16px;color:var(--dim);font-size:0.92rem;">
+        純前端運行，支援直接掛在 GitHub Pages！若是考選部向量 PDF 會瞬間抽取；若是掃描／拍照版 PDF 則自動啟用瀏覽器端 <strong>Tesseract.js 繁中 OCR</strong> 辨識並匯入題庫。
+      </p>
+
+      <div class="filters" style="background:var(--card);margin-bottom:14px;">
+        <select id="ocrSubj">
+          <option value="刑法概要" ${ocrDraft.subj==='刑法概要'?'selected':''}>1. 刑法概要</option>
+          <option value="監獄行刑法概要" ${ocrDraft.subj==='監獄行刑法概要'?'selected':''}>2. 監獄行刑法概要</option>
+          <option value="監獄學概要" ${ocrDraft.subj==='監獄學概要'?'selected':''}>3. 監獄學概要</option>
+          <option value="犯罪學概要" ${ocrDraft.subj==='犯罪學概要'?'selected':''}>4. 犯罪學概要</option>
+        </select>
+        <input id="ocrYear" type="text" value="${escapeHtml(ocrDraft.year)}" placeholder="年度（如 116）" style="width:90px;background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;">
+        <select id="ocrExam">
+          <option value="司法四等監所" ${ocrDraft.exam==='司法四等監所'?'selected':''}>司法四等｜監所管理員</option>
+          <option value="警察四等行政" ${ocrDraft.exam==='警察四等行政'?'selected':''}>警察四等｜行政警察</option>
+        </select>
+        <input id="ocrTopic" type="text" value="${escapeHtml(ocrDraft.topic)}" placeholder="章節／考點分類" style="flex:1;min-width:150px;background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;">
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px;">
+        <label id="dropQ" style="display:block;border:2px dashed var(--cyan);border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:rgba(56,189,248,0.06);">
+          <div style="font-weight:700;color:var(--cyan);margin-bottom:4px;">📄 拖曳或點擊選擇「試題 PDF」（必填）</div>
+          <div id="lblQFile" style="font-size:0.84rem;color:var(--dim);">尚未選擇檔案</div>
+          <input type="file" id="inpPdfQ" accept=".pdf" hidden>
+        </label>
+        <label id="dropA" style="display:block;border:2px dashed var(--edge);border-radius:12px;padding:18px;text-align:center;cursor:pointer;background:rgba(255,255,255,0.02);">
+          <div style="font-weight:700;color:var(--amber);margin-bottom:4px;">✅ 拖曳或點擊選擇「標準答案 PDF」（選填）</div>
+          <div id="lblAFile" style="font-size:0.84rem;color:var(--dim);">未選擇時可由題目內文自動偵測</div>
+          <input type="file" id="inpPdfA" accept=".pdf" hidden>
+        </label>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+        <button class="btn primary" id="btnRunOcr">🔍 開始掃描／OCR 辨識</button>
+        <button class="btn" id="btnClearCustom" style="border-color:var(--red);color:var(--red);">🗑 清空已匯入自訂題庫（目前 ${customQuestions.length} 題）</button>
+        <span id="ocrStatus" style="font-size:0.9rem;color:var(--cyan);font-weight:600;">${escapeHtml(ocrDraft.status)}</span>
+      </div>
+
+      ${ocrDraft.parsed.length ? `
+        <div style="border-top:1px solid var(--edge);padding-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <strong style="color:var(--green);">已成功辨識 ${ocrDraft.parsed.length} 題選擇題（預覽前 10 題）：</strong>
+            <button class="btn primary" id="btnCommitOcr" style="background:var(--green);border-color:var(--green);">✅ 確認合併加入題庫（共 ${ocrDraft.parsed.length} 題）</button>
+          </div>
+          ${ocrDraft.parsed.slice(0, 10).map(q => `
+            <div class="list-item">
+              <div class="qmeta"><span class="tag subj">${q.subject}</span><span class="tag">${q.year}年｜第${q.no}題</span><span class="tag err">答案：${q.ans}</span></div>
+              <div style="font-size:0.92rem;">${escapeHtml(q.q)}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+
+  let qFile = null, aFile = null;
+  const setStatus = msg => {
+    ocrDraft.status = msg;
+    const el = document.getElementById('ocrStatus');
+    if (el) el.textContent = msg;
+  };
+  const wireDrop = (boxId, inpId, lblId, setter) => {
+    const box = document.getElementById(boxId);
+    const inp = document.getElementById(inpId);
+    const lbl = document.getElementById(lblId);
+    inp.onchange = e => { if (e.target.files[0]) { setter(e.target.files[0]); lbl.textContent = e.target.files[0].name; } };
+    box.ondragover = e => { e.preventDefault(); box.style.background = 'rgba(56,189,248,0.16)'; };
+    box.ondragleave = () => { box.style.background = ''; };
+    box.ondrop = e => {
+      e.preventDefault(); box.style.background = '';
+      if (e.dataTransfer.files[0]) { setter(e.dataTransfer.files[0]); lbl.textContent = e.dataTransfer.files[0].name; }
+    };
+  };
+  wireDrop('dropQ', 'inpPdfQ', 'lblQFile', f => { qFile = f; });
+  wireDrop('dropA', 'inpPdfA', 'lblAFile', f => { aFile = f; });
+
+  document.getElementById('btnRunOcr').onclick = async () => {
+    if (!qFile) { alert('請先拖曳或選擇「試題 PDF」檔案！'); return; }
+    ocrDraft.subj = document.getElementById('ocrSubj').value;
+    ocrDraft.year = document.getElementById('ocrYear').value.trim() || '116';
+    ocrDraft.exam = document.getElementById('ocrExam').value;
+    ocrDraft.topic = document.getElementById('ocrTopic').value.trim() || 'OCR 匯入考題';
+    try {
+      const qTxt = await extractPdfWithOcrFallback(qFile, '試題 PDF', setStatus);
+      let ansMap = {};
+      if (aFile) {
+        const aTxt = await extractPdfWithOcrFallback(aFile, '答案 PDF', setStatus);
+        ansMap = parseAnswerText(aTxt);
+      }
+      const parsed = parseQuestionsFromText(qTxt, ansMap, ocrDraft);
+      ocrDraft.rawText = qTxt;
+      ocrDraft.parsed = parsed;
+      setStatus(parsed.length ? `辨識完成！共解析出 ${parsed.length} 題選擇題。` : '辨識完成，但未偵測到標準 (A)(B)(C)(D) 格式選擇題，請確認 PDF 清晰度。');
+      render();
+    } catch (err) {
+      setStatus('辨識失敗：' + err.message);
+    }
+  };
+
+  document.getElementById('btnClearCustom').onclick = () => {
+    if (!customQuestions.length) return alert('目前無自訂匯入題目。');
+    if (confirm(`確定要清空 ${customQuestions.length} 題自訂匯入題目嗎？（不影響內建 948 題官方題庫）`)) {
+      customQuestions = [];
+      saveCustomQuestions();
+      refreshTopics();
+      render();
+    }
+  };
+
+  const commitBtn = document.getElementById('btnCommitOcr');
+  if (commitBtn) {
+    commitBtn.onclick = () => {
+      customQuestions = [...customQuestions, ...ocrDraft.parsed];
+      saveCustomQuestions();
+      const added = ocrDraft.parsed.length;
+      ocrDraft.parsed = [];
+      ocrDraft.status = `✅ 已成功將 ${added} 題合併至題庫！目前總題庫數：${getAllQuestions().length} 題。`;
+      refreshTopics();
+      render();
+    };
+  }
+}
+
+function renderBI(stage) {
+  const { subjList, attemptedTopics, hotTopics } = computeBI();
+  stage.innerHTML = `
+    <div class="bi-grid">
+      <div class="bi-card">
+        <h3><span>📊 四科戰力總覽（覆蓋率 × 正確率）</span><span style="font-size:0.78rem;color:var(--dim);">Power BI 即時診斷</span></h3>
+        ${subjList.map((s, idx) => {
+          const cov = s.total ? Math.round((s.answeredQ / s.total) * 100) : 0;
+          const att = s.right + s.wrong;
+          const acc = att ? Math.round((s.right / att) * 100) : 0;
+          const accCol = !att ? 'var(--dim)' : acc >= 80 ? 'var(--green)' : acc >= 60 ? 'var(--amber)' : 'var(--red)';
+          return `
+            <div class="bi-bar-row">
+              <div class="bi-bar-head">
+                <strong>${idx + 1}. ${s.subject}（${s.answeredQ}/${s.total}題）</strong>
+                <span>覆蓋 ${cov}% ｜ 正確率 <strong style="color:${accCol}">${att ? acc + '%' : '未作答'}</strong></span>
+              </div>
+              <div class="bi-track"><div class="bi-fill" style="width:${cov}%;background:linear-gradient(90deg,var(--cyan),var(--amber));"></div></div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="bi-card">
+        <h3><span>🔥 111–115 高頻出題熱區 Top 6</span><span style="font-size:0.78rem;color:var(--dim);">依歷屆題數排序</span></h3>
+        ${hotTopics.map(t => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(42,60,94,0.45);">
+            <div style="font-size:0.86rem;">
+              <span style="color:var(--amber);font-weight:700;">[${t.subject.replace('概要','')}]</span> ${escapeHtml(t.topic)}
+              <span style="color:var(--dim);font-size:0.78rem;">(${t.total}題${t.acc !== null ? `｜正確率 ${t.acc}%` : ''})</span>
+            </div>
+            <button class="btn bi-jump" data-subj="${escapeHtml(t.subject)}" data-topic="${escapeHtml(t.topic)}" style="padding:4px 10px;font-size:0.78rem;white-space:nowrap;">⚡ 專刷</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="bi-card">
+      <h3><span>🧭 個人弱點章節戰略診斷（最需努力學習排行）</span><span style="font-size:0.78rem;color:var(--dim);">依正確率由低到高排列</span></h3>
+      ${attemptedTopics.length ? `
+        <div style="overflow-x:auto;">
+          <table class="bi-table">
+            <thead>
+              <tr><th>優先級</th><th>科目</th><th>章節／考點</th><th>已作答/總題數</th><th>答錯次數</th><th>正確率</th><th>戰略行動</th></tr>
+            </thead>
+            <tbody>
+              ${attemptedTopics.slice(0, 12).map(t => {
+                const lv = t.acc < 60 ? '<span class="pill-lv lv-red">🔴 急需搶救</span>' : t.acc < 80 ? '<span class="pill-lv lv-amb">🟡 加強鞏固</span>' : '<span class="pill-lv lv-grn">🟢 穩定領先</span>';
+                return `
+                  <tr>
+                    <td>${lv}</td>
+                    <td style="color:var(--cyan);font-weight:600;">${t.subject.replace('概要','')}</td>
+                    <td>${escapeHtml(t.topic)}</td>
+                    <td>${t.answeredQ} / ${t.total}</td>
+                    <td style="color:${t.wrong > 0 ? 'var(--red)' : 'var(--dim)'};font-weight:700;">${t.wrong} 次${t.iso ? ` (隔離${t.iso})` : ''}</td>
+                    <td><strong>${t.acc}%</strong></td>
+                    <td><button class="btn primary bi-jump" data-subj="${escapeHtml(t.subject)}" data-topic="${escapeHtml(t.topic)}" style="padding:4px 10px;font-size:0.8rem;">⚡ 專刷此章</button></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<div class="empty" style="padding:28px;">目前尚未有作答紀錄！請先點右側「🔥 111–115 高頻出題熱區」任一章節開始刷題，系統將即時產出您的個人紅黃綠燈弱點診斷表。</div>'}
+    </div>
+  `;
+
+  stage.querySelectorAll('.bi-jump').forEach(btn => {
+    btn.addEventListener('click', () => jumpToTopic(btn.dataset.subj, btn.dataset.topic));
+  });
+}
+
+function buildExamPack() {
+  const pool = getFiltered();
+  const seen = new Set();
+  const unique = [];
+  for (const q of pool) {
+    if (!seen.has(q.id)) {
+      seen.add(q.id);
+      unique.push(q);
+    }
+  }
+  // Fisher-Yates shuffle
+  for (let i = unique.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [unique[i], unique[j]] = [unique[j], unique[i]];
+  }
+  const n = Math.min(50, Math.max(1, Number(examCount) || 50));
+  examPack = unique.slice(0, n);
+  examCursor = 0;
+  examAnswers = {};
+  examShowSummary = false;
+  refreshTopics();
+render();
+}
+
+function renderExamMode(stage) {
+  const poolLen = getFiltered().length;
+  const barHtml = `
+    <div class="exam-bar">
+      <strong style="color:var(--amber);">🎯 自訂模擬考卷生成器（111–115 年不重複抽題）</strong>
+      <label style="font-size:0.88rem;color:var(--dim);">組卷題數（至多50題）：
+        <select id="selExamCount">
+          <option value="10" ${examCount === 10 ? 'selected' : ''}>10 題</option>
+          <option value="20" ${examCount === 20 ? 'selected' : ''}>20 題</option>
+          <option value="30" ${examCount === 30 ? 'selected' : ''}>30 題</option>
+          <option value="50" ${examCount === 50 ? 'selected' : ''}>50 題（上限）</option>
+        </select>
+      </label>
+      <span style="font-size:0.85rem;color:var(--dim);">可用題池：<strong>${poolLen}</strong> 題（可由上方篩選科目／年度／章節混題）</span>
+      <button class="btn primary" id="btnGenExam" style="margin-left:auto;">⚡ 生成不重複考卷</button>
+    </div>
+  `;
+
+  if (!examPack.length) {
+    stage.innerHTML = barHtml + `
+      <div class="empty">
+        請先於上方選擇「科目／年度／類科／章節（不選即為跨章節或跨科混題）」與題數（至多 50 題），<br>
+        再點擊 <strong>「⚡ 生成不重複考卷」</strong>。<br><br>
+        <span style="font-size:0.88rem;color:var(--cyan);">作答方式：點選 (A)(B)(C)(D) 預選後，按下 <strong>「✓ 確定作答」</strong> 即時評分並自動記錄錯題！</span>
+      </div>
+    `;
+    bindExamBar();
+    return;
+  }
+
+  const confirmedEntries = Object.values(examAnswers).filter(a => a.confirmed);
+  const rightCount = confirmedEntries.filter(a => a.ok).length;
+
+  if (examShowSummary) {
+    const score = examPack.length ? Math.round((rightCount / examPack.length) * 100) : 0;
+    const wrongItems = examPack.filter(q => examAnswers[q.id] && examAnswers[q.id].confirmed && !examAnswers[q.id].ok);
+    stage.innerHTML = barHtml + `
+      <div class="qcard">
+        <h2 style="margin:0 0 8px;color:var(--amber);">📊 本回模擬考結算成績：${score} 分</h2>
+        <p style="color:var(--dim);margin:0 0 16px;">總題數：${examPack.length} 題｜已確定作答：${confirmedEntries.length} 題｜答對：<strong style="color:var(--green)">${rightCount}</strong> 題｜答錯：<strong style="color:var(--red)">${wrongItems.length}</strong> 題</p>
+        ${wrongItems.length ? `
+          <div style="margin-bottom:16px;">
+            <div style="font-weight:700;margin-bottom:8px;color:var(--red);">本回錯題一覽（已全數自動收入錯題本，錯超過 5 次將自動隔離）：</div>
+            ${wrongItems.map((q, idx) => `
+              <div class="list-item">
+                <div class="qmeta"><span class="tag subj">${q.subject}</span><span class="tag">${q.year}年｜第${q.no}題</span><span class="tag err">正解：${q.ans === 'ALL' ? '一律給分' : q.ans}</span></div>
+                <div style="font-size:0.95rem;">${idx + 1}. ${escapeHtml(q.q)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '<div class="feedback ok" style="display:block;margin-bottom:16px;">太厲害了！本回全部答對！</div>'}
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn primary" id="btnRegenExam">🔄 再生成一組新考題</button>
+          <button class="btn" id="btnBackToExam">← 回到考卷檢視</button>
+        </div>
+      </div>
+    `;
+    bindExamBar();
+    document.getElementById('btnRegenExam').onclick = buildExamPack;
+    document.getElementById('btnBackToExam').onclick = () => { examShowSummary = false; refreshTopics();
+render(); };
+    return;
+  }
+
+  const item = examPack[examCursor];
+  const ansObj = examAnswers[item.id] || { picked: null, confirmed: false, ok: false };
+  const rec = getRec(item.id);
+  const isIso = rec.isolated || rec.wrongCount > ISO_THRESHOLD;
+  const letters = ['A', 'B', 'C', 'D'];
+  const validAnswers = item.ans === 'ALL' ? ['A', 'B', 'C', 'D'] : item.ans.split('/');
+
+  stage.innerHTML = barHtml + `
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="tag subj">${item.subject}</span>
+        <span class="tag">${item.year} 年｜${item.exam}｜第 ${item.no} 題</span>
+        <span class="tag">${escapeHtml(item.topic)}</span>
+        ${(Number(item.year) <= 113 && (item.subject === '刑法概要' || item.subject === '監獄行刑法概要')) ? `<span class="tag law-note">⚖️ 舊年度法條題，請留意現行修法</span>` : ''}
+        <span id="metaPills" style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+          ${rec.wrongCount > 0 ? `<span class="tag err">累計答錯 ${rec.wrongCount} 次</span>` : ''}
+          ${isIso ? `<span class="tag iso">🚨 已隔離至常答錯區</span>` : ''}
+        </span>
+        <span style="margin-left:auto;color:var(--dim);font-size:0.88rem;">考卷第 ${examCursor + 1} / ${examPack.length} 題（已評 ${confirmedEntries.length} 題）</span>
+      </div>
+      <div class="qstem">${escapeHtml(item.q)}</div>
+      <div class="opts" id="examOptsWrap">
+        ${item.opts.map((opt, idx) => {
+          const l = letters[idx];
+          let cls = 'opt';
+          if (ansObj.confirmed) {
+            if (validAnswers.includes(l)) cls += ' correct';
+            else if (ansObj.picked === l && !ansObj.ok) cls += ' wrong';
+          } else if (ansObj.picked === l) {
+            cls += ' selected';
+          }
+          return `<button class="${cls}" data-letter="${l}" ${ansObj.confirmed ? 'disabled' : ''}><strong>(${l})</strong> ${escapeHtml(opt || '（見題幹）')}</button>`;
+        }).join('')}
+      </div>
+      <div class="feedback ${ansObj.confirmed ? (ansObj.ok ? 'ok' : 'ng') : ''}" id="examFbBox" style="display:${ansObj.confirmed ? 'block' : 'none'}">
+        ${ansObj.confirmed ? (ansObj.ok
+          ? `<strong>✓ 答對了！</strong> 標準答案：<strong>${item.ans === 'ALL' ? '一律給分' : item.ans}</strong>`
+          : `<strong>✕ 答錯了！</strong> 正確答案為：<strong>${item.ans === 'ALL' ? '一律給分' : item.ans}</strong>${rec.wrongCount > ISO_THRESHOLD ? `<div style="margin-top:6px;font-weight:700;color:#fff;background:var(--red);padding:4px 10px;border-radius:6px;display:inline-block;">🚨 本題已累計答錯 ${rec.wrongCount} 次（超過 5 次），已自動隔離至「常答錯隔離區」！</div>` : `<div style="margin-top:4px;font-size:0.86rem;">已自動收錄至「錯題本」（目前累計錯 ${rec.wrongCount} 次，超過 5 次將自動隔離）。</div>`}`) : ''}
+      </div>
+      <div class="qactions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnExamPrev">← 上一題</button>
+          ${!ansObj.confirmed ? `<button class="btn primary" id="btnConfirmAns" ${ansObj.picked ? '' : 'disabled style="opacity:0.45;cursor:not-allowed;"'}>✓ 確定作答</button>` : ''}
+          <button class="btn" id="btnExamNext">下一題 →</button>
+        </div>
+        <button class="btn" id="btnExamFinish" style="border-color:var(--green);color:var(--green);">📊 結算本回成績</button>
+      </div>
+    </div>
+  `;
+
+  bindExamBar();
+  if (!ansObj.confirmed) {
+    document.querySelectorAll('#examOptsWrap .opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        examAnswers[item.id] = { picked: btn.dataset.letter, confirmed: false, ok: false };
+        refreshTopics();
+render();
+      });
+    });
+    const cBtn = document.getElementById('btnConfirmAns');
+    if (cBtn) {
+      cBtn.addEventListener('click', () => {
+        const cur = examAnswers[item.id];
+        if (!cur || !cur.picked || cur.confirmed) return;
+        const ok = validAnswers.includes(cur.picked);
+        cur.confirmed = true;
+        cur.ok = ok;
+        state.totalAnswered++;
+        if (ok) {
+          state.totalCorrect++;
+          rec.rightCount++;
+        } else {
+          rec.wrongCount++;
+          rec.inWrongBook = true;
+          if (rec.wrongCount > ISO_THRESHOLD) rec.isolated = true;
+        }
+        saveState();
+        refreshTopics();
+render();
+      });
+    }
+  }
+  document.getElementById('btnExamPrev').onclick = () => { examCursor = (examCursor - 1 + examPack.length) % examPack.length; refreshTopics();
+render(); };
+  document.getElementById('btnExamNext').onclick = () => { examCursor = (examCursor + 1) % examPack.length; refreshTopics();
+render(); };
+  document.getElementById('btnExamFinish').onclick = () => { examShowSummary = true; refreshTopics();
+render(); };
+}
+
+function bindExamBar() {
+  const sel = document.getElementById('selExamCount');
+  if (sel) sel.onchange = e => { examCount = Number(e.target.value); };
+  const btn = document.getElementById('btnGenExam');
+  if (btn) btn.onclick = buildExamPack;
+}
+
+function render() {
+  currentList = getFiltered();
+  if (cursor >= currentList.length) cursor = 0;
+  updateStats();
+
+  const stage = document.getElementById('stage');
+  if (mode === 'ocr') {
+    renderOcrMode(stage);
+    return;
+  }
+  if (mode === 'bi') {
+    renderBI(stage);
+    return;
+  }
+  if (mode === 'exam') {
+    renderExamMode(stage);
+    return;
+  }
+  if (mode === 'essays') {
+    if (!currentList.length) {
+      stage.innerHTML = '<div class="empty">目前篩選條件下無申論題。</div>';
+      return;
+    }
+    stage.innerHTML = currentList.map((e, idx) => `
+      <div class="list-item">
+        <div class="qmeta">
+          <span class="tag subj">${e.subject}</span>
+          <span class="tag">${e.year} 年</span>
+          <span class="tag">${e.exam}</span>
+          <span class="tag">${e.topic}</span>
+        </div>
+        <div style="font-size:1rem;font-weight:500;">${idx + 1}. ${escapeHtml(e.q)}</div>
+        ${e.guide ? `
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;color:var(--amber);font-size:0.9rem;font-weight:700;">💡 查看簡明解題方向</summary>
+            <div style="margin-top:8px;padding:10px 14px;border-radius:8px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);font-size:0.9rem;color:#fde68a;white-space:pre-line;line-height:1.65;">${escapeHtml(e.guide)}</div>
+          </details>
+        ` : ''}
+      </div>
+    `).join('');
+    return;
+  }
+
+  if (!currentList.length) {
+    const msg = mode === 'wrong'
+      ? '目前錯題本是空的！繼續保持，去「全部題庫刷題」挑戰吧。'
+      : mode === 'isolated'
+      ? '目前沒有「答錯超過 5 次」的題目！太棒了，沒有任何頑固常錯題需要隔離。'
+      : '沒有符合篩選條件的題目，請調整科目或關鍵字。';
+    stage.innerHTML = `<div class="empty">${msg}</div>`;
+    return;
+  }
+
+  const item = currentList[cursor];
+  const rec = getRec(item.id);
+  const isIso = rec.isolated || rec.wrongCount > ISO_THRESHOLD;
+  const letters = ['A', 'B', 'C', 'D'];
+
+  stage.innerHTML = `
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="tag subj">${item.subject}</span>
+        <span class="tag">${item.year} 年｜${item.exam}｜第 ${item.no} 題</span>
+        <span class="tag">${escapeHtml(item.topic)}</span>
+        ${(Number(item.year) <= 113 && (item.subject === '刑法概要' || item.subject === '監獄行刑法概要')) ? `<span class="tag law-note">⚖️ 舊年度法條題，請留意現行修法</span>` : ''}
+        <span id="metaPills" style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+          ${rec.wrongCount > 0 ? `<span class="tag err">累計答錯 ${rec.wrongCount} 次</span>` : ''}
+          ${isIso ? `<span class="tag iso">🚨 已隔離至常答錯區</span>` : ''}
+        </span>
+        <span style="margin-left:auto;color:var(--dim);font-size:0.88rem;">第 ${cursor + 1} / ${currentList.length} 題</span>
+      </div>
+      <div class="qstem">${escapeHtml(item.q)}</div>
+      <div class="opts" id="optsWrap">
+        ${item.opts.map((opt, idx) => `
+          <button class="opt" data-letter="${letters[idx]}">
+            <strong>(${letters[idx]})</strong> ${escapeHtml(opt || '（見題幹）')}
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fbBox"></div>
+      <div class="qactions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="btnPrev">← 上一題</button>
+          <button class="btn primary" id="btnNext">下一題 →</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${rec.inWrongBook && !isIso ? `<button class="btn" id="btnRemoveWrong">✓ 已學會，移出錯題本</button>` : ''}
+          ${isIso ? `<button class="btn" id="btnUniso">✓ 已熟練，解除隔離</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('#optsWrap .opt').forEach(btn => {
+    btn.addEventListener('click', () => handleAnswer(item, btn.dataset.letter));
+  });
+  document.getElementById('btnPrev').onclick = () => { cursor = (cursor - 1 + currentList.length) % currentList.length; refreshTopics();
+render(); };
+  document.getElementById('btnNext').onclick = () => { cursor = (cursor + 1) % currentList.length; refreshTopics();
+render(); };
+  const rmBtn = document.getElementById('btnRemoveWrong');
+  if (rmBtn) rmBtn.onclick = () => { rec.inWrongBook = false; saveState(); refreshTopics();
+render(); };
+  const unBtn = document.getElementById('btnUniso');
+  if (unBtn) unBtn.onclick = () => { rec.isolated = false; rec.wrongCount = 0; rec.inWrongBook = false; saveState(); refreshTopics();
+render(); };
+}
+
+function handleAnswer(item, picked) {
+  const rec = getRec(item.id);
+  const validAnswers = item.ans === 'ALL' ? ['A', 'B', 'C', 'D'] : item.ans.split('/');
+  const ok = validAnswers.includes(picked);
+
+  state.totalAnswered++;
+  if (ok) {
+    state.totalCorrect++;
+    rec.rightCount++;
+  } else {
+    rec.wrongCount++;
+    rec.inWrongBook = true;
+    if (rec.wrongCount > ISO_THRESHOLD) {
+      rec.isolated = true;
+    }
+  }
+  saveState();
+  updateStats();
+  const mp = document.getElementById('metaPills');
+  if (mp) {
+    const isIsoNow = rec.isolated || rec.wrongCount > ISO_THRESHOLD;
+    mp.innerHTML = `${rec.wrongCount > 0 ? `<span class="tag err">累計答錯 ${rec.wrongCount} 次</span>` : ''}${isIsoNow ? `<span class="tag iso">🚨 已隔離至常答錯區</span>` : ''}`;
+  }
+
+  document.querySelectorAll('#optsWrap .opt').forEach(b => {
+    b.disabled = true;
+    const l = b.dataset.letter;
+    if (validAnswers.includes(l)) b.classList.add('correct');
+    else if (l === picked && !ok) b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('fbBox');
+  const noteHtml = item.note ? `<div style="margin-top:4px;font-size:0.86rem;opacity:0.9;">📌 ${escapeHtml(item.note)}</div>` : '';
+  if (ok) {
+    fb.className = 'feedback ok';
+    fb.innerHTML = `<strong>✓ 答對了！</strong> 標準答案：<strong>${item.ans === 'ALL' ? '一律給分' : item.ans}</strong>${noteHtml}`;
+  } else {
+    let isoMsg = '';
+    if (rec.wrongCount > ISO_THRESHOLD) {
+      isoMsg = `<div style="margin-top:6px;font-weight:700;color:#fff;background:var(--red);padding:4px 10px;border-radius:6px;display:inline-block;">🚨 本題已累計答錯 ${rec.wrongCount} 次（超過 5 次），已自動隔離至「常答錯隔離區」！</div>`;
+    } else {
+      isoMsg = `<div style="margin-top:4px;font-size:0.86rem;">已自動收錄至「錯題本」（目前累計錯 ${rec.wrongCount} 次，超過 5 次將自動隔離）。</div>`;
+    }
+    fb.className = 'feedback ng';
+    fb.innerHTML = `<strong>✕ 答錯了！</strong> 正確答案為：<strong>${item.ans === 'ALL' ? '一律給分' : item.ans}</strong>${noteHtml}${isoMsg}`;
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Event bindings
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    mode = t.dataset.mode;
+    cursor = 0;
+    refreshTopics();
+render();
+  });
+});
+document.querySelectorAll('#subjPills .spill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('fSubj').value = btn.dataset.subj;
+    document.querySelectorAll('#subjPills .spill').forEach(b => b.classList.toggle('active', b === btn));
+    refreshTopics();
+    cursor = 0;
+    refreshTopics();
+render();
+  });
+});
+document.getElementById('fSubj').addEventListener('change', e => {
+  const val = e.target.value;
+  document.querySelectorAll('#subjPills .spill').forEach(b => b.classList.toggle('active', b.dataset.subj === val));
+  refreshTopics();
+  cursor = 0;
+  refreshTopics();
+render();
+});
+['fYear', 'fExam', 'fTopic'].forEach(id => {
+  document.getElementById(id).addEventListener('change', () => { cursor = 0; refreshTopics();
+render(); });
+});
+document.getElementById('fSearch').addEventListener('input', () => { cursor = 0; refreshTopics();
+render(); });
+document.getElementById('btnShuffle').addEventListener('click', () => {
+  shuffled = !shuffled;
+  document.getElementById('btnShuffle').textContent = shuffled ? '📋 改回依序出題' : '🎲 隨機抽題';
+  cursor = 0;
+  refreshTopics();
+render();
+});
+document.getElementById('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `四合一刷題紀錄_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+});
+document.getElementById('inpImport').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const obj = JSON.parse(rd.result);
+      if (obj && obj.records) { state = obj; saveState(); refreshTopics();
+render(); alert('紀錄匯入成功！'); }
+    } catch { alert('JSON 格式錯誤'); }
+  };
+  rd.readAsText(file);
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (confirm('確定要清空所有作答、錯題本與常答錯隔離區紀錄嗎？')) {
+    state = { totalAnswered: 0, totalCorrect: 0, records: {} };
+    saveState();
+    refreshTopics();
+render();
+  }
+});
+
+refreshTopics();
+render();
+</script>
+</body>
+</html>

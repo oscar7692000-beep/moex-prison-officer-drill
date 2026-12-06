@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 犯罪學導論與犯罪測量｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: "第一章 犯罪學導論與犯罪測量", minutes: 3, language: 'zh', next: '../ch02/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第一章｜導論與犯罪測量", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 1 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "犯罪學導論與犯罪測量", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜23 選＋1 申論｜犯罪黑數與三大研究目標", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "犯罪學三大研究目標 × 犯罪統計與黑數", (m) => {
+    const p = panel(0);
+    text(p, "犯罪學三大研究目標 × 犯罪統計與黑數", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "犯罪測量與黑數", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 官方統計：警政／法務統計，難免有黑數", "• 自陳報告調查：匿名自填，適合少年微罪", "• 被害者調查：發掘未報案之「犯罪黑數」", "• 報案意願提高→官方犯罪率上升、黑數縮小"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "指標界定與研究目標", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 犯罪率：每十萬人口受理刑案發生件數", "• 破獲率：破獲件數／發生件數（非人數比）", "• 三大目標：描述測量、解釋原因、預測防治", "• 科際整合：結合法學、社會、心理、生物"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr1-1",
+        prompt: ["【115年 警察第2題】下列各項犯罪指標界定之敘述，何者錯誤？"],
+        build: choice([["犯罪率係指每十萬人口中計算受理刑案之發生件數"], ["犯罪人口率係以每十萬人口中計算犯罪人數"], ["監禁率係指每十萬人口中計算監禁的人數"], ["破獲率係指當年度破獲案件人數，與同年刑事案件人數之比例"]], 3, "答對了！破獲率係指當年度「破獲件數」與發生件數之比例，不是人數比例！", ["此為正確指標定義。", "此為正確指標定義。", "此為正確指標定義。", null])
+      },      {
+        id: "cr1-2",
+        prompt: ["【115年 警察第3題】有關犯罪行為與偏差行為二者之敘述，下列何者錯誤？"],
+        build: choice([["偏差行為是偏離社會規範之行為"], ["偏差行為的範疇要比犯罪行為廣泛得多"], ["並非所有偏差行為均是犯罪"], ["所有的犯罪行為均是偏差行為"]], 3, "答對了！部分無被害人犯罪或法定技術犯（如某些行政刑罰）未必被社會視為道德偏差，故非所有犯罪均是偏差行為！", ["此為正確觀念。", "此為正確觀念。", "此為正確觀念。", null])
+      }
+    ], done, "第 1 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 1 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "被害者調查最能發掘「犯罪黑數」；自陳報告多用於少年輕微偏差"], ["w2", "報案意願提高 → 官方統計更接近真實犯罪量體"], ["w3", "破獲率是「件數」比，不是人數比；犯罪學三大目標：測量、解釋、防治"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

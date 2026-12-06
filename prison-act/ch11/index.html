@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十一章 獎懲及賠償（第83–89條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 11, title: '第十一章 獎懲及賠償（第83–89條）全解析', minutes: 3, language: 'zh', next: '../ch12/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g;
+};
+
+const BEATS = [
+  ['intro', '第十一章｜獎懲及賠償（第83–89條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十一章（第 83–89 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '懲罰四款種類與調查區隔紅線', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 17 題（6.8%）', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '現行法四款懲罰 × 調查區隔紅線', (m) => {
+    const p = panel(0);
+    text(p, '第 86–87 條｜懲罰種類與正當程序', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const left = boxCard(p, 110, 175, 650, 470, COL.bad, 'rgba(251,113,133,0.10)', 2.5);
+    T(left, '第 86 條｜法定四款懲罰（可併施）', { x: 325, y: 58, size: 28, fill: COL.bad, anchor: 'middle', weight: 700 });
+    [
+      '1. 警告',
+      '2. 停止接受自費購買之非日常生活必需品（3–7日）',
+      '3. 停止使用自費購買之非日常生活必需品（7–14日）',
+      '4. 移入違規舍（14 日以下）',
+      '★ 注意：沒有「停止接見」、沒有「停止送入飲食」！'
+    ].forEach((s, i) => T(left, s, { x: 32, y: 140 + i * 64, size: 21, fill: i === 4 ? COL.task : COL.chalk, weight: i === 4 ? 700 : 500 }));
+    tw(left, { o: 1 }, m('pen'), 0.45);
+
+    const right = boxCard(p, 840, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(right, '第 87 條｜正當程序與調查區隔', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    [
+      '• 懲罰前應給予受刑人陳述意見之機會',
+      '• 同一事件不得重複懲罰；嚴禁體罰',
+      '• 審酌行為動機、手段、平時行狀與態度',
+      '• （不含「與被害人之關係」！）',
+      '• 為調查違規得施以必要區隔：不得逾 20 日'
+    ].forEach((s, i) => T(right, s, { x: 32, y: 140 + i * 64, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('proc'), 0.45);
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch11-1',
+        prompt: ['【115年 第21題】受刑人有妨害監獄秩序或安全之行為時，得施以一款或數款之懲罰，下列懲罰種類何者錯誤？'],
+        build: choice([
+          ['停止接受送入飲食'],
+          ['移入違規舍'],
+          ['停止接見'],
+          ['停止使用自費購買之非日常生活必需品']
+        ], 2, '答對了！本題官方答案為 (C) 停止接見（現行法已全面廢除停止接見與停止戶外活動等懲罰；另注意現行法是停止接受「自費購買」非必需品）。', [
+          '依題幹選項比對，(C) 停止接見為官方標準錯誤選項。',
+          '移入違規舍為第 86 條第 1 項第 4 款懲罰。',
+          null,
+          '停止使用自費購買非日常生活必需品為第 3 款懲罰。'
+        ])
+      },
+      {
+        id: 'c-ch11-2',
+        prompt: ['【115年 第22題】監獄對於受刑人施以懲罰，應視違規行為情節之輕重，並審酌一定事項。前述應審酌之事項，下列何者錯誤？'],
+        build: choice([
+          ['行為之手段'],
+          ['與被害人之關係'],
+          ['受刑人之平時行狀'],
+          ['行為後之態度']
+        ], 1, '答對了！第 86 條審酌事項為動機、目的、手段、所生影響、平時行狀及行為後態度，不含「與被害人之關係」！', [
+          '行為之手段為法定審酌事項。', null, '平時行狀為法定審酌事項。', '行為後之態度為法定審酌事項。'
+        ])
+      }
+    ], done, '第十一章｜真題實戰練習')
+  }],
+  ['wrap', '第十一章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第十一章 獎懲及賠償｜考前必背三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '四款懲罰：警告、停止接受自費購買(3–7日)、停止使用自費購買(7–14日)、移入違規舍(14日以下)'],
+      ['w2', '調查違規之必要區隔：不得逾「20 日」（隔離保護則是 15 日）'],
+      ['w3', '同一事件不得重複懲罰；審酌事項不含「與被害人之關係」']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第十一章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

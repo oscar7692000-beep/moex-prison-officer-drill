@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第九章 分則：侵害社會法益｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 9, title: "第九章 分則：侵害社會法益", minutes: 3, language: 'zh', next: '../ch10/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第九章｜分則：侵害社會法益", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 9 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "公共危險、酒駕肇逃與偽造文書", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "分則｜21 題選擇｜酒駕 0.25・肇逃釋字 777・偽造文書", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "公共危險（放火／酒駕／肇逃）× 偽造文書印文", (m) => {
+    const p = panel(0);
+    text(p, "公共危險（放火／酒駕／肇逃）× 偽造文書印文", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "放火、酒駕與肇事逃逸", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 放火罪（第 173 條）：現供人使用住宅（抽象危險）", "• 不能安全駕駛（第 185-3 條）：吐氣酒精達 0.25", "• 肇事逃逸（第 185-4 條，112 警申論）：", "  致人死傷而逃逸（分無過失與有過失刑度）"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "偽造文書與貨幣有價證券", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 偽造文書罪（第 210–214 條）：無製作權人冒名製作", "• 使公務員登載不實（第 214 條）：須公務員無實質審查權", "• 變造 vs 偽造：變造為有權或無權擅改「真正文書」", "• 行使偽造文書吸收偽造低度行為"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl9-1",
+        prompt: ["依刑法第 214 條「使公務員登載不實罪」，實務見解認為須具備下列何項要件始能成立？"],
+        build: choice([["公務員對該申報事項具有實質審查權限"], ["一經人民陳報，公務員無實質審查義務即予登載之事項"], ["僅限於口頭欺騙警察"], ["不以足生損害於公眾或他人為必要"]], 1, "答對了！若公務員有實質審查權限卻未查明，乃公務員自己審查疏失，人民不成立第 214 條使公務員登載不實罪！", ["須公務員「無實質審查權」僅憑人民申報即登載者始成立。", null, "須公務員「無實質審查權」僅憑人民申報即登載者始成立。", "須公務員「無實質審查權」僅憑人民申報即登載者始成立。"])
+      },      {
+        id: "cl9-2",
+        prompt: ["依刑法第 185 條之 3 規定，駕駛動力交通工具吐氣所含酒精濃度達每公升多少毫克以上，即構成不能安全駕駛罪？"],
+        build: choice([["0.15 毫克"], ["0.25 毫克"], ["0.35 毫克"], ["0.55 毫克"]], 1, "答對了！刑事責任門檻為吐氣酒精濃度達每公升「0.25 毫克」（或血液中 0.05%）以上！", ["0.15 毫克為道路交通管理處罰條例行政罰門檻，刑法門檻為 0.25 毫克。", null, "0.15 毫克為道路交通管理處罰條例行政罰門檻，刑法門檻為 0.25 毫克。", "0.15 毫克為道路交通管理處罰條例行政罰門檻，刑法門檻為 0.25 毫克。"])
+      }
+    ], done, "第 9 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 9 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "酒駕刑責門檻：吐氣酒精濃度 0.25 mg/L（血液 0.05%）"], ["w2", "肇事逃逸（第 185-4 條）：須有人「死傷」，單純車損不成立刑法肇逃"], ["w3", "使公務員登載不實（第 214 條）：限於公務員無實質審查義務之登載事項"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章《刑法概要》375 選＋10 申論熱區與 116 預測</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: '第一章《刑法概要》熱區與 116 預測', minutes: 4, language: 'zh', next: '../ch02/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第一章｜刑法概要考點雷達', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '111–115 年監所管理員 × 行政警察四等', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '第一章《刑法概要》熱區與預測', { x: 800, y: 405, size: 76, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '375 題選擇題 ＋ 10 題申論題大數據拆解', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['heatmap', '刑法五年命題熱度分佈', (m) => {
+    const p = panel(0);
+    text(p, '111–115 年《刑法概要》五大命題熱區（共 375 題選擇）', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const bars = [
+      ['總則｜構成要件、因果與錯誤', 177, '47.2%', true, 'top1'],
+      ['總則｜刑罰論、緩刑、假釋、沒收', 28, '7.5%', false, 'rest'],
+      ['總則｜未遂犯（不能／中止）', 24, '6.4%', false, 'rest'],
+      ['分則｜侵害財產法益', 23, '6.1%', false, 'rest'],
+      ['分則｜侵害社會法益', 21, '5.6%', false, 'rest']
+    ];
+
+    const maxW = 680;
+    bars.forEach(([label, cnt, pct, isHot, mark], i) => {
+      const y = 195 + i * 106;
+      const g = G(p, { x: 100, y, o: 0 });
+      T(g, label, { x: 0, y: 34, size: 25, fill: isHot ? COL.task : COL.chalk, weight: isHot ? 700 : 500 });
+      mk('rect', { x: 440, y: 8, width: maxW, height: 38, rx: 8, fill: 'rgba(255,255,255,0.08)' }, g);
+      const targetW = Math.max(40, Math.round((cnt / 190) * maxW));
+      const bar = mk('rect', { x: 440, y: 8, width: targetW, height: 38, rx: 8, fill: isHot ? COL.task : BLUE, o: 0 }, g);
+      T(g, `${cnt} 題（${pct}）`, { x: 440 + maxW + 24, y: 35, size: 25, fill: isHot ? COL.task : COL.dim, weight: 700 });
+      const tStart = mark === 'top1' ? m('top1') : m('rest') + (i - 1) * 0.22;
+      tw(g, { o: 1 }, tStart, 0.35);
+      show(bar, tStart + 0.08, 0.55);
+    });
+
+    const note = boxCard(p, 180, 740, 1240, 76, COL.task, 'rgba(245,158,11,0.12)', 2);
+    T(note, '總則基礎（構成要件、錯誤、未遂、共犯、刑罰）合計逾七成，先固總則再攻分則！', { x: 620, y: 47, size: 25, fill: COL.task, anchor: 'middle', weight: 700 });
+    tw(note, { o: 1 }, m('focus'), 0.45);
+  }],
+
+  ['predict', '監所 vs 警察差異與 116 預測', (m) => {
+    const p = panel(0);
+    text(p, '出題差異比較 × 116 年三大必考預測', 800, 105, 0.2, { size: 38, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const c1 = boxCard(p, 110, 165, 650, 480, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(c1, '監所管理員 vs 行政警察', { x: 325, y: 58, size: 30, fill: BLUE, anchor: 'middle', weight: 700 });
+    [
+      '• 監所管理員：全選擇 50 題（五年 250 題）',
+      '  偏重總則條文細節、錯誤分類與刑罰要件',
+      '• 行政警察：25 題選擇 ＋ 2 題申論',
+      '  實例題必考三階層審查、正當防衛與競合',
+      '• 共同焦點：構成要件與錯誤論佔近半數'
+    ].forEach((s, i) => T(c1, s, { x: 36, y: 140 + i * 62, size: 22, fill: COL.chalk }));
+    tw(c1, { o: 1 }, m('diff'), 0.45);
+
+    const c2 = boxCard(p, 840, 165, 650, 480, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(c2, '116 年三大高機率預測', { x: 325, y: 58, size: 30, fill: COL.task, anchor: 'middle', weight: 700 });
+    [
+      '1. 原因自由行為 × 不作為犯保證人地位',
+      '   （115 年連出兩題，實務情境持續熱門）',
+      '2. 緊急避難 vs 正當防衛 vs 誤想防衛',
+      '   （動物攻擊、偶然防衛為近年最愛考點）',
+      '3. 監獄勤務聯動：脫逃、縱放、公務員身分'
+    ].forEach((s, i) => T(c2, s, { x: 36, y: 140 + i * 62, size: 22, fill: COL.chalk }));
+    tw(c2, { o: 1 }, m('p116'), 0.45);
+  }],
+
+  ['q1', '115 年真題實戰演練', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'p-crimlaw-1',
+        prompt: ['【115年 監所第3題】有關刑法罪刑法定原則的內涵，下列敘述何者錯誤？'],
+        build: choice([
+          ['行為時法律如無明文的處罰規定，不得援引類似的條文處罰行為人'],
+          ['形成人民法確信之習慣法，亦得作為論罪科刑的依據'],
+          ['「猥褻」之意義並非一般人難以理解，且為受規範者所得預見，不違反法律明確性原則'],
+          ['除犯罪構成要件外，法律效果之規定亦須明確，始符合罪刑明確性原則']
+        ], 1, '答對了！罪刑法定原則禁止以「習慣法」作為論罪科刑或加重刑罰的依據（僅能作為阻卻違法等有利參考）。', [
+          '這是正確的「禁止類推適用」原則。',
+          null,
+          '這是正確的釋字見解（釋字第 617 號意旨）。',
+          '這是正確的「罪刑明確性」要求。'
+        ])
+      },
+      {
+        id: 'p-crimlaw-2',
+        prompt: ['【115年 警察第4題】甲在公園散步時，乙所飼養之狼犬已盡監督卻突然掙脫攻擊甲，甲情急下以電擊棒電死狼犬。甲之刑責為何？'],
+        build: choice([
+          ['得主張緊急避難，不成立犯罪'],
+          ['得主張依法令之行為，不成立犯罪'],
+          ['得主張正當防衛，不成立犯罪'],
+          ['得主張義務衝突，不成立犯罪']
+        ], 0, '答對了！動物非出於飼主唆使之突發攻擊，非屬「人之不法侵害」，不能主張正當防衛，應主張「緊急避難」。', [
+          null,
+          '錯誤：此非依法令執行職務行為。',
+          '常見陷阱！正當防衛限針對「人」的不法侵害，對動物攻擊應適用緊急避難（第 24 條）。',
+          '錯誤：本案無兩個相互衝突之法律義務。'
+        ])
+      }
+    ], done, '第一章｜115 年真題演練')
+  }],
+
+  ['wrap', '第一章｜考前重點總結', (m) => {
+    const p = panel(0);
+    text(p, '刑法概要｜116 年奪分三策略', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '總則構成要件與錯誤論占 47.2%，先打穩三階層審查與主客觀錯誤'],
+      ['w2', '未遂犯、共犯、刑罰與沒收合計逾兩成，法條數字（緩刑／假釋／時效）必背'],
+      ['w3', '結合《監獄行刑法》聯動複習：刑法第 10 條公務員、第 161–163 條脫逃縱放']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第一章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

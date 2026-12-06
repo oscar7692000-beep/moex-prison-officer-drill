@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犯罪學概要｜111–115 年全九章有聲課程</title>
+<meta name="description" content="整合古典、實證、社會結構／過程／衝突、發展性犯罪學與犯罪預防，搭配 115 年真題測驗與申論重點。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='32' font-weight='700' fill='%23fb7185'%3E犯%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #0c1424; --board: #141e2e; --panel: #1a263b; --edge: #2c3e5e;
+  --chalk: #f4f6f9; --dim: #9db0ce; --faint: #4b6184;
+  --task: #f59e0b; --quiz: #38bdf8; --good: #34d399;
+  --top-bg: rgba(20, 30, 46, .92); --top-line: #253552; --lift: rgba(0, 0, 0, .42);
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:6%;top:13%;--d:1.6">古典新古典｜30選＋2申論</span>
+    <span style="right:7%;top:16%;--d:1.9">社會結構｜24選＋4申論</span>
+    <span style="left:6%;bottom:20%;--d:2.2">CPTED × 被害者學</span>
+    <span style="right:6%;bottom:15%;--d:2.5">警察＋監所｜223選＋25申論</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>犯罪學概要</h1>
+  <p class="kicker">全九章互動有聲課程（含警察＋監所）</p>
+  <p class="lede">整合古典、實證、社會結構／過程／衝突、發展性犯罪學與犯罪預防，搭配 115 年真題測驗與申論重點。</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">開啟課程<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+  <p style="margin-top:26px;font-size:.84rem;color:var(--dim);opacity:.55;letter-spacing:.06em;text-align:center;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="返回封面" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>犯罪學概要</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">參考資料</b><span id="refsCount"></span><i data-t="viewAll">查看全部 →</i></a></p>
+  <footer style="margin:28px auto 18px;text-align:center;font-size:.84rem;color:var(--dim);opacity:.55;letter-spacing:.06em;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</footer>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← 目錄</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">參考資料</h1>
+    <p class="lead" data-t="refsLead">本課程統計與題庫均取自考選部 111–115 年官方試題與標準答案。</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [["第一篇｜犯罪測量、古典與實證學派", [["第一章 犯罪學導論與犯罪測量", 3], ["第二章 古典與新古典學派（選擇第一熱區）", 3], ["第三章 實證學派：生物與心理學派", 3]]], ["第二篇｜社會學派與發展性犯罪學", [["第四章 社會結構理論（申論第一大宗）", 3], ["第五章 社會過程理論（學習/控制/標籤）", 3], ["第六章 社會衝突與批判犯罪學", 3], ["第七章 發展性犯罪學（生命歷程/雙軌）", 3]]], ["第三篇｜犯罪預防與各類犯罪趨勢", [["第八章 犯罪預防與被害者學（CPTED）", 3], ["第九章 各類犯罪類型與當代趨勢", 3]]]],
+  hues: ['#f59e0b', '#38bdf8', '#34d399', '#fb7185'],
+});
+</script>
+</body>
+</html>

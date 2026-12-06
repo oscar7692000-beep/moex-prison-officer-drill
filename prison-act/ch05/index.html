@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五章 作業（第31–39條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 5, title: '第五章 作業（第31–39條）全解析', minutes: 4, language: 'zh', next: '../ch06/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第五章｜作業制度（第31–39條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第五章（第 31–39 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '作業型態、工時與賸餘分配', { x: 800, y: 405, size: 76, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 19 題（7.6%）｜與假釋並列第四大熱區', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['rules', '作業型態、工時與停止作業', (m) => {
+    const p = panel(0);
+    text(p, '第 31–35 條｜作業方式 × 每日工時 × 停止事由', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'type', title: '五大作業方式', badge: '視同作業常考', color: BLUE,
+        lines: ['自營、委託加工、承攬', '指定監外作業（含自主監外）', '視同作業：炊事/打掃/營繕/看護', '最近6月無懲罰/非幫派/無脫逃'] },
+      { mark: 'time', title: '作業時間上限', badge: '每日 8 小時', color: COL.task,
+        lines: ['每日不得逾 8 小時', '特殊情形延長連同正常工時：', '一日最高不得超過 12 小時', '勞作金依實際工時＋能率計算'] },
+      { mark: 'free', title: '免除與停止作業', badge: '例假日得停止', color: COL.good,
+        lines: ['免除：罹病/入監調查/戒護安全', '國定例假日「得」停止作業', '直系親屬或配偶喪亡得暫停', '戒護外醫或隔離治療不參加'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 92, y: 102, width: 260, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+
+  ['money', '作業賸餘分配 × 傷病死亡補償', (m) => {
+    const p = panel(0);
+    text(p, '第 37–39 條｜作業賸餘 60 / 10 / 10 / 20 分配與補償金', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const left = boxCard(p, 110, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(left, '作業賸餘法定分配比例（第 37 條）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    [
+      '• 60%：充受刑人勞作金',
+      '• 10%：充犯罪被害人補償費用',
+      '• 10%：充受刑人飲食補助費用',
+      '• 20%：充獎勵、職業訓練及設施改善等費用'
+    ].forEach((s, i) => T(left, s, { x: 40, y: 145 + i * 74, size: 25, fill: COL.chalk, weight: 600 }));
+    tw(left, { o: 1 }, m('surplus'), 0.45);
+
+    const right = boxCard(p, 840, 175, 650, 470, COL.bad, 'rgba(251,113,133,0.08)', 2.5);
+    T(right, '作業傷病死亡補償金（第 39 條）', { x: 325, y: 58, size: 28, fill: COL.bad, anchor: 'middle', weight: 700 });
+    [
+      '• 因作業或職訓致傷病/失能/死亡：發給補償金',
+      '• 死亡補償金：新臺幣 120 萬元',
+      '• 失能最高 50 萬 / 重傷醫療最高 30 萬',
+      '• 死亡遺留勞作金應通知家屬領回（非直接歸被害人補償）'
+    ].forEach((s, i) => T(right, s, { x: 36, y: 145 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('comp'), 0.45);
+  }],
+
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch05-1',
+        prompt: ['【115年 第9題】下列受刑人中，何者得由監獄遴選擔任視同作業？'],
+        build: choice([
+          ['有妨害監獄安全之行為而受懲罰 3 次之受刑人'],
+          ['幫派分子之受刑人'],
+          ['曾有脫逃紀錄之受刑人'],
+          ['遴選前 4 個月曾因妨害監獄秩序之行為而受懲罰之受刑人']
+        ], 3, '答對了！遴選視同作業須「最近 3 個月內」無妨害秩序或安全之懲罰紀錄；前 4 個月已滿 3 個月門檻，得予遴選！', [
+          '妨害安全受懲罰 3 次不符合積極操行條件。',
+          '幫派分子依規定不得遴選為視同作業。',
+          '曾有脫逃紀錄者不得遴選為視同作業。',
+          null
+        ])
+      },
+      {
+        id: 'c-ch05-2',
+        prompt: ['【115年 第36題】關於監獄受刑人作業之安排與權益之維護，依據監獄行刑法及相關辦法之規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['監獄對作業應斟酌衛生、教化、經濟效益與受刑人之刑期、健康、知識、技能及出獄後之生計定之'],
+          ['國定例假日得停止受刑人之作業'],
+          ['受刑人因作業或職業訓練致受傷、罹病、重傷、失能或死亡者，應發給補償金'],
+          ['受刑人死亡時，其勞作金或補償金，無人申請發還者，歸入犯罪被害人補償費用']
+        ], 3, '答對了！死亡無人請領之勞作金或遺留財物，經公告一年無人領取者「歸屬國庫」，非歸入犯罪被害人補償費用！', [
+          '正確（第 31 條作業斟酌事項）。',
+          '正確（第 33 條國定例假日得停止作業）。',
+          '正確（第 39 條作業補償金）。',
+          null
+        ])
+      }
+    ], done, '第五章｜真題實戰練習')
+  }],
+
+  ['wrap', '第五章｜考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第五章 作業｜考前必背三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '作業賸餘分配口訣：60% 勞作金、10% 被害人補償、10% 飲食補助、20% 獎勵及改善'],
+      ['w2', '每日作業時間不得逾 8 小時，特殊情形延長連同正常工時一日不得超過 12 小時'],
+      ['w3', '死亡遺留勞作金／保管金公告 1 年無人領取歸屬「國庫」（10% 作業賸餘才提充被害人補償）']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第五章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

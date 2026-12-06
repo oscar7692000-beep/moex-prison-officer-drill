@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十四章 釋放及保護（第138–142條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 14, title: '第十四章 釋放及保護（第138–142條）全解析', minutes: 3, language: 'zh', next: '../ch15/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g;
+};
+
+const BEATS = [
+  ['intro', '第十四章｜釋放及保護（第138–142條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十四章（第 138–142 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '釋放時限、家屬通知與強制治療', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '僅 5 條法條卻考出 12 題｜超高 CP 值必拿章節', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '釋放時間 × 通知家屬 × 出監強制治療', (m) => {
+    const p = panel(0);
+    text(p, '第 138–142 條｜釋放時刻表與保護轉銜', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'time', title: '釋放時間（第 138 條）', badge: '當日午前 / 24 小時內', color: COL.task,
+        lines: ['執行期滿：刑期終了「當日午前」', '核准假釋：保護管束令到後 24 小時內', '受赦免者：公文到達至遲 24 小時內', '假釋未向檢察官報到：得「廢止假釋」'] },
+      { mark: 'notify', title: '通知家屬接回', badge: '限不能自理生活者', color: BLUE,
+        lines: ['非所有受刑人釋放前皆須通知家屬', '僅「衰老、重病、身心障礙不能自理', '生活之受刑人」釋放前應通知家屬', '出監前調查更生保護（更生保護會）'] },
+      { mark: 'treat', title: '出監強制治療（第 140 條）', badge: '期滿前 4 月送檢察官', color: COL.bad,
+        lines: ['性侵害犯期滿前經評估有再犯危險', '監獄期滿前「4 月」送資料給檢察官', '檢察官期滿前「2 月」向法院聲請', '入監不足 6 月無法評估：通知戶籍地'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 21, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 21, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch14-1',
+        prompt: ['【115年 第28題】受刑人假釋後如未向執行保護管束檢察署檢察官報到可能會面臨何種處分？'],
+        build: choice([
+          ['停止假釋'],
+          ['廢止假釋'],
+          ['撤銷假釋'],
+          ['重核假釋']
+        ], 1, '答對了！假釋後未依規定時間向檢察官報到或違反保護管束事項情節重大者，得「廢止假釋」（第 138、120 條）。', [
+          '無停止假釋之處分。', null, '撤銷假釋係因假釋期間故意犯罪受徒刑宣告。', '無重核假釋之處分。'
+        ])
+      },
+      {
+        id: 'c-ch14-2',
+        prompt: ['【115年 第29題】依據監獄行刑法之規定，關於監獄執行刑罰釋放受刑人之原因與時間，下列敘述何者錯誤？'],
+        build: choice([
+          ['執行期滿者，應於刑期終了之當日午前釋放之'],
+          ['核准假釋者，原則上應於保護管束命令送交監獄後二十四小時內釋放之'],
+          ['受赦免者，應於公文到達後至遲二十四小時內釋放之'],
+          ['釋放受刑人前，均應通知家屬或受刑人認為適當之人來監接回']
+        ], 3, '答對了！僅「衰老、重病、身心障礙不能自理生活」之受刑人釋放前才應通知家屬或適當之人接回，並非一律均應通知！', [
+          '正確（第 138 條第 1 項）。', '正確（第 138 條第 2 項）。', '正確（第 138 條第 3 項）。', null
+        ])
+      }
+    ], done, '第十四章｜真題實戰練習')
+  }],
+  ['wrap', '第十四章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第十四章 釋放及保護｜考前必背三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '期滿「當日午前」釋放；核准假釋或受赦免「24 小時內」釋放'],
+      ['w2', '通知家屬接回限「衰老、重病、身心障礙不能自理生活者」'],
+      ['w3', '性侵害犯出監強制治療：期滿前「4 月」送檢察官、期滿前「2 月」向法院聲請']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第十四章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

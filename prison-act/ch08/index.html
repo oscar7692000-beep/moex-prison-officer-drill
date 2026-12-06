@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第八章 衛生及醫療（第49–66條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 8, title: '第八章 衛生及醫療（第49–66條）全解析', minutes: 4, language: 'zh', next: '../ch09/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第八章｜衛生及醫療（第49–66條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第八章（第 49–66 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '健保醫療、自費延醫與保外醫治', { x: 800, y: 405, size: 72, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 22 題（8.8%）｜全法第二大超級熱區', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['care', '健保醫療、自費延醫與戒護外醫', (m) => {
+    const p = panel(0);
+    text(p, '第 55–62 條｜就醫費用歸屬與戒護外醫', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'nhi', title: '健保與醫療費用', badge: '部分負擔可補助', color: BLUE,
+        lines: ['受刑人納入全民健康保險', '健保醫療「部分負擔」監獄補助', '停保期間就醫費用：受刑人自付', '拒醫危及生命逕送：監獄負擔'] },
+      { mark: 'self', title: '自費延醫（第 57 條）', badge: '可攜入醫療設備', color: COL.task,
+        lines: ['受刑人或親屬皆得提出請求', '正當理由＋監獄准許自費延醫', '必要時許可醫師攜入醫療設備', '轉診需求：監獄戒護至指定醫院'] },
+      { mark: 'out', title: '戒護外醫（第 62 條）', badge: '算入刑期', color: COL.good,
+        lines: ['有醫療急迫或醫師認有必要', '戒送醫療機構或病監醫治', '戒護外醫期間「視為在監執行」', '傳染病隔離治療亦算入刑期'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 92, y: 102, width: 260, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+
+  ['parole_med', '考場第一陷阱：保外醫治（第 63 條）', (m) => {
+    const p = panel(0);
+    text(p, '第 63 條｜保外醫治要件、程序與刑期計算紅線', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const c1 = boxCard(p, 110, 165, 1380, 165, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(c1, '核准與釋放流程：監獄報請「監督機關（矯正署）」參酌醫囑核准 → 報由「檢察官」命具保、責付、限制住居後釋放', { x: 40, y: 65, size: 24, fill: COL.chalk, weight: 600 });
+    T(c1, '無法辦理具保責付者：監獄應檢具相關資料通知「社會局（地方社政主管機關）」辦理轉介安置。', { x: 40, y: 120, size: 23, fill: BLUE });
+    tw(c1, { o: 1 }, m('cond'), 0.45);
+
+    const c2 = boxCard(p, 110, 360, 1380, 165, COL.bad, 'rgba(251,113,133,0.12)', 2.5);
+    T(c2, '超級紅線：保外醫治期間，「不算入刑期」！', { x: 40, y: 65, size: 30, fill: COL.bad, weight: 700 });
+    T(c2, '展延規定：屆滿 10 日前陳報監督機關核准展延，每次展延期間不得逾 3 個月。', { x: 40, y: 120, size: 24, fill: COL.chalk });
+    tw(c2, { o: 1 }, m('trap'), 0.45);
+
+    const c3 = boxCard(p, 110, 555, 1380, 150, COL.good, 'rgba(52,211,153,0.08)', 2.5);
+    T(c3, '傳染病隔離（第 52 條）：隔離期間由「地方衛生主管機關」評估，隔離治療期間「算入刑期」！', { x: 40, y: 82, size: 25, fill: COL.good, weight: 600 });
+    tw(c3, { o: 1 }, m('contag'), 0.45);
+  }],
+
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch08-1',
+        prompt: ['【115年 第16題】有關受刑人就醫費用，下列那項費用可由監獄予以補助？'],
+        build: choice([
+          ['暫行停止保險給付者，其罹患疾病時之醫療費用'],
+          ['接受健保醫療之部分負擔'],
+          ['戒護受刑人至健保醫院手術之自費耗材'],
+          ['保外醫治受刑人於健保醫院門診之部分負擔']
+        ], 1, '答對了！受刑人在監接受健保醫療之部分負擔，由監獄予以補助（保外醫治則自行負擔）。', [
+          '停保期間醫療費用由受刑人自行負擔。',
+          null,
+          '自費耗材非健保給付範圍，原則自行負擔。',
+          '保外醫治期間之醫療費用由受刑人自行負擔。'
+        ])
+      },
+      {
+        id: 'c-ch08-2',
+        prompt: ['【115年 第39題】關於監獄執行受刑人保外醫治之要件與程序，依據監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['受刑人受傷或罹患疾病，經戒送醫療機構或病監，仍不能或無法為適當之醫治時，得報請保外醫治'],
+          ['由監獄報請監督機關參酌醫囑後進行保外醫治之准駁'],
+          ['受刑人經核准保外醫治者，監獄應即報由檢察官命具保、責付、限制住居或限制出境、出海後釋放之'],
+          ['保外醫治期間，視為在監執行']
+        ], 3, '答對了！保外醫治期間「不算入刑期」（不視為在監執行）；戒護外醫才視為在監執行！', [
+          '正確（第 63 條第 1 項要件）。',
+          '正確（由監督機關法務部矯正署准駁）。',
+          '正確（報由檢察官命具保、責付等後釋放）。',
+          null
+        ])
+      }
+    ], done, '第八章｜真題實戰練習')
+  }],
+
+  ['wrap', '第八章｜考前三大口訣', (m) => {
+    const p = panel(0);
+    text(p, '第八章 衛生及醫療｜考前必背三大口訣', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '刑期紅線：戒護外醫＆傳染病隔離「算入刑期」；保外醫治「不算入刑期」'],
+      ['w2', '保外醫治權責：矯正署核准 → 檢察官命具保責付 → 無力具保通知「社會局」安置'],
+      ['w3', '費用歸屬：在監健保部分負擔監獄補助；停保期間自付；拒醫危及生命逕送治療監獄負擔']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第八章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

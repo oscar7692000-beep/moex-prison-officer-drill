@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五章 未遂犯（障礙／不能／中止未遂）｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 5, title: "第五章 未遂犯（障礙／不能／中止未遂）", minutes: 3, language: 'zh', next: '../ch06/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第五章｜未遂犯三大類型", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 5 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "著手、不能未遂與中止犯", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "總則｜24 題選擇｜第 25–27 條三大未遂區辨", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "普通未遂（第 25 條）× 不能未遂（第 26 條）× 中止未遂（第 27 條）", (m) => {
+    const p = panel(0);
+    text(p, "普通未遂（第 25 條）× 不能未遂（第 26 條）× 中止未遂（第 27 條）", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "著手與不能未遂", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 著手認定：主客觀混合理論（依計畫密接危險）", "• 普通未遂（第 25 條）：「得」按既遂犯減輕之", "• 不能未遂（第 26 條）：「無危險」且「不能發生結果」", "  法律效果：「不罰」（例：誤拿糖粉當砒霜/打死屍)"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "中止未遂與準中止犯（第 27 條）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 已意中止：「出於己意」中止或防止結果發生", "• 法律效果：「必」減輕或免除其刑（非得減）", "• 障礙未遂（被警察抓、門鎖撬不開）非己意中止", "• 準中止犯：結果不發生非因防止行為，但已盡力"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl5-1",
+        prompt: ["刑法第 26 條「不能未遂（不罰）」之成立要件與法律效果，下列何者正確？"],
+        build: choice([["僅不能發生結果即可，得減輕其刑"], ["行為不能發生犯罪之結果，又無危險者，不罰"], ["必須出於己意中止始不罰"], ["僅適用於過失犯"]], 1, "答對了！第 26 條明定：行為不能發生犯罪之結果，又「無危險」者，「不罰」！", ["不能未遂須具備「不能發生結果＋無危險」雙要件，效果為不罰。", null, "不能未遂須具備「不能發生結果＋無危險」雙要件，效果為不罰。", "不能未遂須具備「不能發生結果＋無危險」雙要件，效果為不罰。"])
+      },      {
+        id: "cl5-2",
+        prompt: ["甲持刀殺乙，砍傷乙後見乙哀求心生不忍，主動將乙送醫急救而保住乙命。甲應適用下列何規定？"],
+        build: choice([["普通未遂，得減輕其刑"], ["不能未遂，不罰"], ["中止未遂，應（必）減輕或免除其刑"], ["阻卻違法，無罪"]], 2, "答對了！甲「能既遂而不欲」，出於己意防止死亡結果發生，成立「中止未遂」，應（必）減輕或免除其刑！", ["中止犯為「必」減免其刑（第 27 條）。", "中止犯為「必」減免其刑（第 27 條）。", null, "中止犯為「必」減免其刑（第 27 條）。"])
+      }
+    ], done, "第 5 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 5 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "法律效果鐵律：普通未遂「得」減、不能未遂「不罰」、中止犯「必」減免"], ["w2", "不能未遂（第 26 條）：無危險＋不能發生結果（如拿玩具槍或對屍體開槍）"], ["w3", "中止犯（第 27 條）：出於己意中止或防止結果；準中止犯須已盡力防止"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十一章 分則：侵害財產法益｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 11, title: "第十一章 分則：侵害財產法益", minutes: 3, language: 'zh' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第十一章｜分則：侵害財產法益", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 11 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "竊盜、搶奪、強盜、準強盜與詐欺", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "分則｜23 題選擇＋115 警申論｜財產犯罪比較核心", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "竊盜 vs 搶奪 vs 強盜 vs 準強盜（第 320–330 條）", (m) => {
+    const p = panel(0);
+    text(p, "竊盜 vs 搶奪 vs 強盜 vs 準強盜（第 320–330 條）", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "和平取財 vs 暴力取財", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 竊盜（第 320 條）：乘人不知和平竊取；加重（321）", "• 搶奪（第 325 條）：乘人不備公然掠取（未達不能抗拒）", "• 強盜（第 328 條）：強暴脅迫「致使不能抗拒」", "• 準強盜（第 329 條，115 警申論）：竊盜/搶奪當場", "  因防護贓物/脫免逮捕/湮滅罪證施強暴脅迫（釋字630）"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "侵占、詐欺與恐嚇取財", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 侵占（第 335 條）：易持有為所有（先合法持有）", "• 詐欺（第 339 條）：施詐術→陷錯誤→處分財產→受損", "• 恐嚇取財（第 346 條）：惡害通知（尚未達不能抗拒）", "• 強盜 vs 恐嚇取財：端視「是否達不能抗拒程度」"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl11-1",
+        prompt: ["依司法院釋字第 630 號解釋意旨，刑法第 329 條「準強盜罪」所稱之「當場施以強暴、脅迫」，須達何種程度始能成立？"],
+        build: choice([["只要有任何輕微肢體碰觸即可"], ["須達「使人難以抗拒」之程度"], ["須致被害人重傷始足當之"], ["不問程度如何均直接成立"]], 1, "答對了！釋字第 630 號明定準強盜罪之強暴脅迫須達「使人難以抗拒」之程度，方符罪刑相當原則！", ["釋字第 630 號採嚴格解釋，須達「難以抗拒」程度。", null, "釋字第 630 號採嚴格解釋，須達「難以抗拒」程度。", "釋字第 630 號採嚴格解釋，須達「難以抗拒」程度。"])
+      },      {
+        id: "cl11-2",
+        prompt: ["甲基於竊盜意思，隨身攜帶鐵製大鉗子欲撬開乙車門鎖，到場發現車門未鎖遂直接開門取走皮包（鉗子未使用）。甲成立何罪？"],
+        build: choice([["普通竊盜罪"], ["攜帶兇器加重竊盜罪（第 321 條第 1 項第 3 款）"], ["搶奪罪"], ["侵占罪"]], 1, "答對了！實務見解認為「攜帶兇器」只要行竊時隨身攜帶客觀具危險性之器械即成立，不以實際持以行兇或撬鎖為必要！", ["攜帶兇器加重竊盜不以實際使用該兇器為必要。", null, "攜帶兇器加重竊盜不以實際使用該兇器為必要。", "攜帶兇器加重竊盜不以實際使用該兇器為必要。"])
+      }
+    ], done, "第 11 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 11 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "準強盜（第 329 條，釋字 630）：竊/搶當場因護贓脫捕施強暴達「難以抗拒」"], ["w2", "攜帶兇器加重竊盜（第 321 條）：隨身攜帶客觀危險器械即成，不以使用為必要"], ["w3", "《刑法概要》全 11 章完結！建議前往 BI 戰略儀表板檢視總則與分則弱點"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

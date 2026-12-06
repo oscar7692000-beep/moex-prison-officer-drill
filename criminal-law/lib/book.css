@@ -1,0 +1,9 @@
+/* 深藏青法政網格高對比樣式 */
+:root {
+  --page: #0c1424; --board: #141e2e; --panel: #1a263b; --edge: #2c3e5e;
+  --chalk: #f4f6f9; --dim: #9db0ce; --faint: #4b6184;
+  --task: #f59e0b; --quiz: #38bdf8; --good: #34d399; --bad: #fb7185;
+  --rule: #253552; --track: #1e2c44; --track-ask: #233b5c;
+  --bar-edge: #24334d; --hover: #24344f; --veil: #0c1424;
+  --caption-chars: 46;
+}

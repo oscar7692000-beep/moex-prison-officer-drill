@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第六章 特殊受刑人處遇｜監獄學概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: '第六章 特殊受刑人處遇（申論超高頻）', minutes: 3, language: 'zh', next: '../ch07/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第六章｜特殊受刑人處遇', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄學概要》・第六章（申論超高頻）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '女性、毒品與高齡長刑期受刑人', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '五年 3 題申論｜116 年必防高齡與毒品戒治考點', 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '女性受刑人 × 毒品戒治 × 高齡長刑期', (m) => {
+    const p = panel(0);
+    text(p, '三大特殊受刑人處遇對策', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'female', title: '女性受刑人', badge: '黑佛蘭三角色', color: COL.bad,
+        lines: ['Square (規矩) / Cool (冷靜) / Life', '易形成「假性家庭」與親子分離焦慮', '子女隨母入監：原則 3 歲、延至 3.5 歲', '提供育兒指導與產前產後照護'] },
+      { mark: 'drug', title: '毒品犯戒治處遇', badge: '三階段強制戒治', color: COL.task,
+        lines: ['我國戒治三階段：1.調適期', '2.心理輔導期 3.社會適應期', '美國佛州毒品法庭三階段緩起訴：', '穩定評量→治療輔導→復歸追蹤'] },
+      { mark: 'elder', title: '高齡與長刑期受刑人', badge: '無障礙＋長照銜接', color: BLUE,
+        lines: ['面對慢性病、失能與機構依賴症', '設置無障礙舍房與專屬療養區', '不得自理生活者得申請保外醫治', '出監前轉介社政長照與更生保護'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '特殊受刑人實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'ps-ch06-1',
+        prompt: ['依《戒治處分執行條例》規定，我國對毒品受戒治人之處遇計畫分為哪三個階段？'],
+        build: choice([['隔離期、勞動期、釋放期'], ['調適期、心理輔導期、社會適應期'], ['觀察期、處罰期、保護期'], ['檢疫期、作業期、假釋期']], 1, '答對了！我國強制戒治三階段依序為：調適期、心理輔導期、社會適應期（115 年監獄學申論第 1 題核心）！', ['錯誤。', null, '錯誤。', '錯誤。'])
+      },
+      {
+        id: 'ps-ch06-2',
+        prompt: ['學者黑佛蘭（Heffernan, 1972）將女性受刑人在監適應角色分為三類，不包括下列何者？'],
+        build: choice([['規矩型（Square）'], ['冷靜型（Cool）'], ['監獄生活型（Life）'], ['暴動領袖型（Rioter）']], 3, '答對了！黑佛蘭三角色為 Square（規矩型）、Cool（冷靜型）、Life（監獄生活型），不包含暴動領袖型！', ['為黑佛蘭三角色之一。', '為黑佛蘭三角色之一。', '為黑佛蘭三角色之一。', null])
+      }
+    ], done, '第六章｜實戰練習')
+  }],
+  ['wrap', '第六章｜三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第六章 特殊受刑人處遇｜三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '女性受刑人：黑佛蘭三角色（Square/Cool/Life）與假性家庭'], ['w2', '毒品戒治三階段：調適期 → 心理輔導期 → 社會適應期（115 申論）'], ['w3', '高齡長刑期：無障礙環境、慢性病醫療與出監社政長照轉銜']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第六章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章 古典與新古典學派｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: "第二章 古典與新古典學派", minutes: 3, language: 'zh', next: '../ch03/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第二章｜古典與新古典學派", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 2 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "古典、理性選擇與情境預防", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜30 選＋2 申論｜全科選擇題第一熱區！", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "古典刑罰論 × 新機會理論 × 情境預防五大策略", (m) => {
+    const p = panel(0);
+    text(p, "古典刑罰論 × 新機會理論 × 情境預防五大策略", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "古典與新機會理論", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 貝加利亞《論犯罪與刑罰》：迅速/確實/嚴厲", "• 理性選擇理論：有限理性權衡成本與報酬", "• 日常活動理論三要素：有動機犯罪者＋", "  合適標的物＋缺乏有能力監控者"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "情境預防五大策略（111 申論）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["1. 增加犯罪困難（門禁／防盜鎖）", "2. 增加犯罪風險（監視器／自然監控）", "3. 降低犯罪酬賞（商品標籤／去識別化）", "4. 減少犯罪刺激 5. 移除犯罪藉口（公告）"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr2-1",
+        prompt: ["【115年 監所第2題】圖書館增設監視器、調整座位讓管理員清楚看見出入口並張貼錄影告示，主要屬於下列何種情境預防技術？"],
+        build: choice([["增加犯罪風險"], ["增加犯罪困難"], ["降低犯罪酬賞"], ["移除犯罪藉口"]], 0, "答對了！監視器與提高監看能見度主要讓行為人感到容易被發覺逮捕，屬於「增加犯罪風險」！", [null, "請區分物理阻隔（增加困難）與提高被捕機率（增加風險）。", "請區分物理阻隔（增加困難）與提高被捕機率（增加風險）。", "請區分物理阻隔（增加困難）與提高被捕機率（增加風險）。"])
+      },      {
+        id: "cr2-2",
+        prompt: ["【115年 監所第1題】關於「報應模式」與「醫療模式」的差異比較，下列何者錯誤？"],
+        build: choice([["報應模式基礎為古典學派；醫療模式基礎為實證學派"], ["報應模式關注犯罪原因；醫療模式關注法律在社會的角色"], ["報應模式焦點為犯罪行為；醫療模式焦點為犯罪人"], ["報應模式採定期刑；醫療模式採不定期刑"]], 1, "答對了！報應模式關注的是「犯罪行為與罪刑均衡」（非犯罪原因），實證醫療模式才關注犯罪人與犯罪原因！", ["此為兩模式之正確對比。", null, "此為兩模式之正確對比。", "此為兩模式之正確對比。"])
+      }
+    ], done, "第 2 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 2 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "日常活動三要素：有動機犯罪者＋合適標的物＋缺乏有能力監控者"], ["w2", "情境預防五大策略：增難、增險、降酬、減刺、除藉口（25 項技術）"], ["w3", "報應模式＝古典學派＝定期刑；醫療模式＝實證學派＝不定期刑"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

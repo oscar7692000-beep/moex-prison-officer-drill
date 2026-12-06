@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第六章 教化及文康（第40–45條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: '第六章 教化及文康（第40–45條）全解析', minutes: 3, language: 'zh', next: '../ch07/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第六章｜教化及文康（第40–45條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第六章（第 40–45 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '教育種類、修復調解與視聽器材', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 11 題（4.4%）', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '教育種類 × 宗教修復 × 第 45 條視聽器材', (m) => {
+    const p = panel(0);
+    text(p, '第 40–45 條｜教化教育與視聽器材規範', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, '教育種類 × 分區教輔', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['• 教育種類：補習教育、進修教育、推廣教育', '• 分區教輔小組：每月至少開會 1 次', '• 宗教自由：得請求宗教師教誨，不得強制', '• 第 43 條：得安排專人協助被害人調解修復'].forEach((s, i) => T(left, s, { x: 36, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('edu'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, '第 45 條｜個人視聽器材（高頻！）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ['• 經監獄許可得自備：收音機、電視機、視聽器材', '• 不包含「電子平板」或連網智慧裝置！', '• 目的：教化輔導與學習之輔助工具', '• 自備書籍報紙非有妨礙安全之虞不得禁止'].forEach((s, i) => T(right, s, { x: 36, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('media'), 0.45);
+  }],
+  ['q1', '114–115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch06-1',
+        prompt: ['【115年 第10題】對於受刑人，應施以適當之輔導與教育，監獄辦理之教育種類下列敘述何者正確？'],
+        build: choice([['補習教育、進修教育、終生教育'], ['補習教育、進修教育、推廣教育'], ['補習教育、技職教育、終生教育'], ['補習教育、技職教育、推廣教育']], 1, '答對了！第 40 條明定監獄辦理之教育為「補習教育、進修教育及推廣教育」！', ['無終生教育。', null, '無技職教育與終生教育。', '無技職教育。'])
+      },
+      {
+        id: 'c-ch06-2',
+        prompt: ['【114年 第23題】監獄行刑法第 45 條規定，受刑人經監獄許可得持有相關個人之電子器材收聽、收看，以協助教化學習，但不包含下列那項電子器材？'],
+        build: choice([['電子平板'], ['電視機'], ['收音機'], ['視聽器材']], 0, '答對了！第 45 條列舉收音機、電視機及視聽器材，不包含「電子平板」！', [null, '電視機為第 45 條列舉項目。', '收音機為第 45 條列舉項目。', '視聽器材為第 45 條列舉項目。'])
+      }
+    ], done, '第六章｜真題實戰練習')
+  }],
+  ['wrap', '第六章｜三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第六章 教化及文康｜三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '教育種類：「補習教育、進修教育、推廣教育」'], ['w2', '第 45 條自備器材：收音機、電視機、視聽器材（不含電子平板）'], ['w3', '分區教輔小組「每月」開會 1 次；尊重宗教自由且得協助修復調解']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第六章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

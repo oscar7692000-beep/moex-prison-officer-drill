@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>刑法概要｜111–115 年全十一章有聲課程</title>
+<meta name="description" content="涵蓋刑法總則七大核心單元與分則四大法益，結合 115 年監所與警察四等官方考題實戰演練。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141e2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='32' font-weight='700' fill='%2338bdf8'%3E刑%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<script src="unit-art.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+<style>
+:root {
+  --page: #0c1424; --board: #141e2e; --panel: #1a263b; --edge: #2c3e5e;
+  --chalk: #f4f6f9; --dim: #9db0ce; --faint: #4b6184;
+  --task: #f59e0b; --quiz: #38bdf8; --good: #34d399;
+  --top-bg: rgba(20, 30, 46, .92); --top-line: #253552; --lift: rgba(0, 0, 0, .42);
+}
+</style>
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:6%;top:13%;--d:1.6">構成要件與錯誤｜47.2%</span>
+    <span style="right:7%;top:16%;--d:1.9">三階層審查 × 因果歸責</span>
+    <span style="left:6%;bottom:20%;--d:2.2">脫逃縱放 × 偽造文書</span>
+    <span style="right:6%;bottom:15%;--d:2.5">警察＋監所｜375選＋10申論</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>刑法概要</h1>
+  <p class="kicker">全十一章互動有聲課程（含警察＋監所）</p>
+  <p class="lede">涵蓋刑法總則七大核心單元與分則四大法益，結合 115 年監所與警察四等官方考題實戰演練。</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">開啟課程<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+  <p style="margin-top:26px;font-size:.84rem;color:var(--dim);opacity:.55;letter-spacing:.06em;text-align:center;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="返回封面" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>刑法概要</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">參考資料</b><span id="refsCount"></span><i data-t="viewAll">查看全部 →</i></a></p>
+  <footer style="margin:28px auto 18px;text-align:center;font-size:.84rem;color:var(--dim);opacity:.55;letter-spacing:.06em;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</footer>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← 目錄</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">參考資料</h1>
+    <p class="lead" data-t="refsLead">本課程統計與題庫均取自考選部 111–115 年官方試題與標準答案。</p>
+    <ol id="refList"></ol>
+  </section>
+</main>
+
+<script>
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [["第一篇｜刑法總則（第 1–99 條）", [["第一章 刑法基本原則、效力與公務員定義", 3], ["第二章 構成要件、因果、不作為與錯誤（核心熱區）", 3], ["第三章 違法性與阻卻違法事由", 3], ["第四章 罪責與責任能力（含原因自由行為）", 3], ["第五章 未遂犯（障礙／不能／中止未遂）", 3], ["第六章 正犯與共犯（共同／間接／教唆／幫助）", 3], ["第七章 競合論、刑罰與沒收新制", 3]]], ["第二篇｜刑法分則（四大法益）", [["第八章 分則：侵害國家法益（脫逃/瀆職/偽證）", 3], ["第九章 分則：侵害社會法益（酒駕/肇逃/偽造）", 3], ["第十章 分則：侵害生命、身體與自由", 3], ["第十一章 分則：侵害財產法益（竊搶強盜詐欺）", 3]]]],
+  hues: ['#f59e0b', '#38bdf8', '#34d399', '#fb7185'],
+});
+</script>
+</body>
+</html>

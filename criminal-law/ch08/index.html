@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第八章 分則：侵害國家法益｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 8, title: "第八章 分則：侵害國家法益", minutes: 3, language: 'zh', next: '../ch09/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第八章｜分則：侵害國家法益", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 8 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "瀆職、妨害公務、脫逃與偽證", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "分則｜13 選＋1 申論｜監所與警察勤務最相關章節！", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "瀆職罪 × 妨害公務 × 脫逃罪（第 161–163 條）", (m) => {
+    const p = panel(0);
+    text(p, "瀆職罪 × 妨害公務 × 脫逃罪（第 161–163 條）", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "瀆職、妨害公務與脫逃", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 違背職務受賄罪（第 122 條）：刑度重於不違背職務", "• 妨害公務（第 135 條）：對依法執行職務公務員施強暴脅迫", "• 脫逃罪（第 161 條）：依法逮捕拘禁之人脫逃（己手犯）", "• 縱放／便利脫逃罪（第 162–163 條）：公務員加重"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "藏匿頂替、湮滅證據與偽證誣告", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 藏匿人犯／頂替罪（第 164 條）：親屬得減免？", "• 湮滅證據罪（第 165 條）：限滅「他人」刑事被告證據", "  （行為人湮滅「自己」犯罪證據不成立本罪！）", "• 偽證罪（第 168 條）：證人具結後虛偽陳述（己手犯）"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl8-1",
+        prompt: ["甲犯竊盜罪後，為免警方查獲，將作案用之手套與衣物丟入河中毀棄。甲毀棄衣物之行為依刑法如何論處？"],
+        build: choice([["成立刑法第 165 條湮滅刑事證據罪"], ["成立毀損罪"], ["不成立湮滅刑事證據罪（因係湮滅自己之刑事證據）"], ["成立藏匿人犯罪"]], 2, "答對了！刑法第 165 條明定為湮滅關係「他人」刑事被告案件之證據，行為人湮滅「自己」罪證不成立本罪！", ["第 165 條僅限於「他人」刑事被告案件之證據。", "第 165 條僅限於「他人」刑事被告案件之證據。", null, "第 165 條僅限於「他人」刑事被告案件之證據。"])
+      },      {
+        id: "cl8-2",
+        prompt: ["依刑法第 163 條規定，公務員對依法逮捕、拘禁之人，因「過失」致其脫逃者，刑法如何處罰？"],
+        build: choice([["不罰過失犯"], ["成立公務員過失致脫逃罪（處 6 月以下有期徒刑、拘役或罰金）"], ["僅受行政懲處"], ["與故意縱放同罪"]], 1, "答對了！刑法第 163 條第 2 項特別設有「公務員過失縱放／疏縱脫逃罪」，管理員與警察執勤務必特別注意！", ["第 163 條第 2 項明文處罰公務員之過失致脫逃。", null, "第 163 條第 2 項明文處罰公務員之過失致脫逃。", "第 163 條第 2 項明文處罰公務員之過失致脫逃。"])
+      }
+    ], done, "第 8 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 8 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "公務員縱放／疏縱脫逃（第 163 條）：故意＆「過失」均罰，監警執勤核心"], ["w2", "湮滅證據（第 165 條）：僅罰湮滅「他人」刑事證據，湮滅自己罪證不罰"], ["w3", "偽證罪（第 168 條）：須經依法具結＋於重要關係事項虛偽陳述（己手犯）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

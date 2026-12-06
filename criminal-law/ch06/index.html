@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第六章 正犯與共犯｜刑法概要｜111–115 年全十一章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 6, title: "第六章 正犯與共犯", minutes: 3, language: 'zh', next: '../ch07/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第六章｜正犯與共犯", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《刑法概要｜111–115 年全十一章有聲課程》・第 6 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "共同正犯、間接正犯、教唆與幫助", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "總則｜19 題選擇＋申論必考｜第 28–31 條", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "共同正犯 × 間接正犯 × 教唆／幫助 × 身分犯", (m) => {
+    const p = panel(0);
+    text(p, "共同正犯 × 間接正犯 × 教唆／幫助 × 身分犯", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "正犯類型與身分犯", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 共同正犯（第 28 條）：犯意聯絡＋行為分擔", "• 同時犯（無犯意聯絡，111 警申論）：各自負責", "• 間接正犯：利用無責任能力／不知情者（114 申論）", "• 純正身分犯（第 31 條 1 項）vs 不純正身分犯"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "教唆犯與幫助犯（共犯從屬性）", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 限制從屬性：正犯須「著手且具構成要件＋違法」", "• 教唆犯（第 29 條）：造意使原無犯意者萌生犯意", "• 幫助犯（第 30 條）：「得」按正犯之刑減輕", "• 中性幫助（日常合法交易）：原則不構成幫助犯"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cl6-1",
+        prompt: ["【115年 警察第3題】有關身分犯、一般犯、己手犯的敘述，下列何者錯誤？"],
+        build: choice([["偽證罪須由證人親自實施虛偽陳述，性質上屬己手犯"], ["殺人罪乃任何人均可違犯，性質上屬一般犯"], ["枉法裁判罪僅限具審判職務之公務員始可違犯，屬純正身分犯"], ["背信罪僅限為他人處理事務之人始可違犯，性質上屬不純正身分犯"]], 3, "答對了！背信罪無「為他人處理事務」身分即根本不成立犯罪，因此屬於「純正身分犯」（非不純正身分犯）！", ["此為正確分類。", "此為正確分類。", "此為正確分類。", null])
+      },      {
+        id: "cl6-2",
+        prompt: ["依刑法第 30 條規定，關於幫助犯之處罰，下列何者正確？"],
+        build: choice([["依正犯之刑處罰，不得減輕"], ["得按正犯之刑減輕之"], ["必按正犯之刑減輕二分之一"], ["一律免除其刑"]], 1, "答對了！幫助犯之處罰為「得」按正犯之刑減輕之（第 30 條第 2 項）！", ["幫助犯為「得」減輕（非必減、非不得減）。", null, "幫助犯為「得」減輕（非必減、非不得減）。", "幫助犯為「得」減輕（非必減、非不得減）。"])
+      }
+    ], done, "第 6 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 6 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "共同正犯（第 28 條）＝犯意聯絡＋行為分擔；無聯絡＝同時犯"], ["w2", "背信、偽證、瀆職為「純正身分犯」（無身分者依第 31 條第 1 項仍可論共犯）"], ["w3", "幫助犯「得」按正犯減輕（第 30 條）；己手犯不可成立間接或共同正犯"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

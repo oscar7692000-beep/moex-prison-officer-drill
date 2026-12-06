@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十章 保管（第76–82條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 10, title: '第十章 保管（第76–82條）全解析', minutes: 3, language: 'zh', next: '../ch11/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g;
+};
+
+const BEATS = [
+  ['intro', '第十章｜保管（第76–82條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十章（第 76–82 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '金錢專戶、外界送入與遺留財物', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 16 題（6.4%）', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '專戶利息 × 外界送入 × 遺留與私藏', (m) => {
+    const p = panel(0);
+    text(p, '第 76–82 條｜金錢利息用途、送入上限與私藏處置', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'money', title: '金錢專戶利息（第 76 條）', badge: '不得充被害人補償', color: COL.task,
+        lines: ['代管金錢除週轉金外設專戶管理', '利息統籌用於：飲食給養', '生活設施改善、教化輔導', '利息「不包括」被害人補償費用'] },
+      { mark: 'send', title: '外界送入上限', badge: '每日 1 萬／每2日 3kg', color: BLUE,
+        lines: ['送入金錢：每人每日1次，限1萬元', '送入飲食：每 2 日 1 次，限 3 公斤', '「菜餚」屬於飲食，非必需物品', '必需物品：衣褲/圖書/親友照片等'] },
+      { mark: 'leave', title: '私藏金錢與遺留物', badge: '私藏得歸屬國庫', color: COL.bad,
+        lines: ['未經許可持有金錢：得歸屬國庫', '死亡／脫逃遺留物公告無人領歸國庫', '代行支付費用：書面命 30 日內償還', '命償還之書面性質為「行政處分」'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 21, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch10-1',
+        prompt: ['【115年 第19題】監獄受刑人金錢管理專戶所孳生之利息，得統籌運用之事項，不包括下列何者？'],
+        build: choice([
+          ['被害人補償費用'],
+          ['教化輔導'],
+          ['飲食給養'],
+          ['生活設施改善']
+        ], 0, '答對了！專戶利息僅得統籌用於受刑人飲食給養、生活設施改善及教化輔導；被害人補償費用係從「作業賸餘 10%」提撥！', [
+          null, '教化輔導為專戶利息合法用途。', '飲食給養為專戶利息合法用途。', '生活設施改善為專戶利息合法用途。'
+        ])
+      },
+      {
+        id: 'c-ch10-2',
+        prompt: ['【115年 第42題】關於受刑人攜入或外界送入之金錢及物品，監獄保管及處理方法，依據監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['物品屬易腐敗、有危險性、有害或不適於保管者，監獄得通知受刑人後予以毀棄或為其他適當之處理'],
+          ['監獄代為保管之金錢，除酌留一定金額作為週轉金外，應設專戶管理'],
+          ['專戶管理之金錢，其所孳生之利息，於受刑人釋放時交付之'],
+          ['經檢查發現受刑人未經許可持有之金錢，監獄得視情節予以歸屬國庫']
+        ], 2, '答對了！專戶管理之金錢所孳生之利息係「統籌運用」，並非於釋放時交付給個別受刑人！', [
+          '正確（第 77 條）。', '正確（第 76 條）。', null, '正確（第 79 條）。'
+        ])
+      }
+    ], done, '第十章｜真題實戰練習')
+  }],
+  ['wrap', '第十章｜三大口訣', (m) => {
+    const p = panel(0);
+    text(p, '第十章 保管｜考前必背三大口訣', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '專戶利息統籌用於「飲食、生活設施、教化」，不發給個人、不用於被害人補償'],
+      ['w2', '外界送入金錢每日 1 次限 1 萬；送入飲食每 2 日 1 次限 3 公斤'],
+      ['w3', '未經許可持有之金錢得歸屬國庫；命償還代行支付款項為「行政處分」']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第十章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

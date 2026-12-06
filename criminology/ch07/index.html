@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第七章 發展性犯罪學｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 7, title: "第七章 發展性犯罪學", minutes: 3, language: 'zh', next: '../ch08/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第七章｜發展性犯罪學", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 7 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "生命歷程、轉折點與雙軌理論", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜4 選＋1 申論｜桑普森與勞伯 × 莫菲特", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "生命歷程理論 × 莫菲特雙軌 × 索恩貝里互動", (m) => {
+    const p = panel(0);
+    text(p, "生命歷程理論 × 莫菲特雙軌 × 索恩貝里互動", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "桑普森＆勞伯（114 警申論）", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 逐級年齡非正式社會控制理論", "• 重要「轉折點（Turning Points）」：", "  穩定婚姻、穩定就業、服兵役、遷徙", "• 透過重建社會資本與日常作息促使中止犯罪"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "莫菲特雙軌 × 索恩貝里互動", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 莫菲特雙軌理論（1993）：", "  1. 生命持續型（LCP，早發神經缺陷＋不良環境）", "  2. 青春期限制型（AL，受成熟落差與同儕影響）", "• 索恩貝里互動理論：偏差與社會鍵雙向互為因果"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr7-1",
+        prompt: ["桑普森與勞伯（Sampson & Laub）的逐級年齡非正式社會控制理論中，下列何者不是促使成年犯「中止犯罪」的主要轉折點？"],
+        build: choice([["穩定的婚姻關係"], ["穩定的職業與就業"], ["服兵役建立紀律"], ["加深與幫派損友的連結"]], 3, "答對了！轉折點必須能建立正向社會資本並「切斷」過去損友網絡，加深幫派連結只會持續犯罪！", ["為促使中止犯罪之正向轉折點。", "為促使中止犯罪之正向轉折點。", "為促使中止犯罪之正向轉折點。", null])
+      },      {
+        id: "cr7-2",
+        prompt: ["莫菲特（Moffitt）將犯罪生涯分為兩種類型，其中人數較多、通常在成年後隨角色責任增加而自然停止犯罪的是哪一型？"],
+        build: choice([["生命持續型（Life-course persistent）"], ["青春期限制型（Adolescence-limited）"], ["先天遺傳型"], ["冷卻期連續型"]], 1, "答對了！青春期限制型（AL）受同儕模仿與成熟落差影響，進入成年獲得合法地位後多會自然中止犯罪！", ["生命持續型（LCP）才是少數自幼即出現且持續終身者。", null, "生命持續型（LCP）才是少數自幼即出現且持續終身者。", "生命持續型（LCP）才是少數自幼即出現且持續終身者。"])
+      }
+    ], done, "第 7 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 7 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "桑普森＆勞伯轉折點：穩定婚姻、穩定就業、服兵役重建社會資本"], ["w2", "莫菲特雙軌：生命持續型（LCP）vs 青春期限制型（AL）"], ["w3", "發展性犯罪學同時解釋犯罪之「開始、持續與中止」"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

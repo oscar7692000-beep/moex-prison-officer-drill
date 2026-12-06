@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四章 社會結構理論（申論第一大宗）｜犯罪學概要｜111–115 年全九章有聲課程</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, title: "第四章 社會結構理論（申論第一大宗）", minutes: 3, language: 'zh', next: '../ch05/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', "第四章｜社會結構理論", (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, "《犯罪學概要｜111–115 年全九章有聲課程》・第 4 章", { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, "社會解組、緊張與次文化", { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, "警察＋監所｜24 選＋4 申論｜五年 4 題申論最高產章節！", 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', "芝加哥學派 × 迷亂／緊張理論 × 次文化", (m) => {
+    const p = panel(0);
+    text(p, "芝加哥學派 × 迷亂／緊張理論 × 次文化", 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(left, "社會解組與集體效能", { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ["• 蕭與馬凱同心圓：過渡區（第二圈）犯罪率最高", "• 解組三大指標：貧窮、高流動率、異質性", "• Sampson 集體效能（115 警申論）：", "  社會凝聚力與互信 ＋ 非正式社會控制意願"].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('c1'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, "迷亂、緊張與次文化", { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ["• 涂爾幹 vs 莫頓迷亂（114 警申論）", "• 安格紐一般化緊張（114 監申論）：三大壓力源", "• 柯恩地位挫折：幫派六大特徵（115 警申論）", "• 米勒下階層焦點關懷（111 監申論）"].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('c2'), 0.45);
+  }],
+  ['q1', '歷屆真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: "cr4-1",
+        prompt: ["桑普森（Sampson, 1997）提出「集體效能理論（Collective Efficacy）」，包含哪兩大核心要素？"],
+        build: choice([["嚴刑峻罰與警力巡邏"], ["社會凝聚力與互信 ＋ 非正式社會控制意願"], ["經濟補助與免費教育"], ["基因篩檢與心理輔導"]], 1, "答對了！集體效能＝社會凝聚力與互信＋鄰里主動介入管教之非正式社會控制意願（115 年警察申論第 1 題）！", ["集體效能核心在於社區居民的互信與非正式控制意願。", null, "集體效能核心在於社區居民的互信與非正式控制意願。", "集體效能核心在於社區居民的互信與非正式控制意願。"])
+      },      {
+        id: "cr4-2",
+        prompt: ["安格紐（Agnew）一般化緊張理論認為，壓力主要透過產生何種中介心理狀態而導致犯罪？"],
+        build: choice([["高智商"], ["負面情緒（特別是憤怒與挫折）"], ["強烈宗教信仰"], ["高度自我控制"]], 1, "答對了！一般化緊張理論強調壓力引發「憤怒、挫折」等負面情緒，進而採取偏差行為因應！", ["中介變項為負面情緒狀態。", null, "中介變項為負面情緒狀態。", "中介變項為負面情緒狀態。"])
+      }
+    ], done, "第 4 章｜真題實戰練習")
+  }],
+  ['wrap', '考前三大重點', (m) => {
+    const p = panel(0);
+    text(p, "第 4 章｜考前三大重點", 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [["w1", "蕭與馬凱同心圓（過渡區）→ 桑普森集體效能（凝聚力＋控制意願）"], ["w2", "涂爾幹（變遷失範）vs 莫頓（目標手段失衡）vs 安格紐（負面情緒）"], ["w3", "柯恩（地位挫折：非功利/惡意/否定）vs 米勒（下階層六大焦點關懷）"]].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成本章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

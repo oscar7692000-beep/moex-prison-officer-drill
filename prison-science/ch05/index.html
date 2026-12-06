@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五章 教化輔導、作業制度與醫療｜監獄學概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 5, title: '第五章 教化輔導、作業制度與醫療', minutes: 3, language: 'zh', next: '../ch06/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第五章｜教化、作業與醫療', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄學概要》・第五章', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '教化輔導、作業制度與醫療', { x: 800, y: 405, size: 72, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '13 題選擇 ＋ 1 題申論｜作業五大理由 × 五類醫療服務', 800, 540, m('sub'), { size: 32, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '作業五大理由 × 五類醫療服務', (m) => {
+    const p = panel(0);
+    text(p, '作業功能與矯正醫療分級照護', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(left, '強制參與作業五大理由（113 申論）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    ['1. 培養勤勞習慣與工作倫理', '2. 習得一技之長，利於出監謀生', '3. 消耗過剩精力、穩定囚情安全', '4. 賺取勞作金兼顧被害補償與家計'].forEach((s, i) => T(left, s, { x: 36, y: 150 + i * 74, size: 23, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('work'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(right, '五類矯正醫療服務（111 申論）', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['1. 監內健保門診與巡迴醫療', '2. 病舍／附設病監收容照護', '3. 自費延醫與自費健檢', '4. 戒護外醫（算刑期）vs 保外醫治（不算）'].forEach((s, i) => T(right, s, { x: 36, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('med'), 0.45);
+  }],
+  ['q1', '教化作業實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'ps-ch05-1',
+        prompt: ['依監獄行刑法第 29 條及受刑人外出實施辦法，下列何者不屬於法定「外出制度」類別？'],
+        build: choice([['就學與職業訓練'], ['參與公益服務方案'], ['外出參與家庭支持或物質濫用者復健方案'], ['無條件返家度假一個月']], 3, '答對了！外出制度包含就學、職訓、公益服務、家庭支持／復健及自主監外作業，不含無條件度假！', ['屬外出類別。', '屬外出類別。', '屬外出類別。', null])
+      },
+      {
+        id: 'ps-ch05-2',
+        prompt: ['矯正機構提供受刑人之醫療服務中，下列何者期間「不算入」刑期？'],
+        build: choice([['監內病監治療'], ['戒護住院治療'], ['傳染病隔離治療'], ['核准保外醫治']], 3, '答對了！核准「保外醫治」期間不算入刑期；戒護外醫與傳染病隔離治療皆算入刑期！', ['算入刑期。', '算入刑期。', '算入刑期。', null])
+      }
+    ], done, '第五章｜實戰練習')
+  }],
+  ['wrap', '第五章｜三大重點', (m) => {
+    const p = panel(0);
+    text(p, '第五章 教化作業與醫療｜三大重點', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '作業五大理由：勤勞習慣、職訓謀生、穩定囚情、勞作金、補貼成本'], ['w2', '五類醫療服務：監內健保、病舍病監、自費延醫、戒護外醫、保外醫治'], ['w3', '外出制度目的：漸進適應社會、維持家庭支持與降低標籤化']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第五章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

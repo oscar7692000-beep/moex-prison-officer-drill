@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二章 入監（第10–15條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: '第二章 入監（第10–15條）全解析', minutes: 3, language: 'zh', next: '../ch03/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g;
+};
+
+const BEATS = [
+  ['intro', '第二章｜入監（第10–15條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第二章（第 10–15 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '拒絕收監、隨母入監與新收調查', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 16 題（6.4%）', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '拒絕收監 × 隨母入監 × 新收調查', (m) => {
+    const p = panel(0);
+    text(p, '第 12–14 條｜入監三大必背門檻', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'reject', title: '拒絕收監（第 13 條）', badge: '懷胎 5 月／產後 2 月', color: COL.bad,
+        lines: ['懷胎 5 月以上或生產未滿 2 月', '心神喪失致不能處理自己事務', '現罹病執行不能保其生命', '罹法定傳染病有群聚感染之虞'] },
+      { mark: 'baby', title: '隨母入監（第 12 條）', badge: '3 歲／延至 3 歲 6 月', color: COL.task,
+        lines: ['入監或在監婦女攜未滿 3 歲子女', '原則至滿 3 歲為止', '社政評估符合最佳利益延至 3.5 歲', '殘刑逾 2 月須先通知社政評估'] },
+      { mark: 'survey', title: '新收調查（第 14 條）', badge: '調查 2 月／計畫 3 月', color: BLUE,
+        lines: ['新入監：通緝到案指揮執行者', '新收調查期間不得逾 2 個月', '入監後 3 個月內訂個別處遇計畫', '入監健康檢查受刑人不得拒絕'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 21, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch02-1',
+        prompt: ['【115年 第2題】監獄行刑法稱新入監者，係指下列那一類受刑人？'],
+        build: choice([
+          ['因超額收容，機動調整至他監執行'],
+          ['因性侵犯罪，移送至指定監獄接受身心治療、輔導教育'],
+          ['因通緝到案，經檢察署指揮執行'],
+          ['因另案待審，經法院借提寄禁他監']
+        ], 2, '答對了！由檢察署新指揮執行入監者方屬「新入監者」，其餘移監或寄禁皆屬他監移入或寄禁。', [
+          '機動調整移監屬他監移入。', '因處遇需求移送指定監獄屬移監。', null, '法院借提寄禁非新入監執行。'
+        ])
+      },
+      {
+        id: 'c-ch02-2',
+        prompt: ['【115年 第33題】關於受刑人進入監獄執行刑罰應注意事項，依據監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['入監時檢察署應將指揮書附具裁判書等文件送交監獄'],
+          ['子女隨母入監至多至滿 3 歲，但經評估得延長'],
+          ['入監時已懷胎 2 月以上，應拒絕收監'],
+          ['入監時應講習告知在監服刑權利義務事項']
+        ], 2, '答對了！第 13 條規定懷胎「5 月以上」或生產未滿 2 月才應拒絕收監，不是 2 月以上！', [
+          '正確（第 11 條）。', '正確（第 12 條）。', null, '正確（第 15 條）。'
+        ])
+      }
+    ], done, '第二章｜真題實戰練習')
+  }],
+  ['wrap', '第二章｜三大數字口訣', (m) => {
+    const p = panel(0);
+    text(p, '第二章 入監｜考前三大數字口訣', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '拒絕收監紅線：懷胎「5 月」以上或生產未滿「2 月」'],
+      ['w2', '隨母入監：原則滿「3 歲」，評估符合最佳利益最多延至「3 歲 6 個月」'],
+      ['w3', '新收調查不逾「2 個月」，入監後「3 個月」內訂定個別處遇計畫']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第二章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

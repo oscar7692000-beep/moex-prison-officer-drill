@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十六章 死刑之執行（第145–148條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 16, title: '第十六章 死刑之執行（第145–148條）全解析', minutes: 3, language: 'zh', next: '../ch17/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => { const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e; };
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => { const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g; };
+
+const BEATS = [
+  ['intro', '第十六章｜死刑之執行（第145–148條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十六章（第 145–148 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '執行程序、當日告知與待執行處遇', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '115 年突襲考出 2 題｜4 條法條必全背！', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '死刑執行程序 × 待執行者收容處遇', (m) => {
+    const p = panel(0);
+    text(p, '第 145–148 條｜執行程序與待執行者規定', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const left = boxCard(p, 110, 175, 650, 470, COL.bad, 'rgba(251,113,133,0.10)', 2.5);
+    T(left, '執行程序與方式（第 145–147 條）', { x: 325, y: 58, size: 28, fill: COL.bad, anchor: 'middle', weight: 700 });
+    ['• 執行死刑應於「當日」告知本人（非 3 日內）', '• 國定例假日不執行；槍決/藥劑注射為之', '• 射擊目標：心部（於背後定目標，不逾2公尺）', '• 行刑人：高等檢察署或其分署之法警擔任'].forEach((s, i) => T(left, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('exec'), 0.45);
+    const right = boxCard(p, 840, 175, 650, 470, BLUE, 'rgba(56,189,248,0.08)', 2.5);
+    T(right, '待執行者收容處遇（第 148 條）', { x: 325, y: 58, size: 28, fill: BLUE, anchor: 'middle', weight: 700 });
+    ['• 檢察官簽發「死刑確定待執行指揮書」收容', '• 得適度放寬其接見、通信', '• 得依其意願提供作業及教化輔導之機會', '• 準用戒護、給養、醫療、申訴救濟等規定'].forEach((s, i) => T(right, s, { x: 32, y: 150 + i * 74, size: 22, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('wait'), 0.45);
+  }],
+  ['q1', '113–115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch16-1',
+        prompt: ['【115年 第47題】關於死刑之執行，依據監獄行刑法及執行死刑規則之規定，下列敘述何者錯誤？'],
+        build: choice([['執行死刑，應於法務部核准令到後 3 日內告知本人'], ['死刑定讞待執行者，應由檢察官簽發死刑確定待執行指揮書，交由監獄收容'], ['國定例假日不執行死刑'], ['行刑人，由高等檢察署或其分署之法警擔任']], 0, '答對了！執行死刑應於「當日」告知本人，法務部令到後 3 日內執行（非 3 日內才告知）！', [null, '正確（第 148 條）。', '正確（第 146 條）。', '正確（執行死刑規則）。'])
+      },
+      {
+        id: 'c-ch16-2',
+        prompt: ['【113年 第50題】有關死刑執行之相關規定，下列敘述何者錯誤？'],
+        build: choice([['執行死刑，用槍決、藥劑注射或其他符合人道之適當方式為之'], ['執行槍決時，應由法醫師先對受刑人以施打或其他適當方式使用麻醉劑再執行'], ['執行槍決時，得對受刑人使用頭罩，使其面向行刑人，射擊部位定為心部並於其背後定其目標'], ['執行槍決時，行刑人與受刑人距離，不得逾 2 公尺，執行逾 20 分鐘後，由蒞場檢察官會同法醫師立即覆驗']], 2, '答對了！執行槍決時應使其「背向」行刑人（射擊部位定為心部並於其背後定目標），不是面向行刑人！', ['正確。', '正確。', null, '正確。'])
+      }
+    ], done, '第十六章｜真題實戰練習')
+  }],
+  ['wrap', '第十六章｜三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第十六章 死刑之執行｜三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [['w1', '執行死刑應於「當日」告知本人；國定例假日不執行'], ['w2', '槍決應使受刑人「背向」行刑人、先施麻醉劑、距離不逾 2 公尺'], ['w3', '死刑確定待執行者得適度放寬接見通信並依意願提供作業教化']].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第十六章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

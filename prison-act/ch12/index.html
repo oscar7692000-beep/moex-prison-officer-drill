@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十二章 陳情、申訴及起訴（第90–114條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 12, title: '第十二章 陳情、申訴及起訴（第90–114條）全解析', minutes: 3, language: 'zh', next: '../ch13/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 }); show(e, t0); return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 }); mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g); return g;
+};
+
+const BEATS = [
+  ['intro', '第十二章｜陳情、申訴及起訴', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十二章（第 90–114 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '申訴審議與行政訴訟救濟', { x: 800, y: 405, size: 74, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 17 題（6.8%）｜釋字 755 號核心章節', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8); hide(r, D - .9, .8);
+  }],
+  ['rules', '申訴 10 日 × 補正 5 日 × 決定 30 日 × 起訴 30 日', (m) => {
+    const p = panel(0);
+    text(p, '第 93–114 條｜申訴與行政訴訟四大時效門檻', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'appeal', title: '提起申訴（第 93 條）', badge: '次日起 10 日內', color: COL.task,
+        lines: ['對象：影響個人權益處分或管理措施', '不變期間：收受/知悉次日起 10 日', '形式：得以書面或言詞向「監獄」提', '不得因提起申訴而施以歧視待遇'] },
+      { mark: 'board', title: '申訴審議小組', badge: '補正 5 日／決定 30 日', color: BLUE,
+        lines: ['置委員 9 人（監獄 3＋外部 6）', '不合法定程式通知於「5 日」內補正', '受理次日起「30 日」內作成決定', '必要時得延長「10 日」並通知'] },
+      { mark: 'court', title: '行政訴訟（第 111 條）', badge: '送達後 30 日內', color: COL.good,
+        lines: ['不服申訴決定或逾期未決定提起', '決定書送達後「30 日」不變期間', '向「高等行政法院地方行政訴訟庭」', '適用「簡易訴訟程序」（非通常）'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 21, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch12-1',
+        prompt: ['【115年 第24題】受刑人依監獄行刑法提起申訴而不服其決定者，可再用何種方式提起救濟？'],
+        build: choice([
+          ['行政訴訟'],
+          ['訴願'],
+          ['民事訴訟'],
+          ['復審']
+        ], 0, '答對了！不服監獄申訴決定，應直接向高等行政法院地方行政訴訟庭提起「行政訴訟」，不經訴願程序！', [
+          null, '監獄申訴已取代訴願，不服直接提行政訴訟。', '獄政處分為公法爭議，非民事訴訟。', '復審係針對假釋處分向法務部提起。'
+        ])
+      },
+      {
+        id: 'c-ch12-2',
+        prompt: ['【115年 第44題】為兼顧受刑人權益保障與獄政管理效能，關於受刑人訴訟救濟，依據監獄行刑法之規定，下列敘述何者錯誤？'],
+        build: choice([
+          ['自 112 年 8 月 15 日起，不服申訴決定者，應向監獄所在地之高等行政法院地方行政訴訟庭提起訴訟'],
+          ['依監獄行刑法提起之行政訴訟，適用通常訴訟程序'],
+          ['依監獄行刑法提起之行政訴訟，不得與其他訴訟合併提起'],
+          ['依監獄行刑法提起之行政訴訟，不得合併請求損害賠償']
+        ], 1, '答對了！依監獄行刑法第 112 條規定，係適用「簡易訴訟程序」（非通常訴訟程序）！', [
+          '正確（112 年 8 月 15 日行政訴訟新制）。', null, '正確（第 112 條）。', '正確（第 112 條）。'
+        ])
+      }
+    ], done, '第十二章｜真題實戰練習')
+  }],
+  ['wrap', '第十二章｜三大數字口訣', (m) => {
+    const p = panel(0);
+    text(p, '第十二章 陳情、申訴及起訴｜三大數字口訣', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '提申訴「10 日」向監獄；補正「5 日」；審議決定「30 日」（得延長「10 日」）'],
+      ['w2', '不服申訴決定：「30 日」內向高等行政法院地方行政訴訟庭提訴訟（免經訴願）'],
+      ['w3', '訴訟適用「簡易訴訟程序」，且不得與其他訴訟合併提起或合併請求損害賠償']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+  ['finish', '完成第十二章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>

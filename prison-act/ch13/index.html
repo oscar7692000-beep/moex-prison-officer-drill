@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十三章 假釋（第115–137條）全解析｜監獄行刑法概要</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 13, title: '第十三章 假釋（第115–137條）全解析', minutes: 4, language: 'zh', next: '../ch14/' };
+const BLUE = '#38bdf8';
+const RULE_COL = '#2c3e5e';
+
+const text = (p, str, x, y, t0, { size = 30, fill = COL.chalk, anchor = 'start', weight = 500 } = {}) => {
+  const e = T(p, str, { x, y, size, fill, anchor, weight, o: 0 });
+  show(e, t0);
+  return e;
+};
+const boxCard = (p, x, y, w, h, stroke, fill = 'rgba(255,255,255,0.04)', sw = 2) => {
+  const g = G(p, { x, y, o: 0 });
+  mk('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill, stroke, 'stroke-width': sw }, g);
+  return g;
+};
+
+const BEATS = [
+  ['intro', '第十三章｜假釋（第115–137條）', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '《監獄行刑法概要》・第十三章（第 115–137 條）', { x: 800, y: 290, size: 30, fill: COL.dim, anchor: 'middle' });
+    T(g, '假釋審查、撤銷廢止與復審救濟', { x: 800, y: 405, size: 70, weight: 700, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.0, out);
+    const r = text(scene, '111–115 年累計 19 題（7.6%）｜救濟與權限考點核心', 800, 540, m('sub'), { size: 34, fill: COL.task, anchor: 'middle', weight: 600 });
+    tw(g, { o: 0, y: -24 }, D - .9, .8);
+    hide(r, D - .9, .8);
+  }],
+
+  ['process', '假釋要件、審查會與再陳報', (m) => {
+    const p = panel(0);
+    text(p, '第 115–120 條｜假釋提報與審查會運作', 800, 100, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    const cols = [
+      { mark: 'req', title: '法定報請要件', badge: '進至二級＋悛悔實據', color: BLUE,
+        lines: ['無期徒刑逾 25 年（累犯同）', '有期徒刑逾 1/2（累犯逾 2/3）', '累進處遇須進至二級以上', '最近 3 月教化作業操行均 >=3分'] },
+      { mark: 'board', title: '假釋審查會組成', badge: '7–11 人無記名投票', color: COL.task,
+        lines: ['典獄長＋指派監獄代表2人為當然委員', '其餘聘心理/法律/監獄學等專家', '每月至少開會 1 次，過半數出席', '無記名投票，出席過半數同意'] },
+      { mark: 'reapply', title: '不予許可再陳報', badge: '原則逾 4 個月', color: COL.good,
+        lines: ['核准權歸「主管機關法務部」', '不予許可：除進級外須「逾 4 月」', '獲第 84 條 5–7 款獎勵可提前 2 月', '核准後未出監重大違規應報廢止'] }
+    ];
+    cols.forEach((c, idx) => {
+      const g = boxCard(p, 95 + idx * 485, 165, 445, 480, c.color, 'rgba(255,255,255,0.04)', 2.5);
+      mk('rect', { x: 0, y: 0, width: 445, height: 82, rx: 14, fill: 'rgba(255,255,255,0.05)' }, g);
+      T(g, c.title, { x: 222, y: 48, size: 28, fill: c.color, anchor: 'middle', weight: 700 });
+      mk('rect', { x: 82, y: 102, width: 280, height: 46, rx: 23, fill: c.color }, g);
+      T(g, c.badge, { x: 222, y: 133, size: 22, fill: '#0c1424', anchor: 'middle', weight: 700 });
+      c.lines.forEach((ln, li) => T(g, '• ' + ln, { x: 24, y: 205 + li * 66, size: 22, fill: COL.chalk }));
+      tw(g, { o: 1 }, m(c.mark), 0.45);
+    });
+  }],
+
+  ['remedy', '考場必考對照：復審（向法務部）vs 性侵犯限制', (m) => {
+    const p = panel(0);
+    text(p, '第 115、121 條｜假釋救濟雙軌區辨 × 性侵害犯限制', 800, 105, 0.2, { size: 36, fill: COL.chalk, anchor: 'middle', weight: 700 });
+
+    const left = boxCard(p, 110, 175, 650, 470, COL.bad, 'rgba(251,113,133,0.10)', 2.5);
+    T(left, '不服假釋處分 → 提「復審」', { x: 325, y: 58, size: 28, fill: COL.bad, anchor: 'middle', weight: 700 });
+    [
+      '• 對象：不予許可、撤銷或廢止假釋處分',
+      '• 期間：收受處分書翌日起「10 日」不變期間',
+      '• 受理機關：「法務部」（非監獄、非矯正署！）',
+      '• 復審審議小組：置委員 9 人（部內4＋外部5）'
+    ].forEach((s, i) => T(left, s, { x: 36, y: 145 + i * 74, size: 23, fill: COL.chalk }));
+    tw(left, { o: 1 }, m('rev'), 0.45);
+
+    const right = boxCard(p, 840, 175, 650, 470, COL.task, 'rgba(245,158,11,0.08)', 2.5);
+    T(right, '性侵害犯假釋特別限制（第 115 條）', { x: 325, y: 58, size: 28, fill: COL.task, anchor: 'middle', weight: 700 });
+    [
+      '• 應附具曾受治療或輔導之紀錄',
+      '• 應附具個案自我控制再犯預防成效評估報告',
+      '• 經評估「顯有再犯之虞」者，不得報請假釋',
+      '• 期滿前 4 月應送檢察官聲請出監後強制治療'
+    ].forEach((s, i) => T(right, s, { x: 36, y: 145 + i * 74, size: 23, fill: COL.chalk }));
+    tw(right, { o: 1 }, m('sex'), 0.45);
+  }],
+
+  ['q1', '115 年真題實戰練習', () => { panel(0); }, {
+    ask: done => quiz(SCREEN, [
+      {
+        id: 'c-ch13-1',
+        prompt: ['【115年 第25題】受刑人對於廢止假釋如有不服，應向那個機關提起復審？'],
+        build: choice([
+          ['執行監獄'],
+          ['法務部矯正署'],
+          ['法務部'],
+          ['執行檢察署']
+        ], 2, '答對了！不服不予許可、撤銷或廢止假釋處分，應於收受處分書翌日起 10 日內向「法務部」提起復審！', [
+          '向執行監獄提起的是「申訴」（第 90 條）。',
+          '矯正署為監督機關，非假釋復審受理機關。',
+          null,
+          '執行檢察署非假釋復審機關。'
+        ])
+      },
+      {
+        id: 'c-ch13-2',
+        prompt: ['【115年 第26題】那一種犯罪類型的受刑人，應附具曾受治療或輔導之紀錄及個案自我控制再犯預防成效評估報告，如顯有再犯之虞，不得報請假釋？'],
+        build: choice([
+          ['施用毒品犯'],
+          ['家暴犯'],
+          ['縱火犯'],
+          ['性侵犯']
+        ], 3, '答對了！刑法第 77 條第 2 項第 3 款及監獄行刑法第 115 條明定「性侵害犯罪受刑人」顯有再犯之虞者，不得報請假釋。', [
+          '非本條強制評估不得假釋之特定對象。',
+          '非本條強制評估不得假釋之特定對象。',
+          '非本條強制評估不得假釋之特定對象。',
+          null
+        ])
+      }
+    ], done, '第十三章｜真題實戰練習')
+  }],
+
+  ['wrap', '第十三章｜考前三大鐵律', (m) => {
+    const p = panel(0);
+    text(p, '第十三章 假釋｜考前必背三大鐵律', 800, 115, 0.2, { size: 40, fill: COL.chalk, anchor: 'middle', weight: 700 });
+    [
+      ['w1', '機關歸屬：假釋核准＆復審受理皆為「法務部」（復審翌日起 10 日不變期間）'],
+      ['w2', '不予許可再陳報：原則須「逾 4 個月」（進級者除外；第 84 條 5–7 款獎勵可提前 2 月）'],
+      ['w3', '性侵犯限制：須附治療紀錄及再犯預防評估報告，顯有再犯之虞者不得報請假釋']
+    ].forEach(([mark, str], i) => {
+      const g = G(p, { x: -16, y: 240 + i * 165, o: 0 });
+      mk('rect', { x: 110, y: -42, width: 1380, height: 108, rx: 14, fill: 'rgba(255,255,255,0.04)', stroke: RULE_COL, 'stroke-width': 1.5 }, g);
+      mk('circle', { cx: 168, cy: 12, r: 26, fill: COL.task }, g);
+      T(g, String(i + 1), { x: 168, y: 22, size: 28, fill: '#0c1424', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 220, y: 20, size: 25, fill: COL.chalk, weight: 600 });
+      tw(g, { o: 1, x: 0 }, m(mark), 0.5);
+    });
+  }],
+
+  ['finish', '完成第十三章', () => { panel(0); }, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+boot();
+</script>
+<div style="pointer-events:none;position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--dim);opacity:.45;letter-spacing:.06em;z-index:5;">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</div>
+</body>
+</html>
