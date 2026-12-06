@@ -197,24 +197,30 @@ input[type="search"] { flex: 1; min-width: 180px; }
 }
 html, body { overflow-x: hidden; }
 .tag.law-note { color: #fde68a; border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.12); font-weight: 600; }
+.exam-timer { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--cyan); padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(56,189,248,0.45); background: rgba(56,189,248,0.1); font-size: 0.88rem; }
+.exam-timer.low { color: #fff; background: var(--red); border-color: var(--red); }
+.mobile-nav { display: none; }
 
 /* Mobile-first & one-hand phone layout */
 @media (max-width: 640px) {
-  .wrap { padding: 12px 10px 56px; }
-  .hero { padding: 14px 14px; border-radius: 12px; margin-bottom: 12px; }
-  .hero h1 { font-size: 1.18rem; line-height: 1.35; }
-  .hero p { font-size: 0.84rem; }
-  .course-links { gap: 6px; margin-top: 10px; }
-  .course-pill { padding: 6px 10px; font-size: 0.8rem; }
-  .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat { padding: 10px 10px; }
-  .stat .val { font-size: 1.2rem; }
-  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
-  .tab { padding: 10px 8px; font-size: 0.82rem; text-align: center; }
-  .subj-pills { gap: 6px; }
-  .spill { padding: 6px 10px; font-size: 0.8rem; }
-  .filters { padding: 10px; gap: 8px; }
-  .filters select, .filters input[type="search"] { width: 100%; min-width: 0; font-size: 0.92rem; }
+  .wrap { padding: 10px 10px calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .hero { padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; }
+  .hero h1 { font-size: 1.05rem; line-height: 1.3; }
+  .hero p { display: none; }
+  .lct-badge { padding: 3px 10px; font-size: 0.76rem; }
+  .course-links { gap: 5px; margin-top: 8px; }
+  .course-pill { padding: 5px 8px; font-size: 0.75rem; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .stats .stat:nth-child(n+4) { display: none; }
+  .stat { padding: 7px 8px; border-radius: 9px; }
+  .stat .lbl { font-size: 0.7rem; }
+  .stat .val { font-size: 1.02rem; }
+  .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+  .tab { padding: 8px 6px; font-size: 0.78rem; text-align: center; }
+  .subj-pills { gap: 5px; margin-bottom: 8px; }
+  .spill { padding: 5px 9px; font-size: 0.76rem; }
+  .filters { padding: 8px; gap: 6px; margin-bottom: 10px; }
+  .filters select, .filters input[type="search"] { width: 100%; min-width: 0; font-size: 0.9rem; padding: 7px 9px; }
   .qcard { padding: 14px 12px; border-radius: 12px; }
   .qstem { font-size: 1.05rem; line-height: 1.65; margin-bottom: 14px; }
   .opt { padding: 14px 12px; font-size: 0.96rem; min-height: 50px; line-height: 1.5; }
@@ -222,6 +228,19 @@ html, body { overflow-x: hidden; }
   .qactions > div { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
   .qactions .btn { padding: 12px 10px; font-size: 0.94rem; text-align: center; }
   .bi-grid { grid-template-columns: 1fr; }
+  .mobile-nav {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(19, 29, 49, 0.96); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--edge);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mobile-nav button {
+    min-height: 54px; border: 0; background: none; color: var(--dim);
+    font-size: 0.76rem; font-weight: 700; font-family: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .mobile-nav button.active { color: var(--cyan); box-shadow: inset 0 3px 0 var(--cyan); }
 }
 </style>
 </head>
@@ -290,7 +309,7 @@ html, body { overflow-x: hidden; }
       <option value="刑法概要">1. 刑法概要 (375)</option>
       <option value="監獄行刑法概要">2. 監獄行刑法概要 (250)</option>
       <option value="監獄學概要">3. 監獄學概要 (100)</option>
-      <option value="犯罪學概要">4. 犯罪學概要 (223)</option>
+      <option value="犯罪學概要">4. 犯罪學概要 (225)</option>
     </select>
     <select id="fYear">
       <option value="">全部年度 (111–115)</option>
@@ -321,6 +340,14 @@ html, body { overflow-x: hidden; }
   </div>
   <footer class="motto-footer">望爾等考生能廣行陰騭，多行善事，登榜後應造福蒼生，刑期無刑。</footer>
 </div>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="手機快速導覽">
+  <button class="active" data-mode="all"><span>📝</span><span>刷題</span></button>
+  <button data-mode="wrong"><span>🔁</span><span>錯題</span></button>
+  <button data-mode="isolated"><span>🚨</span><span>隔離</span></button>
+  <button data-mode="exam"><span>🎯</span><span>組卷</span></button>
+  <button data-mode="bi"><span>📊</span><span>分析</span></button>
+</nav>
 
 <script src="drill-data.js"></script>
 <script>
@@ -354,8 +381,46 @@ let examPack = []; // array of question objects (max 50, unique)
 let examCursor = 0;
 let examAnswers = {}; // q.id -> { picked, confirmed, ok }
 let examCount = 50;
+let examTimeMin = 30;
+let examEndTime = 0;
+let examTimerId = null;
 let examMix = 'mix'; // 'mix' | 'chapter'
 let examShowSummary = false;
+
+function stopExamTimer() {
+  if (examTimerId) {
+    clearInterval(examTimerId);
+    examTimerId = null;
+  }
+}
+function updateExamTimerUi() {
+  const el = document.getElementById('examTimerEl');
+  if (!el) return;
+  if (!examTimeMin) {
+    el.textContent = '⏱ 不限時';
+    el.classList.remove('low');
+    return;
+  }
+  const sec = Math.max(0, Math.ceil((examEndTime - Date.now()) / 1000));
+  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+  const ss = String(sec % 60).padStart(2, '0');
+  el.textContent = `⏱ ${mm}:${ss}`;
+  el.classList.toggle('low', sec <= 60);
+}
+function startExamTimer() {
+  stopExamTimer();
+  if (!examTimeMin) return;
+  examEndTime = Date.now() + examTimeMin * 60000;
+  examTimerId = setInterval(() => {
+    if (mode !== 'exam' || examShowSummary || !examPack.length) return;
+    updateExamTimerUi();
+    if (Date.now() >= examEndTime) {
+      stopExamTimer();
+      examShowSummary = true;
+      render();
+    }
+  }, 1000);
+}
 
 function loadState() {
   try {
@@ -885,6 +950,7 @@ function buildExamPack() {
   examCursor = 0;
   examAnswers = {};
   examShowSummary = false;
+  startExamTimer();
   refreshTopics();
 render();
 }
@@ -894,7 +960,7 @@ function renderExamMode(stage) {
   const barHtml = `
     <div class="exam-bar">
       <strong style="color:var(--amber);">🎯 自訂模擬考卷生成器（111–115 年不重複抽題）</strong>
-      <label style="font-size:0.88rem;color:var(--dim);">組卷題數（至多50題）：
+      <label style="font-size:0.88rem;color:var(--dim);">題數：
         <select id="selExamCount">
           <option value="10" ${examCount === 10 ? 'selected' : ''}>10 題</option>
           <option value="20" ${examCount === 20 ? 'selected' : ''}>20 題</option>
@@ -902,7 +968,15 @@ function renderExamMode(stage) {
           <option value="50" ${examCount === 50 ? 'selected' : ''}>50 題（上限）</option>
         </select>
       </label>
-      <span style="font-size:0.85rem;color:var(--dim);">可用題池：<strong>${poolLen}</strong> 題（可由上方篩選科目／年度／章節混題）</span>
+      <label style="font-size:0.88rem;color:var(--dim);">限時：
+        <select id="selExamTime">
+          <option value="10" ${examTimeMin === 10 ? 'selected' : ''}>10 分鐘</option>
+          <option value="30" ${examTimeMin === 30 ? 'selected' : ''}>30 分鐘</option>
+          <option value="60" ${examTimeMin === 60 ? 'selected' : ''}>60 分鐘</option>
+          <option value="0" ${examTimeMin === 0 ? 'selected' : ''}>不限時</option>
+        </select>
+      </label>
+      <span style="font-size:0.85rem;color:var(--dim);">可用題池：<strong>${poolLen}</strong> 題</span>
       <button class="btn primary" id="btnGenExam" style="margin-left:auto;">⚡ 生成不重複考卷</button>
     </div>
   `;
@@ -971,7 +1045,8 @@ render(); };
           ${rec.wrongCount > 0 ? `<span class="tag err">累計答錯 ${rec.wrongCount} 次</span>` : ''}
           ${isIso ? `<span class="tag iso">🚨 已隔離至常答錯區</span>` : ''}
         </span>
-        <span style="margin-left:auto;color:var(--dim);font-size:0.88rem;">考卷第 ${examCursor + 1} / ${examPack.length} 題（已評 ${confirmedEntries.length} 題）</span>
+        <span class="exam-timer" id="examTimerEl" style="margin-left:auto;"></span>
+        <span style="color:var(--dim);font-size:0.88rem;">考卷第 ${examCursor + 1} / ${examPack.length} 題（已評 ${confirmedEntries.length} 題）</span>
       </div>
       <div class="qstem">${escapeHtml(item.q)}</div>
       <div class="opts" id="examOptsWrap">
@@ -1039,13 +1114,16 @@ render();
 render(); };
   document.getElementById('btnExamNext').onclick = () => { examCursor = (examCursor + 1) % examPack.length; refreshTopics();
 render(); };
-  document.getElementById('btnExamFinish').onclick = () => { examShowSummary = true; refreshTopics();
+  document.getElementById('btnExamFinish').onclick = () => { stopExamTimer(); examShowSummary = true; refreshTopics();
 render(); };
+  updateExamTimerUi();
 }
 
 function bindExamBar() {
   const sel = document.getElementById('selExamCount');
   if (sel) sel.onchange = e => { examCount = Number(e.target.value); };
+  const tSel = document.getElementById('selExamTime');
+  if (tSel) tSel.onchange = e => { examTimeMin = Number(e.target.value); };
   const btn = document.getElementById('btnGenExam');
   if (btn) btn.onclick = buildExamPack;
 }
@@ -1211,14 +1289,21 @@ function escapeHtml(s) {
 }
 
 // Event bindings
+function switchMode(nextMode) {
+  mode = nextMode;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.mode === nextMode));
+  document.querySelectorAll('#mobileNav button').forEach(x => x.classList.toggle('active', x.dataset.mode === nextMode));
+  cursor = 0;
+  refreshTopics();
+  render();
+}
 document.querySelectorAll('.tab').forEach(t => {
-  t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    mode = t.dataset.mode;
-    cursor = 0;
-    refreshTopics();
-render();
+  t.addEventListener('click', () => switchMode(t.dataset.mode));
+});
+document.querySelectorAll('#mobileNav button').forEach(b => {
+  b.addEventListener('click', () => {
+    switchMode(b.dataset.mode);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
 document.querySelectorAll('#subjPills .spill').forEach(btn => {
