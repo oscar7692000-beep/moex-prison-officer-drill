@@ -1,5 +1,7 @@
 # 司法特考監所管理員四合一歷屆考題刷題平台（111–115 年）
 
+![瀏覽人次](https://komarev.com/ghpvc/?username=oscar7692000-beep-moex-drill&label=%E7%80%8F%E8%A6%BD%E4%BA%BA%E6%AC%A1&color=0284c7&style=flat-square)
+
 > 涵蓋 **111–115 年司法四等監所管理員 × 警察四等行政警察** 歷屆考題  
 > 共 **950 題選擇題 ＋ 51 題申論題（含簡明解題方向）** ＋ **四科全章節語音／圖文互動課程**
 
