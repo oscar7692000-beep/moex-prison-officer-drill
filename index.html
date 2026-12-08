@@ -255,7 +255,7 @@ html, body { overflow-x: hidden; }
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span class="lct-badge">Created by LCT</span>
         <span id="viewCounterPill" class="lct-badge" style="border-color:var(--cyan);color:var(--cyan);background:rgba(56,189,248,0.12);font-size:0.95rem;text-shadow:none;">
-          👥 瀏覽人次：<strong id="busuanzi_value_site_pv" style="color:#fff;font-size:1.08rem;">...</strong>
+          👥 瀏覽人次：<strong id="busuanzi_value_page_pv" style="color:#fff;font-size:1.08rem;">...</strong>
           <img id="komarevFallback" src="https://komarev.com/ghpvc/?username=oscar7692000-beep-moex-drill&label=VIEWS&color=0284c7&style=for-the-badge" alt="瀏覽人次" style="display:none;height:30px;border-radius:6px;vertical-align:middle;" onerror="this.style.display='none'">
         </span>
       </div>
@@ -357,19 +357,24 @@ html, body { overflow-x: hidden; }
 
 <script src="drill-data.js"></script>
 <script>
-if (location.protocol.startsWith('http')) {
+if (location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
   const bs = document.createElement('script');
   bs.async = true;
   bs.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
   document.body.appendChild(bs);
   setTimeout(() => {
-    const pv = document.getElementById('busuanzi_value_site_pv');
+    const pv = document.getElementById('busuanzi_value_page_pv');
     const fb = document.getElementById('komarevFallback');
     if (pv && (!pv.textContent || pv.textContent.trim() === '...') && fb) {
       pv.style.display = 'none';
       fb.style.display = 'inline-block';
     }
   }, 3500);
+} else if (location.protocol.startsWith('http')) {
+  const pv = document.getElementById('busuanzi_value_page_pv');
+  const fb = document.getElementById('komarevFallback');
+  if (pv) pv.style.display = 'none';
+  if (fb) fb.style.display = 'inline-block';
 } else {
   const pill = document.getElementById('viewCounterPill');
   if (pill) pill.style.display = 'none';
